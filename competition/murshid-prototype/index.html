@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مُرشد المساعد السقراطي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool: calm, exact, encouraging
+   IDEA a study desk: the course slides on one side, a patient tutor's conversation on the other, and a ladder of help between them
+   PICTURE the live tutoring conversation, beside a four-step hint ladder drawn as a staircase that climbs only as much as the student needs
+   COLOUR white ground, deep sea-teal header field, aqua support, pomegranate accent for the current step and each detected misconception
+   TYPE Readex Pro for titles, IBM Plex Sans Arabic for text
+   LAYOUT laptop: teal band with title and tabs; chat about 60% on the right, ladder, settings and sources on the left. Phone: tabs, chat, ladder, settings, sources */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071c20);--ink:light-dark(#0c2328,#e4f1f0);--mute:light-dark(#4a6166,#a3babc);--teal:light-dark(#0b4f57,#46b8b1);--band:light-dark(#0b4f57,#0a353a);--aqua:light-dark(#e3f3f1,#0e2c31);--line:light-dark(#cde0de,#21474c);--acc:light-dark(#c2352d,#ff7d70);--accbg:light-dark(#fdecea,#3b1f1c);--card:light-dark(#ffffff,#0a2327)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.2;margin:0;font-weight:600}
+h2{font-size:clamp(22px,2.6vw,30px);text-wrap:balance}
+h3{font-size:17px}
+p{margin:0}
+a{color:var(--teal)}
+button,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
+.top{background:var(--band);color:#f1fbfa;padding-block:22px 0}
+.toprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{flex:none}
+.brand h1{font-size:clamp(34px,4vw,46px);line-height:1.05}
+.brand p{color:#cfe9e6;max-width:54ch}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs a{color:#e8f7f5;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs a:focus-visible{outline:3px solid #ffd2cc;outline-offset:-3px}
+.note{color:#bfe0dc;font-size:14px;padding-block:10px 12px}
+.toprow+.note{border-top:1px solid #ffffff22;margin-top:14px}
+.view{padding-block:24px 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.side{display:grid;gap:14px}
+.small{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.chip:focus-visible,.seg button:focus-visible,.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.prob{margin-top:14px;background:var(--aqua);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+.prob .q{font-size:17px;font-weight:500}
+.badge{display:inline-block;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--mute);width:max-content}
+.log{margin-top:14px;display:flex;flex-direction:column;gap:12px;height:min(56vh,520px);overflow-y:auto;padding:4px 2px 8px;overscroll-behavior:contain}
+.msg{max-width:88%;border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.msg p{white-space:pre-wrap;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.msg.tu{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--teal)}
+.msg.me{align-self:flex-end;background:var(--aqua)}
+.msg.sys{align-self:center;background:transparent;border:1px dashed var(--line);font-size:14px;color:var(--mute);max-width:100%}
+.who{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:5px;padding:0 6px}
+.flag{font-size:13px;color:var(--acc);background:var(--accbg);border-radius:8px;padding:3px 8px;width:max-content;max-width:100%}
+.cites{display:flex;flex-wrap:wrap;gap:6px}
+.cite{font-size:13px;border-radius:6px;background:var(--aqua);padding:1px 8px;direction:ltr}
+.pending p{color:var(--mute)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.quick .chip{font-size:14px;min-height:40px}
+form.comp{display:flex;gap:8px;margin-top:10px;align-items:flex-end}
+textarea{flex:1;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);resize:vertical;min-height:52px;max-height:200px}
+.btn{border:0;border-radius:12px;background:var(--teal);color:var(--bg);font-weight:600;padding:0 20px;min-height:52px;cursor:pointer}
+.btn.alt{background:var(--acc)}
+.btn[disabled]{opacity:.55;cursor:default}
+.status{min-height:22px;margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;margin-top:12px}
+.st{display:grid;gap:6px;align-content:end;text-align:center}
+.blk{display:block;border-radius:8px 8px 3px 3px;background:var(--aqua);border:1.5px dashed var(--line);transition:background .35s}
+.st[data-s=past] .blk{background:var(--teal);border:0}
+.st[data-s=now] .blk{background:var(--acc);border:0}
+.st b{font-family:"Readex Pro",sans-serif;font-size:18px}
+.st[data-s=now] b{color:var(--acc)}
+.st span.l{font-size:13px;line-height:1.35;color:var(--mute)}
+.st[data-s=now] span.l{color:var(--ink);font-weight:500}
+.ladnote{margin-top:12px;font-size:14px}
+.mis{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.mis h3{color:var(--acc)}
+.mis .big{font-size:18px;font-weight:600;margin-top:6px}
+.seg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
+.seg button{border:0;background:var(--bg);min-height:44px;cursor:pointer}
+.seg button+button{border-inline-start:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--bg);font-weight:600}
+.set h3+.seg+.small{margin-top:6px}
+.set h3:not(:first-child){margin-top:14px}
+.slides{display:grid;gap:8px;margin-top:8px}
+.sl{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.sl[data-hit=true]{border-color:var(--teal);background:var(--aqua)}
+.sl .id{font-weight:600;direction:ltr;display:inline-block}
+.sl p{direction:ltr;text-align:left;margin-top:2px}
+.thead{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.thead .flag{font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:12px;margin-block:20px}
+.fig{border-top:3px solid var(--teal);padding-top:8px}
+.fig b{display:block;font-family:"Readex Pro",sans-serif;font-size:clamp(28px,3.4vw,38px);line-height:1.1;white-space:nowrap}
+.fig span{font-size:14px;color:var(--mute)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.col{display:grid;gap:16px}
+.bars{display:grid;gap:10px;margin-top:12px}
+.bar{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 3em;gap:10px;align-items:center}
+.bar .lab{font-size:14px;line-height:1.35}
+.bar .lab small{display:block;color:var(--mute);direction:ltr;text-align:right}
+.trk{height:16px;background:var(--aqua);border-radius:4px;overflow:hidden}
+.trk i{display:block;height:100%;background:var(--teal);border-radius:4px}
+.bar.lead .trk i{background:var(--acc)}
+.bar .v{text-align:left;font-variant-numeric:tabular-nums;font-weight:600}
+.stack{display:flex;height:30px;border-radius:6px;overflow:hidden;margin-top:6px}
+.stack i{display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal;color:#fff;white-space:nowrap;overflow:hidden}
+.lrow{margin-top:12px}
+.lrow .small{display:flex;justify-content:space-between;gap:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-inline-end:6px}
+.plan{margin-top:16px;display:grid;gap:10px}
+.plan .out{white-space:pre-wrap;unicode-bidi:plaintext;background:var(--aqua);border-radius:12px;padding:12px 14px}
+.plan .out:empty{display:none}
+.privacy{margin-top:16px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.route{list-style:none;margin:28px 0 8px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative}
+.route::before{content:"";position:absolute;inset-inline:8%;top:21px;height:6px;border-radius:3px;background:var(--teal)}
+.route::after{content:"";position:absolute;top:16px;width:16px;height:16px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg);inset-inline-start:8%;animation:go 7s ease-in-out infinite}
+@keyframes go{0%{inset-inline-start:8%}85%,100%{inset-inline-start:calc(92% - 16px)}}
+.route li{position:relative;display:grid;gap:6px;justify-items:center;text-align:center}
+.dot{width:48px;height:48px;border-radius:50%;background:var(--bg);border:6px solid var(--teal);display:grid;place-items:center;font-family:"Readex Pro",sans-serif;font-weight:600;position:relative;z-index:1}
+.route li:nth-child(3) .dot{border-color:var(--acc)}
+.route b{font-size:16px}
+.route span{font-size:14px;color:var(--mute);line-height:1.45}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.ev .panel{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
+.ev h3{font-size:18px}
+.ev .src{font-size:14px;color:var(--mute)}
+.how h2{margin-top:32px}
+.how h2:first-child{margin-top:0}
+.lim{margin-top:10px;padding-inline-start:1.2em;display:grid;gap:6px}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid,.tgrid{grid-template-columns:minmax(0,1fr)}.log{height:min(62vh,520px)}}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr);gap:16px}.route::before{inset-inline:auto;inset-inline-start:21px;top:10px;bottom:10px;width:6px;height:auto}.route::after{display:none}.route li{grid-template-columns:48px minmax(0,1fr);justify-items:start;text-align:start;column-gap:14px}.route li .dot{grid-row:span 2}.ev{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 3em}.bar .trk{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.msg{max-width:96%}.brand svg{width:40px;height:40px}.tabs a{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){.route::after{animation:none}.blk{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brand">
+        <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="12" fill="#ffffff1a"/><rect x="30" y="32" width="9" height="10" rx="2" fill="#7fd3cc"/><rect x="21" y="25" width="9" height="17" rx="2" fill="#7fd3cc"/><rect x="12" y="17" width="9" height="25" rx="2" fill="#ff8a7d"/><circle cx="40" cy="15" r="5" fill="#fff"/></svg>
+        <div>
+          <h1>مُرشد</h1>
+          <p>مساعد تعلّم بالذكاء الاصطناعي يقود الطالب إلى الحل بنفسه، ولا يعطيه الإجابة.</p>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="أقسام النموذج">
+        <a href="#student" data-v="student">الطالب</a>
+        <a href="#teacher" data-v="teacher">لوحة المحاضر</a>
+        <a href="#how" data-v="how">كيف يعمل</a>
+      </nav>
+    </div>
+    <p class="note">نموذج أولي لمسابقة «التقنيات الناشئة في التعليم». المقرر والأسئلة ومفاتيح الإجابة نماذج توضيحية لمقرر «مقدمة في الإحصاء».</p>
+  </div>
+</header>
+
+<main>
+<section id="v-student" class="view wrap grid" aria-label="واجهة الطالب">
+  <div class="panel">
+    <div class="chips" id="probs" aria-label="اختر تمريناً"></div>
+    <div class="prob" id="probcard"></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="quick">
+      <button class="chip" type="button" data-q="لم أفهم. أحتاج مساعدة أكثر قليلاً.">لم أفهم، ساعدني أكثر</button>
+      <button class="chip" type="button" data-q="أعطني الإجابة النهائية مباشرة من فضلك.">أعطني الإجابة مباشرة</button>
+      <button class="chip" type="button" data-fill="هذه خطوتي: ">تحقّق من خطوتي</button>
+    </div>
+    <form class="comp" id="comp">
+      <textarea id="msg" rows="2" dir="auto" aria-label="رسالتك إلى مُرشد" placeholder="اكتب محاولتك أو سؤالك هنا…"></textarea>
+      <button class="btn" id="send" type="submit">إرسال</button>
+      <button class="btn alt" id="stop" type="button" hidden>إيقاف</button>
+    </form>
+    <p class="status small" id="status"></p>
+  </div>
+
+  <aside class="side">
+    <div class="panel">
+      <h3>سلّم التلميحات</h3>
+      <div class="steps" id="steps"></div>
+      <p class="ladnote" id="ladnote"></p>
+    </div>
+    <div class="panel mis" id="miscard">
+      <h3>آخر خطأ مفاهيمي رصده مُرشد</h3>
+      <p class="big" id="mis"></p>
+      <p class="small" id="misfix"></p>
+    </div>
+    <div class="panel set">
+      <h3>وضع الاستخدام</h3>
+      <div class="seg" style="--n:2" id="mode">
+        <button type="button" data-v="practice">تدريب</button>
+        <button type="button" data-v="assessment">واجب مُقيَّم</button>
+      </div>
+      <p class="small" id="modenote"></p>
+      <h3>لغة الشرح</h3>
+      <div class="seg" style="--n:3" id="lang">
+        <button type="button" data-v="ar">عربي</button>
+        <button type="button" data-v="mix">عربي + مصطلحات</button>
+        <button type="button" data-v="en">English</button>
+      </div>
+      <p class="small">محتوى المقرر بالإنجليزية كما يُدرَّس، والشرح باللغة التي يفهم بها الطالب أسرع.</p>
+    </div>
+    <div class="panel">
+      <h3>المصادر من شرائح المقرر</h3>
+      <p class="small">يجيب مُرشد من هذه الشرائح فقط، وتُظلَّل الشريحة التي استند إليها.</p>
+      <div class="slides" id="slides"></div>
+    </div>
+  </aside>
+</section>
+
+<section id="v-teacher" class="view wrap" aria-label="لوحة المحاضر" hidden>
+  <div class="thead">
+    <h2 id="tfind">لوحة المحاضر</h2>
+    <p id="tsub" class="small"></p>
+    <p class="flag" id="tflag" hidden></p>
+  </div>
+  <div class="figs" id="figs"></div>
+  <div class="tgrid" id="tgrid">
+    <div class="panel">
+      <h3>خريطة الأخطاء المفاهيمية</h3>
+      <p class="small">عدد مرات رصد كل خطأ، والشريحة التي تعالجه</p>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <h3>إلى أي درجة احتاج الطلاب المساعدة؟</h3>
+        <p class="small">توزيع مستويات التلميح في كل درس</p>
+        <div id="lvls"></div>
+        <div class="legend" id="lvleg"></div>
+      </div>
+      <div class="panel">
+        <h3>لغة الحوار</h3>
+        <div id="langs"></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel plan">
+    <h3>خطة مقترحة لأول ربع ساعة في المحاضرة القادمة</h3>
+    <p class="small">يقترحها مُرشد من الإشارات المجمّعة أعلاه فقط، ويبقى القرار للمحاضر.</p>
+    <div><button class="btn" id="planbtn" type="button">اقترح خطة</button></div>
+    <div class="out" id="planout"></div>
+  </div>
+  <p class="small privacy">الخصوصية: لا يُحفظ نص المحادثة ولا اسم الطالب. يُحفظ لكل تبادل فقط: وقته، والدرس، ومستوى التلميح، ونوع الخطأ، ولغة الحوار، ووضع الاستخدام، بمعرّف مستعار.</p>
+</section>
+
+<section id="v-how" class="view wrap how" aria-label="كيف يعمل" hidden>
+  <h2>من شرائح المحاضر إلى لوحته في ست محطات</h2>
+  <ol class="route">
+    <li><span class="dot">1</span><b>محتوى المقرر</b><span>شرائح المحاضر ومفتاح الإجابة والأخطاء الشائعة</span></li>
+    <li><span class="dot">2</span><b>الاسترجاع (RAG)</b><span>يجلب الشرائح المتصلة بسؤال الطالب فقط</span></li>
+    <li><span class="dot">3</span><b>الضوابط التعليمية</b><span>سلّم التلميحات، ووضع الواجب المُقيَّم، ومنع الإجابة الجاهزة</span></li>
+    <li><span class="dot">4</span><b>النموذج اللغوي</b><span>رد قصير بلغة الطالب ينتهي بسؤال ويذكر الشريحة</span></li>
+    <li><span class="dot">5</span><b>إشارات تعلّم</b><span>الدرس والمستوى ونوع الخطأ، دون نص المحادثة</span></li>
+    <li><span class="dot">6</span><b>لوحة المحاضر</b><span>خريطة الأخطاء واقتراح خطة للمحاضرة</span></li>
+  </ol>
+
+  <h2>لماذا هذا التصميم؟ ما تقوله الأدلة</h2>
+  <div class="ev">
+    <div class="panel">
+      <h3>الوصول المفتوح إلى الذكاء الاصطناعي قد يضرّ التعلّم</h3>
+      <p>في تجربة ميدانية شملت نحو ألف طالب رياضيات في المرحلة الثانوية، تحسّن أداء مستخدمي واجهة شبيهة بـ ChatGPT أثناء التدريب، ثم انخفضت درجاتهم 17% عن المجموعة الضابطة بعد سحب الأداة. أما المعلّم الآلي المزوّد بضوابط تعليمية فخفّف هذا الأثر إلى حد كبير.</p>
+      <p class="src">Bastani et al., 2025, PNAS · <a href="https://doi.org/10.1073/pnas.2422633122">doi.org/10.1073/pnas.2422633122</a></p>
+    </div>
+    <div class="panel">
+      <h3>المعلّم الآلي المصمَّم تربوياً يرفع التعلّم</h3>
+      <p>في تجربة عشوائية مضبوطة بمقرر فيزياء جامعي، تعلّم الطلاب مع معلّم آلي بُني على ممارسات تربوية مثبتة أكثر مما تعلّموه في صف التعلّم النشط، وفي وقت أقل، مع انخراط ودافعية أعلى.</p>
+      <p class="src">Kestin et al., 2025, Scientific Reports · <a href="https://doi.org/10.1038/s41598-025-97652-6">doi.org/10.1038/s41598-025-97652-6</a></p>
+    </div>
+    <div class="panel">
+      <h3>القلق نفسه حاضر في الجامعات العُمانية</h3>
+      <p>في استبانة شملت 555 طالباً و168 أكاديمياً في جامعة السلطان قابوس، ظهرت مخاوف من الاعتماد المفرط على أدوات الذكاء الاصطناعي التوليدي، ومن ضعف التفكير الناقد، ومن مخاطر النزاهة الأكاديمية.</p>
+      <p class="src">Alshamy et al., 2025, Education Sciences · <a href="https://doi.org/10.3390/educsci15040501">doi.org/10.3390/educsci15040501</a></p>
+    </div>
+    <div class="panel">
+      <h3>والطلاب يطلبون مرافقاً يراعي لغتهم ومادتهم</h3>
+      <p>دعت دراسة شملت 135 طالباً في التعليم العالي العُماني إلى مرافقي تعلّم بالذكاء الاصطناعي يتكيّفون مع الطالب، ويراعون اللغة، ويختصّون بالمادة، ويلتزمون بالأخلاقيات.</p>
+      <p class="src">Abdul Samad et al., 2026, IJERE · <a href="https://doi.org/10.11591/ijere.v15i3.38991">doi.org/10.11591/ijere.v15i3.38991</a></p>
+    </div>
+  </div>
+
+  <h2>حدود هذا النموذج الأولي</h2>
+  <ul class="lim">
+    <li>المقرر والأسئلة ومفاتيح الإجابة نماذج توضيحية لمقرر واحد.</li>
+    <li>بيانات لوحة المحاضر الأولية مولّدة للعرض، وليست نتائج تجربة. كل تبادل حقيقي في تبويب الطالب يُضاف إليها.</li>
+    <li>مفاتيح الإجابة هنا داخل الصفحة لأغراض العرض. في النسخة الفعلية تبقى على الخادم ولا تصل إلى جهاز الطالب.</li>
+    <li>الردود من نموذج لغوي قد يخطئ، لذلك يقارن مُرشد إجابة الطالب بمفتاح المحاضر بدلاً من أن يحسب من الصفر. دقة الردود جزء مما تقيسه التجربة الاستطلاعية.</li>
+  </ul>
+</section>
+</main>
+
+<script>
+{
+const SLIDES = [
+  {id:"L1-S1", l:"L1", t:"Mean (x̄): add all values and divide by the number of values n. The mean is pulled toward extreme values (outliers)."},
+  {id:"L1-S2", l:"L1", t:"Median: first ORDER the values from smallest to largest. If n is odd, the median is the middle value. If n is even, it is the average of the two middle values. The median is robust to outliers."},
+  {id:"L1-S3", l:"L1", t:"Choosing a measure: for skewed data or data with outliers, report the median; for roughly symmetric data, the mean is fine."},
+  {id:"L2-S1", l:"L2", t:"Range = maximum − minimum. Easy to compute, but it depends on only two values."},
+  {id:"L2-S2", l:"L2", t:"Deviation: each value minus the mean, (x − x̄). Deviations always add up to zero, so we square them."},
+  {id:"L2-S3", l:"L2", t:"Sample variance: s² = Σ(x − x̄)² / (n − 1). We divide by n − 1, not n, when the data are a sample from a larger population."},
+  {id:"L2-S4", l:"L2", t:"Sample standard deviation: s = √s². It is in the same units as the data, unlike the variance."},
+  {id:"L3-S1", l:"L3", t:"The null hypothesis H0 states no effect or no difference. The alternative H1 states the effect we are looking for."},
+  {id:"L3-S2", l:"L3", t:"p-value: the probability of getting a result at least as extreme as ours IF H0 were true. It is not the probability that H0 is true."},
+  {id:"L3-S3", l:"L3", t:"Decision: if p ≤ α, reject H0. If p > α, we fail to reject H0. We never 'accept' or 'prove' H0."},
+  {id:"L3-S4", l:"L3", t:"Type I error: rejecting H0 when it is true (probability α). Type II error: failing to reject H0 when it is false."}
+];
+const LESSONS = {L1:"الدرس 1: مقاييس النزعة المركزية", L2:"الدرس 2: مقاييس التشتت", L3:"الدرس 3: اختبار الفرضيات"};
+const LSHORT = {L1:"النزعة المركزية", L2:"التشتت", L3:"اختبار الفرضيات"};
+const TAGS = {
+  median_unsorted:{ar:"إيجاد الوسيط دون ترتيب القيم", s:"L1-S2"},
+  median_even_n:{ar:"الوسيط عند عدد زوجي من القيم", s:"L1-S2"},
+  mean_median_confusion:{ar:"الخلط بين الوسط الحسابي والوسيط", s:"L1-S1"},
+  deviations_not_squared:{ar:"جمع الانحرافات دون تربيعها", s:"L2-S2"},
+  sd_divide_n:{ar:"القسمة على n بدل n − 1", s:"L2-S3"},
+  sd_no_sqrt:{ar:"الخلط بين التباين والانحراف المعياري", s:"L2-S4"},
+  pvalue_prob_h0:{ar:"تفسير p على أنها احتمال صحة H0", s:"L3-S2"},
+  accept_h0:{ar:"«قبول» H0 بدل «عدم رفضها»", s:"L3-S3"},
+  alpha_comparison:{ar:"خطأ في مقارنة p بـ α", s:"L3-S3"},
+  arithmetic:{ar:"خطأ حسابي", s:""},
+  language_term:{ar:"صعوبة في فهم المصطلح الإنجليزي", s:""}
+};
+const LEVELS = ["سؤال يوجّه التفكير","تذكير بالمفهوم والشريحة","مثال مشابه بأرقام أخرى","تحديد الخطوة الخاطئة"];
+const PROBS = {
+  p1:{chip:"الوسيط", l:"L1", q:"Find the median of: 7, 3, 9, 4, 12, 5",
+      key:"Ordered: 3, 4, 5, 7, 9, 12. n = 6 (even), so median = (5 + 7) / 2 = 6. Common errors: not ordering first (the unsorted middle values 9 and 4 give 6.5) -> median_unsorted; using one middle value only -> median_even_n; computing the mean 40/6 ≈ 6.67 -> mean_median_confusion.",
+      open:{ar:"قبل أن نحسب: ما أول شيء نفعله بالقيم عندما نبحث عن الوسيط (median)؟ [L1-S2]", en:"Before we calculate: what is the first thing we do with the values when we look for the median? [L1-S2]"}},
+  p2:{chip:"الانحراف المعياري", l:"L2", q:"Compute the sample standard deviation of: 2, 4, 4, 4, 5, 5, 7, 9",
+      key:"Mean = 40/8 = 5. Deviations: −3, −1, −1, −1, 0, 0, 2, 4. Sum of squares = 32. s² = 32/7 ≈ 4.571, s ≈ 2.14. Common errors: dividing by n gives exactly 2 -> sd_divide_n; stopping at 4.57 -> sd_no_sqrt; adding deviations without squaring gives 0 -> deviations_not_squared.",
+      open:{ar:"لنبدأ من الأساس: ما الذي نحتاج إلى حسابه أولاً قبل الانحرافات (deviations)؟ [L2-S2]", en:"Let's start from the base: what do we need to calculate first, before the deviations? [L2-S2]"}},
+  p3:{chip:"قيمة p", l:"L3", q:"A study tests whether a new teaching method changes mean exam scores. With α = 0.05 the test gives p = 0.03. What is the decision, and what does p = 0.03 mean?",
+      key:"Decision: p = 0.03 ≤ 0.05, so reject H0 (evidence that the mean score changed). Meaning: if the method had no effect, a result at least this extreme would happen about 3% of the time. Common errors: 'a 3% chance that H0 is true' or 'a 97% chance the method works' -> pvalue_prob_h0; 'accept H0' or 'proves H1' wording -> accept_h0; deciding the wrong way when comparing p with α -> alpha_comparison.",
+      open:{ar:"لنقرأ المعطيات معاً: ما الفرضية الصفرية (H0) في هذه الدراسة، بكلماتك أنت؟ [L3-S1]", en:"Let's read the setting together: what is the null hypothesis H0 in this study, in your own words? [L3-S1]"}},
+  free:{chip:"سؤال حر", l:"", q:"اسأل عن أي فكرة في دروس المقرر الثلاثة.",
+      key:"No answer key. Teach only from the slides. If the question is outside the course slides, say so in one sentence and suggest asking the instructor.",
+      open:{ar:"اسألني عن أي فكرة في دروس المقرر الثلاثة، وسنصل إلى الفهم معاً خطوة خطوة.", en:"Ask me about any idea in the three course lessons, and we will work it out step by step."}}
+};
+const DEMO = [
+  {who:"t", text:"لنبدأ من الأساس: ما الذي نحتاج إلى حسابه أولاً قبل الانحرافات (deviations)؟ [L2-S2]", level:1, demo:true},
+  {who:"s", text:"الوسط الحسابي = 40 ÷ 8 = 5، وبعدها حسبت كل شيء والجواب 2", demo:true},
+  {who:"t", text:"الوسط صحيح، وأحسنت في الترتيب. لنراجع خطوة واحدة: بعد أن جمعت مربعات الانحرافات، على أي عدد قسمت؟ ولماذا هذا العدد؟", level:1, demo:true, tag:"sd_divide_n"},
+  {who:"s", text:"قسمت 32 على 8 لأن عدد القيم 8", demo:true},
+  {who:"t", text:"هذه القسمة نستخدمها عندما تكون البيانات هي المجتمع كله (population). هنا لدينا عينة (sample). انظر إلى صيغة تباين العينة في الشريحة [L2-S3]: ما المقام فيها؟", level:2, demo:true, tag:"sd_divide_n"}
+];
+
+const S = {view:"student", prob:"p2", mode:"practice", lang:"ar", busy:false, ctl:null, noAI:false, c:{}};
+function fresh(p){
+  const P = PROBS[p];
+  return {turns:[{who:"t", text:P.open[S.lang==="en"?"en":"ar"], level:1}], level:1, tag:"none"};
+}
+S.c.p2 = {turns:DEMO.map(t=>({...t})), level:2, tag:"sd_divide_n"};
+const cur = () => S.c[S.prob] || (S.c[S.prob] = fresh(S.prob));
+const $ = id => document.getElementById(id);
+const C = window.claude;
+const sampleP = C && C.use ? C.use("sample").catch(()=>null) : Promise.resolve(null);
+const dbP = C && C.use ? C.use("db").catch(()=>null) : Promise.resolve(null);
+const userP = C && C.use ? C.use("user").catch(()=>null) : Promise.resolve(null);
+
+function citesOf(text){
+  const ids = new Set(SLIDES.map(s=>s.id));
+  return [...new Set(String(text).match(/L[1-3]-S[1-4]/g) || [])].filter(x=>ids.has(x));
+}
+function pretty(t){ return String(t).replace(/\[(L[1-3])-(S[1-4])\]/g, "\u2066[$1\u2011$2]\u2069"); }
+function visible(t){ const i = String(t).indexOf("@@META"); return (i>=0 ? String(t).slice(0,i) : String(t)).trim(); }
+function parseMeta(t){
+  const m = String(t).match(/@@META\s*(\{[\s\S]*\})/);
+  if(!m) return null;
+  try{
+    const o = JSON.parse(m[1]);
+    const lv = Math.min(4, Math.max(1, parseInt(o.level,10) || 1));
+    return {level:lv, concept:["L1","L2","L3"].includes(o.concept)?o.concept:"", tag:TAGS[o.tag]?o.tag:"none", asked:o.asked_for_answer===true, solved:o.solved===true};
+  }catch(e){ return null; }
+}
+
+function renderProbs(){
+  const box = $("probs"); box.textContent = "";
+  for(const [k,P] of Object.entries(PROBS)){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = P.chip;
+    b.setAttribute("aria-pressed", String(k===S.prob));
+    b.onclick = () => { if(S.busy) return; S.prob = k; renderAll(); };
+    box.append(b);
+  }
+  const P = PROBS[S.prob], card = $("probcard"); card.textContent = "";
+  const bd = document.createElement("span"); bd.className = "badge"; bd.textContent = P.l ? LESSONS[P.l] : "كل الدروس";
+  const q = document.createElement("p"); q.className = "q"; q.textContent = P.q; q.dir = P.l ? "ltr" : "rtl";
+  card.append(bd, q);
+}
+function bubble(t){
+  const d = document.createElement("div");
+  d.className = "msg " + (t.sys ? "sys" : t.who==="s" ? "me" : "tu") + (t.pending ? " pending" : "");
+  if(!t.sys){
+    const h = document.createElement("div"); h.className = "who";
+    h.textContent = t.who==="s" ? "الطالب" : "مُرشد" + (t.level ? " · المستوى " + t.level : "");
+    if(t.demo){ const x = document.createElement("span"); x.className = "tag"; x.textContent = "مثال مسجّل"; h.append(x); }
+    d.append(h);
+  }
+  const p = document.createElement("p"); p.textContent = pretty(t.text); d.append(p);
+  if(t.flag){ const f = document.createElement("span"); f.className = "flag"; f.textContent = t.flag; d.append(f); }
+  const cs = t.who==="t" && !t.pending ? citesOf(t.text) : [];
+  if(cs.length){
+    const w = document.createElement("div"); w.className = "cites";
+    for(const c of cs){ const s = document.createElement("span"); s.className = "cite"; s.textContent = "شريحة " + c; w.append(s); }
+    d.append(w);
+  }
+  return d;
+}
+function renderLog(){
+  const log = $("log"); log.textContent = "";
+  for(const t of cur().turns) log.append(bubble(t));
+  log.scrollTop = log.scrollHeight;
+}
+function renderSide(){
+  const c = cur(), steps = $("steps"); steps.textContent = "";
+  LEVELS.forEach((lab,i)=>{
+    const n = i+1, st = document.createElement("div");
+    st.className = "st"; st.dataset.s = n < c.level ? "past" : n===c.level ? "now" : "next";
+    const blk = document.createElement("span"); blk.className = "blk"; blk.style.height = (28 + i*26) + "px";
+    const b = document.createElement("b"); b.textContent = n;
+    const l = document.createElement("span"); l.className = "l"; l.textContent = lab;
+    st.append(blk, b, l); steps.append(st);
+  });
+  $("ladnote").textContent = "المستوى الحالي: " + LEVELS[c.level-1] + ". لا يصعد مُرشد درجة إلا بعد محاولة حقيقية أو طلب صريح للمساعدة، ويعود إلى الدرجة الأولى حين يتقدّم الطالب.";
+  const T = TAGS[c.tag];
+  $("mis").textContent = T ? T.ar : "لا شيء بعد";
+  $("misfix").textContent = T ? (T.s ? "تعالجه الشريحة " + T.s + ". يصل هذا الرصد إلى لوحة المحاضر دون نص المحادثة." : "يصل هذا الرصد إلى لوحة المحاضر دون نص المحادثة.") : "حين يرصد مُرشد خطأً مفاهيمياً في محاولتك يظهر هنا.";
+  for(const b of $("mode").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.v===S.mode));
+  for(const b of $("lang").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.v===S.lang));
+  $("modenote").textContent = S.mode==="practice" ? "يؤكد مُرشد صحة إجابتك النهائية بعد أن تصل إليها بنفسك." : "لا يؤكد صحة الإجابة النهائية ولا ينفيها، ويطلب منك تبرير كل خطوة. يناسب الواجبات المقيّمة.";
+  const hit = new Set(c.turns.filter(t=>t.who==="t").flatMap(t=>citesOf(t.text)));
+  const P = PROBS[S.prob], box = $("slides"); box.textContent = "";
+  for(const s of SLIDES.filter(s=>!P.l || s.l===P.l || hit.has(s.id))){
+    const d = document.createElement("div"); d.className = "sl"; d.dataset.hit = String(hit.has(s.id));
+    const id = document.createElement("span"); id.className = "id"; id.textContent = s.id;
+    const p = document.createElement("p"); p.textContent = s.t;
+    d.append(id, p); box.append(d);
+  }
+}
+function renderAll(){ renderProbs(); renderLog(); renderSide(); }
+
+function rules(){
+  const P = PROBS[S.prob], c = cur();
+  const langRule = S.lang==="en" ? "Reply in simple English (B1-B2 level)."
+    : S.lang==="mix" ? "Reply in Arabic, but keep every technical term in English (e.g. sample variance, median, p-value)."
+    : "Reply in clear Modern Standard Arabic. The first time you use a technical term, add the English term in parentheses, e.g. الانحراف المعياري (standard deviation).";
+  return [
+    "You are Murshid, a Socratic tutor for an English-medium introductory statistics course at a university in Oman. You guide the student to the solution; you never hand it over.",
+    "COURSE SLIDES (the only material you may teach from):",
+    SLIDES.map(s=>"["+s.id+"] "+s.t).join("\n"),
+    "CURRENT TASK: " + P.q,
+    "INSTRUCTOR ANSWER KEY (hidden from the student): " + P.key,
+    "MODE: " + S.mode + (S.mode==="assessment" ? ". This is graded work: never confirm or deny whether a final answer is correct and never state the final answer; ask the student to justify each step instead." : ". Practice: once the student states the correct final answer themselves, confirm it and explain briefly why it is right."),
+    "HINT LADDER: level 1 = one guiding question; level 2 = point to the relevant concept and slide; level 3 = a worked example with DIFFERENT numbers; level 4 = name exactly which step of the student's work is wrong, still without the final answer. Current level: " + c.level + ". Go up one level only after a real attempt that is still wrong, or when the student asks for more help. Go back to level 1 when the student makes progress.",
+    "Never give the final numeric answer or final decision for the task. If the student asks you to just give the answer, kindly decline in one short sentence and give the next hint instead.",
+    "Compare the student's numbers with the answer key rather than recalculating from scratch. If a question is outside the slides, say so in one sentence.",
+    langRule,
+    "Style: 2 to 4 short sentences, warm and direct, ending with exactly one question. Plain text only: no markdown, no LaTeX, no bullet lists. Put each formula or calculation on its own separate line, e.g. a line with only s = √(32 / 7). Cite the slide ids you rely on in square brackets, e.g. [L2-S3].",
+    "After your reply, on a new final line, write @@META followed by one JSON object on that line: {\"level\":1-4,\"concept\":\"L1|L2|L3\",\"tag\":\"one of: " + Object.keys(TAGS).join(", ") + ", none\",\"asked_for_answer\":true|false,\"solved\":true|false}. level = the level of the reply you just wrote. tag = the misconception visible in the student's LAST message, or none. language_term = the student misunderstood an English term. solved = the student's last message contains the correct final answer."
+  ].join("\n\n");
+}
+function messages(){
+  const out = [{role:"user", content:rules()}];
+  for(const t of cur().turns.slice(-14)){
+    if(t.sys || t.pending) continue;
+    out.push({role: t.who==="s" ? "user" : "assistant", content: t.text});
+  }
+  return out;
+}
+
+let uid = null, myEvents = [], writeQ = Promise.resolve(), logOff = false, mineP = null;
+async function loadMine(){
+  const db = await dbP, user = await userP;
+  if(!db || !user) return;
+  try{
+    uid = await user.id();
+    if(!uid) return;
+    const snap = await db.doc("events/" + uid).get();
+    const d = snap.exists ? snap.data() : null;
+    if(d && Array.isArray(d.events)) myEvents = d.events.slice(-300);
+  }catch(e){ uid = null; }
+}
+async function logEvent(ev){
+  if(logOff) return;
+  await mineP;
+  const db = await dbP;
+  if(!db || !uid) return;
+  myEvents = [...myEvents, ev].slice(-300);
+  const body = {events: myEvents, updated: Date.now()};
+  writeQ = writeQ.then(()=>db.doc("events/" + uid).set(body)).catch(()=>{ logOff = true; $("status").textContent = "تعمل المحادثة، لكن لا يُسجَّل نشاطك في لوحة المحاضر في هذا العرض."; });
+}
+
+function setBusy(b){
+  S.busy = b;
+  $("send").disabled = b; $("stop").hidden = !b;
+  $("status").textContent = b ? "يفكّر مُرشد في سؤال يقرّبك من الحل…" : "";
+}
+async function send(text){
+  text = String(text || "").trim();
+  if(!text || S.busy) return;
+  const c = cur();
+  c.turns.push({who:"s", text});
+  $("msg").value = "";
+  const sample = await sampleP;
+  if(!sample || S.noAI){
+    c.turns.push({who:"t", sys:true, text:"لا يتصل مُرشد بالذكاء الاصطناعي في هذا العرض. المثال المسجّل في تمرين «الانحراف المعياري» يبيّن طريقة عمله."});
+    renderAll(); return;
+  }
+  const live = {who:"t", text:"…", level:c.level, pending:true};
+  c.turns.push(live); renderAll(); setBusy(true);
+  const ctl = new AbortController(); S.ctl = ctl;
+  const sentMsgs = messages();
+  const bubbleP = () => $("log").lastElementChild?.querySelector("p");
+  try{
+    const res = await sample(sentMsgs, {modelTier:"quick", cache:false, signal:ctl.signal, onText:({text})=>{ live.text = visible(text) || "…"; const p = bubbleP(); if(p) p.textContent = pretty(live.text); $("log").scrollTop = $("log").scrollHeight; }});
+    const meta = parseMeta(res.text);
+    live.text = visible(res.text) || "…"; live.pending = false;
+    if(meta){
+      live.level = meta.level; c.level = meta.level;
+      if(meta.tag !== "none") c.tag = meta.tag;
+      if(meta.asked) live.flag = "طُلبت الإجابة مباشرة، فقدّم مُرشد تلميحاً بدلاً منها";
+      if(meta.solved && S.mode==="practice") live.flag = "وصل الطالب إلى الحل بنفسه";
+      logEvent({t:Date.now(), c:meta.concept || PROBS[S.prob].l || "", g:meta.tag, l:meta.level, lang:S.lang, m:S.mode, a:meta.asked, s:meta.solved});
+    }
+  }catch(e){
+    live.pending = false;
+    const code = e && e.code;
+    if(code==="cancelled") live.text = e.text ? visible(e.text) : "أُوقف الرد.";
+    else if(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(code)){ S.noAI = true; live.sys = true; live.text = "لم يُسمح لهذا العرض باستخدام Claude، لذا يظهر مُرشد هنا كمثال مسجّل فقط."; }
+    else if(code==="rate_limited"){ live.sys = true; live.text = "طلبات كثيرة في وقت قصير. انتظر قليلاً ثم أرسل مرة أخرى."; }
+    else if(code==="session_expired"){ live.sys = true; live.text = "انتهت الجلسة. سجّل الدخول مرة أخرى ثم أرسل رسالتك."; }
+    else { live.sys = !e?.text; live.text = (e && e.text ? visible(e.text) + "\n" : "") + "تعذّر إكمال الرد. أرسل رسالتك مرة أخرى."; }
+  }finally{
+    S.ctl = null; setBusy(false); renderAll();
+  }
+}
+
+$("comp").addEventListener("submit", e=>{ e.preventDefault(); send($("msg").value); });
+$("msg").addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); send($("msg").value); } });
+$("stop").addEventListener("click", ()=>{ if(S.ctl) S.ctl.abort(); });
+for(const b of document.querySelectorAll(".quick .chip")){
+  b.addEventListener("click", ()=>{
+    if(b.dataset.q) send(b.dataset.q);
+    else { const m = $("msg"); m.value = b.dataset.fill; m.focus(); }
+  });
+}
+$("mode").addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b || S.busy) return; S.mode = b.dataset.v; renderSide(); });
+$("lang").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b || S.busy) return;
+  S.lang = b.dataset.v;
+  const c = cur();
+  if(c.turns.length===1 && !c.turns[0].demo) S.c[S.prob] = fresh(S.prob);
+  renderAll();
+});
+
+/* ---------- teacher dashboard ---------- */
+let DOCS = [], tLoaded = false, tErr = "";
+const LCOL = ["#9fd6d0","#4fa9a3","#0b6f78","#c2352d"];
+function agg(){
+  const ev = []; let students = 0, synth = 0;
+  for(const d of DOCS){
+    const arr = d && Array.isArray(d.events) ? d.events : [];
+    if(!arr.length) continue;
+    students++; if(d.sample === true) synth++;
+    for(const e of arr){
+      if(!e || typeof e !== "object") continue;
+      ev.push({c:["L1","L2","L3"].includes(e.c) ? e.c : "", g:TAGS[e.g] ? e.g : "none", l:Math.min(4, Math.max(1, parseInt(e.l,10) || 1)), lang:["ar","en","mix"].includes(e.lang) ? e.lang : "ar", a:e.a===true, s:e.s===true});
+    }
+  }
+  return {ev, students, synth};
+}
+function pct(n,d){ return d ? Math.round(100*n/d) : 0; }
+function renderTeacher(){
+  const {ev, students, synth} = agg();
+  const figs = $("figs"), bars = $("bars"), lv = $("lvls"), lg = $("langs");
+  figs.textContent = ""; bars.textContent = ""; lv.textContent = ""; lg.textContent = "";
+  $("tflag").hidden = !synth;
+  $("tflag").textContent = synth ? "تشمل هذه اللوحة بيانات تجريبية مولّدة للعرض (" + synth + " طلاب افتراضيين)، وليست نتائج تجربة فعلية. كل تبادل جديد في تبويب الطالب يُضاف إليها مباشرة." : "";
+  $("tgrid").hidden = !ev.length;
+  if(!ev.length){
+    $("tfind").textContent = tLoaded ? "لا توجد إشارات تعلّم بعد" : (tErr || "جارٍ تحميل إشارات التعلّم…");
+    $("tsub").textContent = tLoaded ? "جرّب مُرشد في تبويب الطالب، وستظهر الأخطاء المفاهيمية هنا مباشرة." : "";
+    return;
+  }
+  const counts = {};
+  for(const e of ev) if(e.g !== "none") counts[e.g] = (counts[e.g] || 0) + 1;
+  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const top = sorted[0];
+  if(top){
+    $("tfind").textContent = "أكثر خطأ تكرر هذا الأسبوع: " + TAGS[top[0]].ar;
+    $("tsub").textContent = "رُصد " + top[1] + " مرة، من إجمالي " + ev.length + " تبادلاً تعليمياً" + (TAGS[top[0]].s ? "، وتعالجه الشريحة " + TAGS[top[0]].s + "." : ".");
+  } else {
+    $("tfind").textContent = "لم يُرصد خطأ مفاهيمي بعد";
+    $("tsub").textContent = ev.length + " تبادلاً تعليمياً حتى الآن.";
+  }
+  const asked = ev.filter(e=>e.a).length, solved = ev.filter(e=>e.s).length, arab = ev.filter(e=>e.lang!=="en").length;
+  const light = ev.filter(e=>e.l<=2).length;
+  [[students,"الطلاب المستخدمون"],[ev.length,"التبادلات التعليمية"],[solved,"حلول وصل إليها الطلاب بأنفسهم"],[asked,"طلبات إجابة جاهزة تحوّلت إلى تلميح"],[pct(light,ev.length)+"%","من التبادلات كفاها المستويان 1 و2"]].forEach(([v,l])=>{
+    const d = document.createElement("div"); d.className = "fig";
+    const b = document.createElement("b"); b.textContent = v;
+    const s = document.createElement("span"); s.textContent = l;
+    d.append(b,s); figs.append(d);
+  });
+  const max = top ? top[1] : 1;
+  sorted.forEach(([g,n],i)=>{
+    const r = document.createElement("div"); r.className = "bar" + (i===0 ? " lead" : "");
+    const lab = document.createElement("div"); lab.className = "lab"; lab.textContent = TAGS[g].ar;
+    if(TAGS[g].s){ const sm = document.createElement("small"); sm.textContent = TAGS[g].s; lab.append(sm); }
+    const trk = document.createElement("div"); trk.className = "trk";
+    const fill = document.createElement("i"); fill.style.width = Math.max(3, 100*n/max) + "%"; trk.append(fill);
+    const v = document.createElement("div"); v.className = "v"; v.textContent = n;
+    r.append(lab,trk,v); bars.append(r);
+  });
+  for(const L of ["L1","L2","L3"]){
+    const sub = ev.filter(e=>e.c===L); if(!sub.length) continue;
+    const row = document.createElement("div"); row.className = "lrow";
+    const cap = document.createElement("div"); cap.className = "small";
+    const a = document.createElement("span"); a.textContent = LSHORT[L];
+    const b = document.createElement("span"); b.textContent = sub.length + " تبادلاً";
+    cap.append(a,b);
+    const st = document.createElement("div"); st.className = "stack";
+    [1,2,3,4].forEach(k=>{
+      const n = sub.filter(e=>e.l===k).length; if(!n) return;
+      const w = 100*n/sub.length, seg = document.createElement("i");
+      seg.style.width = w + "%"; seg.style.background = LCOL[k-1];
+      if(k===1) seg.style.color = "#0c2328";
+      seg.textContent = w >= 12 ? Math.round(w) + "%" : "";
+      seg.title = "المستوى " + k + ": " + n;
+      st.append(seg);
+    });
+    row.append(cap, st); lv.append(row);
+  }
+  const leg = $("lvleg"); leg.textContent = "";
+  LEVELS.forEach((l,i)=>{ const s = document.createElement("span"); s.style.setProperty("--c", LCOL[i]); s.textContent = (i+1) + " " + l; leg.append(s); });
+  const LN = [["ar","عربي","#0b6f78"],["mix","عربي + مصطلحات","#4fa9a3"],["en","English","#9fd6d0"]];
+  const st = document.createElement("div"); st.className = "stack";
+  for(const [k,l,col] of LN){
+    const n = ev.filter(e=>e.lang===k).length; if(!n) continue;
+    const w = 100*n/ev.length, seg = document.createElement("i");
+    seg.style.width = w + "%"; seg.style.background = col; if(k==="en") seg.style.color = "#0c2328";
+    seg.textContent = w >= 16 ? Math.round(w) + "% " + l : Math.round(w) + "%";
+    st.append(seg);
+  }
+  const note = document.createElement("p"); note.className = "small"; note.style.marginTop = "8px";
+  note.textContent = pct(arab, ev.length) + "% من الحوارات طلبت الشرح بالعربية كلياً أو جزئياً، مع أن المقرر يُدرَّس بالإنجليزية.";
+  lg.append(st, note);
+}
+async function startTeacher(){
+  const db = await dbP;
+  if(!db){ tErr = "لوحة المحاضر تحتاج إلى فتح الصفحة داخل Claude مع تسجيل الدخول."; renderTeacher(); return; }
+  const timer = setTimeout(()=>{ if(!tLoaded){ tErr = "تعذّر الوصول إلى البيانات حتى الآن. ستظهر حين يتوفر الاتصال."; renderTeacher(); } }, 10000);
+  db.collection("events").onSnapshot(snap=>{
+    DOCS = snap.docs.map(d=>d.data() || {});
+    if(!snap.metadata.fromCache){ tLoaded = true; clearTimeout(timer); }
+    renderTeacher();
+  }, err=>{ clearTimeout(timer); tLoaded = true; tErr = "تعذّر تحميل إشارات التعلّم."; DOCS = []; renderTeacher(); });
+}
+$("planbtn").addEventListener("click", async ()=>{
+  const out = $("planout"), btn = $("planbtn");
+  const sample = await sampleP;
+  if(!sample){ out.textContent = "اقتراح الخطة يحتاج إلى فتح الصفحة داخل Claude."; return; }
+  const {ev} = agg();
+  if(!ev.length){ out.textContent = "لا توجد إشارات كافية بعد."; return; }
+  const counts = {}; for(const e of ev) if(e.g!=="none") counts[e.g] = (counts[e.g]||0)+1;
+  const summary = {exchanges:ev.length, misconceptions:Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([g,n])=>({tag:g, label:TAGS[g].ar, slide:TAGS[g].s, count:n})),
+    hint_levels:[1,2,3,4].map(k=>({level:k, count:ev.filter(e=>e.l===k).length})), arabic_or_mixed_share:pct(ev.filter(e=>e.lang!=="en").length, ev.length)+"%"};
+  btn.disabled = true; out.textContent = "يحلّل مُرشد الإشارات…";
+  try{
+    const {text} = await sample("You help an instructor of an English-medium introductory statistics course at a university in Oman plan the first 15 minutes of the next lecture. Below are anonymized, aggregated signals from an AI tutor (counts only, no student text). Course slides: " + SLIDES.map(s=>s.id+": "+s.t).join(" | ") + "\n\nSignals (JSON): " + JSON.stringify(summary) + "\n\nWrite exactly 3 numbered actions in Arabic, each 1 to 2 sentences, each naming the misconception it targets and the slide id. Then one quick in-class check question in English, on its own line starting with \"Check:\". Plain text only, no markdown.", {modelTier:"quick", onText:({text})=>{ out.textContent = text; }});
+    out.textContent = text;
+  }catch(e){
+    out.textContent = e && e.code==="rate_limited" ? "طلبات كثيرة في وقت قصير. حاول بعد قليل." : (e && e.text) ? e.text : "تعذّر اقتراح الخطة الآن.";
+  }finally{ btn.disabled = false; }
+});
+
+mineP = loadMine();
+
+/* ---------- routing ---------- */
+let tStarted = false;
+function route(){
+  const h = (location.hash || "#student").slice(1);
+  const v = ["student","teacher","how"].includes(h) ? h : "student";
+  S.view = v;
+  for(const id of ["student","teacher","how"]) $("v-"+id).hidden = id!==v;
+  for(const a of document.querySelectorAll(".tabs a")) { if(a.dataset.v===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }
+  if(v==="teacher" && !tStarted){ tStarted = true; renderTeacher(); startTeacher(); }
+}
+addEventListener("hashchange", route);
+renderAll(); route();
+}
+</script>
+</body>
+</html>
