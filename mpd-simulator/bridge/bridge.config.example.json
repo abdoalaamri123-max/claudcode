@@ -5,26 +5,138 @@
   "auth": false,
   "allowWrite": false,
   "twoPerson": false,
-  "limits": { "sbp": [0, 1500] },
+  "limits": {
+    "sbp": [
+      0,
+      1500
+    ]
+  },
   "minWriteIntervalMs": 2000,
   "allowOrigins": [],
   "tls": null,
   "auditLog": "setpoint_audit.log",
   "inputs": [
-    { "type": "wits0-tcp-client", "name": "Mud logging WITS", "host": "192.168.1.50", "port": 5000, "enabled": false },
-    { "type": "wits0-tcp-server", "name": "WITS push", "port": 5001, "enabled": false },
-    { "type": "wits0-udp", "name": "WITS UDP", "port": 5002, "enabled": false },
-    { "type": "wits0-serial", "name": "WITS serial", "path": "COM3", "baudRate": 9600, "enabled": false },
-    { "type": "modbus-tcp", "name": "MPD PLC", "host": "192.168.1.60", "port": 502, "unitId": 1, "pollMs": 1000, "wordOrder": "ABCD", "enabled": false,
-      "registers": [
-        { "tag": "CHOKE", "fn": 3, "addr": 100, "type": "float32" },
-        { "tag": "PWD", "fn": 3, "addr": 102, "type": "float32" },
-        { "tag": "BPQ", "fn": 3, "addr": 104, "type": "float32" },
-        { "tag": "SBPSP", "fn": 3, "addr": 106, "type": "float32" }
-      ],
-      "writes": { "sbp": { "addr": 200, "type": "float32" } }
+    {
+      "type": "wits0-tcp-client",
+      "name": "Mud logging WITS",
+      "host": "192.168.1.50",
+      "port": 5000,
+      "enabled": false
     },
-    { "type": "csv-tail", "name": "Historian export", "file": "C:/rigdata/live.csv", "enabled": false },
-    { "type": "demo", "name": "Demo generator", "enabled": true }
+    {
+      "type": "wits0-tcp-server",
+      "name": "WITS push",
+      "port": 5001,
+      "enabled": false
+    },
+    {
+      "type": "wits0-udp",
+      "name": "WITS UDP",
+      "port": 5002,
+      "enabled": false
+    },
+    {
+      "type": "wits0-serial",
+      "name": "WITS serial",
+      "path": "COM3",
+      "baudRate": 9600,
+      "enabled": false
+    },
+    {
+      "type": "modbus-tcp",
+      "name": "MPD PLC",
+      "host": "192.168.1.60",
+      "port": 502,
+      "unitId": 1,
+      "pollMs": 1000,
+      "wordOrder": "ABCD",
+      "enabled": false,
+      "registers": [
+        {
+          "tag": "CHOKE",
+          "fn": 3,
+          "addr": 100,
+          "type": "float32"
+        },
+        {
+          "tag": "PWD",
+          "fn": 3,
+          "addr": 102,
+          "type": "float32"
+        },
+        {
+          "tag": "BPQ",
+          "fn": 3,
+          "addr": 104,
+          "type": "float32"
+        },
+        {
+          "tag": "SBPSP",
+          "fn": 3,
+          "addr": 106,
+          "type": "float32"
+        }
+      ],
+      "writes": {
+        "sbp": {
+          "addr": 200,
+          "type": "float32"
+        }
+      }
+    },
+    {
+      "type": "csv-tail",
+      "name": "Historian export",
+      "file": "C:/rigdata/live.csv",
+      "enabled": false
+    },
+    {
+      "type": "demo",
+      "name": "Demo generator",
+      "enabled": true
+    },
+    {
+      "type": "witsml141",
+      "name": "WITSML store",
+      "enabled": false,
+      "url": "https://witsml.example.com/store/WMLS.asmx",
+      "user": "mpd-reader",
+      "password": "set-me",
+      "uidWell": "W-1",
+      "uidWellbore": "WB-1",
+      "uidLog": "TIME_1S",
+      "pollMs": 2000
+    },
+    {
+      "type": "opcua",
+      "name": "MPD PLC (OPC UA)",
+      "enabled": false,
+      "endpoint": "opc.tcp://192.168.10.20:4840",
+      "securityMode": "SignAndEncrypt",
+      "securityPolicy": "Basic256Sha256",
+      "user": "mpd",
+      "password": "set-me",
+      "samplingMs": 500,
+      "nodes": [
+        {
+          "tag": "SBP",
+          "nodeId": "ns=2;s=MPD.SBP"
+        },
+        {
+          "tag": "CHOKE",
+          "nodeId": "ns=2;s=MPD.ChokePos"
+        },
+        {
+          "tag": "0131",
+          "nodeId": "ns=2;s=MPD.CoriolisFlow"
+        }
+      ],
+      "writes": {
+        "sbp": {
+          "nodeId": "ns=2;s=MPD.SBP_SP",
+          "dataType": "Double"
+        }
+      }
+    }
   ]
 }

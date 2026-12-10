@@ -175,6 +175,34 @@ export function encodeReg(v, type, order = 'ABCD') {
 }
 
 // ---------- bridge ----------
+
+// ---------- WITSML 1.4.1.1 (SOAP store interface, WMLS_GetFromStore) ----------
+const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const xmlUnesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+export function witsmlLogQuery(d) {
+  return `<logs xmlns="http://www.witsml.org/schemas/1series" version="1.4.1.1"><log uidWell="${xmlEsc(d.uidWell)}" uidWellbore="${xmlEsc(d.uidWellbore)}" uid="${xmlEsc(d.uidLog)}"><logData><mnemonicList/><unitList/><data/></logData></log></logs>`;
+}
+export function witsmlEnvelope(type, query, options) {
+  return `<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><WMLS_GetFromStore xmlns="http://www.witsml.org/message/120"><WMLtypeIn>${type}</WMLtypeIn><QueryIn>${xmlEsc(query)}</QueryIn><OptionsIn>${xmlEsc(options)}</OptionsIn><CapabilitiesIn></CapabilitiesIn></WMLS_GetFromStore></soap:Body></soap:Envelope>`;
+}
+// SOAP response -> { result, tags } using the last data row of the log
+export function witsmlParseResponse(text) {
+  const rc = /<Result>\s*(-?\d+)\s*<\/Result>/.exec(text);
+  const result = rc ? +rc[1] : NaN;
+  const out = /<XMLout>([\s\S]*?)<\/XMLout>/.exec(text);
+  if (!out) return { result, tags: {}, msg: (/<SuppMsgOut>([\s\S]*?)<\/SuppMsgOut>/.exec(text) || [])[1] || '' };
+  const xml = out[1].includes('&lt;') ? xmlUnesc(out[1]) : out[1];
+  const mn = (/<mnemonicList>([\s\S]*?)<\/mnemonicList>/.exec(xml) || [])[1];
+  const rows = [...xml.matchAll(/<data>([\s\S]*?)<\/data>/g)].map((m) => m[1]);
+  const tags = {};
+  if (mn && rows.length) {
+    const names = mn.split(',').map((x) => x.trim()), cells = rows[rows.length - 1].split(',');
+    names.forEach((n, i) => { const v = parseFloat(cells[i]); if (i > 0 && Number.isFinite(v)) tags[n] = v; });
+    tags.__index = cells[0]?.trim();
+  }
+  return { result, tags };
+}
+
 export async function startBridge(cfg, { log = console.log } = {}) {
   const latest = {}, stamp = {};
   // accounts and sessions
@@ -279,6 +307,59 @@ export async function startBridge(cfg, { log = console.log } = {}) {
           const w = def.writes?.[channel]; if (!w) throw new Error(`no Modbus write register configured for ${channel}`);
           if (!src.mb) throw new Error('Modbus not connected');
           await src.mb.writeRegs(w.addr, encodeReg(value * (w.scale ?? 1), w.type || 'float32', order));
+        };
+      } else if (def.type === 'witsml141') {
+        // polls the latest values of one log (requestLatestValues, WITSML 1.4.1.1)
+        const auth = def.user ? 'Basic ' + Buffer.from(`${def.user}:${def.password || ''}`).toString('base64') : null;
+        const body = witsmlEnvelope('log', witsmlLogQuery(def), 'returnElements=data-only;requestLatestValues=1');
+        let lastIdx = null;
+        const poll = async () => {
+          try {
+            const r = await fetch(def.url, { method: 'POST', headers: { 'Content-Type': 'text/xml; charset=utf-8', SOAPAction: 'http://www.witsml.org/action/120/Store.WMLS_GetFromStore', ...(auth ? { Authorization: auth } : {}) }, body, signal: AbortSignal.timeout(Math.max(2000, (def.pollMs || 2000) * 2)) });
+            const text = await r.text();
+            if (!r.ok) throw new Error(`WITSML server HTTP ${r.status}`);
+            const { result, tags, msg } = witsmlParseResponse(text);
+            if (!(result > 0)) throw new Error(`WITSML GetFromStore result ${result}${msg ? ': ' + msg : ''}`);
+            const idx = tags.__index; delete tags.__index;
+            if (idx !== lastIdx && Object.keys(tags).length) { lastIdx = idx; onTags(tags); }
+            src.state = 'polling';
+          } catch (e) { fail(e); }
+        };
+        src.timer = setInterval(poll, Math.max(500, def.pollMs || 2000)); poll();
+      } else if (def.type === 'opcua') {
+        // OPC UA client: subscribes to the configured nodes (data change
+        // notifications) and can write set points to configured nodes.
+        let ua;
+        try { ua = await import('node-opcua'); } catch (e) { throw new Error('OPC UA input needs the optional "node-opcua" package (npm install node-opcua)'); }
+        const mode = def.securityMode || 'SignAndEncrypt', policy = def.securityPolicy || 'Basic256Sha256';
+        if (mode === 'None') log(`[${src.name}] WARNING: OPC UA without security (securityMode None): use only on an isolated network`);
+        const client = ua.OPCUAClient.create({ applicationName: 'HUMAID MPD bridge', endpointMustExist: false, keepSessionAlive: true, securityMode: ua.MessageSecurityMode[mode], securityPolicy: ua.SecurityPolicy[policy], connectionStrategy: { initialDelay: 1000, maxDelay: 10000, maxRetry: 1e9 } });
+        src.ua = client;
+        client.on('connection_lost', () => { src.state = 'reconnecting'; });
+        client.on('connection_reestablished', () => { src.state = 'connected'; });
+        (async () => {
+          try {
+            await client.connect(def.endpoint);
+            const session = await client.createSession(def.user ? { type: ua.UserTokenType.UserName, userName: def.user, password: def.password || '' } : undefined);
+            src.session = session; src.state = 'connected'; log(`[${src.name}] OPC UA session on ${def.endpoint} (${mode}/${policy})`);
+            const sub = ua.ClientSubscription.create(session, { requestedPublishingInterval: def.samplingMs || 500, requestedLifetimeCount: 100, requestedMaxKeepAliveCount: 10, maxNotificationsPerPublish: 200, publishingEnabled: true, priority: 10 });
+            src.sub = sub;
+            for (const n of def.nodes || []) {
+              const it = ua.ClientMonitoredItem.create(sub, { nodeId: n.nodeId, attributeId: ua.AttributeIds.Value }, { samplingInterval: n.samplingMs || def.samplingMs || 500, discardOldest: true, queueSize: 1 }, ua.TimestampsToReturn.Both);
+              it.on('changed', (dv) => {
+                if (!dv.statusCode.isGood()) return; // bad / uncertain quality is not passed on
+                const v = Number(dv.value?.value);
+                if (Number.isFinite(v)) onTags({ [n.tag]: v * (n.scale ?? 1) + (n.offset ?? 0) });
+              });
+              it.on('err', (m) => log(`[${src.name}] node ${n.nodeId}: ${m}`));
+            }
+          } catch (e) { fail(e); }
+        })();
+        src.write = async (channel, value) => {
+          const w = def.writes?.[channel]; if (!w) throw new Error(`no OPC UA write node configured for ${channel}`);
+          if (!src.session) throw new Error('OPC UA not connected');
+          const sc = await src.session.write({ nodeId: w.nodeId, attributeId: ua.AttributeIds.Value, value: { value: { dataType: ua.DataType[w.dataType || 'Double'], value: value * (w.scale ?? 1) } } });
+          if (!sc.isGood()) throw new Error(`OPC UA write refused: ${sc.toString()}`);
         };
       } else if (def.type === 'csv-tail') {
         let pos = 0, headers = null, rest = '';
@@ -443,6 +524,7 @@ export async function startBridge(cfg, { log = console.log } = {}) {
     async stop() {
       clearInterval(flush);
       for (const s of inputs) { clearInterval(s.timer); clearTimeout(s.timer); s.sock?.destroy(); s.server?.close(); s.udp?.close(); s.mb?.close(); s.port?.close?.(); }
+      for (const s of inputs) if (s.ua) { try { await s.sub?.terminate(); await s.session?.close(); await s.ua.disconnect(); } catch (e) { /* closing */ } }
       for (const c of clients) c.terminate();
       await new Promise((r) => { wss.close(); server.close(() => r()); });
     },

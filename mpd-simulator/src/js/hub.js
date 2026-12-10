@@ -154,12 +154,18 @@ export class HubUI {
     const rows = CHANNELS.map((c) => {
       const v = snap[c.key], age = hub.valT[c.key] ? (now - hub.valT[c.key]) / 1000 : null;
       const val = v === undefined ? '—' : c.kind ? fmtU(c.kind, v) : `${v.toFixed(1)} ${c.unitLabel || ''}`;
-      return `<tr><td>${esc(c.label)}${c.need ? ' *' : ''}</td><td class="n">${val}</td><td class="n ${age === null ? '' : age > hub.cfg.staleSec ? 'bad' : 'good'}">${age === null ? 'never' : age.toFixed(1) + ' s'}</td></tr>`;
+      const q = hub.dq.state[c.key], qs = !q ? '—' : q.q === 'good' ? 'good' : `${q.q} (${q.flags.join(', ')})`;
+      return `<tr><td>${esc(c.label)}${c.need ? ' *' : ''}</td><td class="n">${val}</td><td class="n ${age === null ? '' : age > hub.cfg.staleSec ? 'bad' : 'good'}">${age === null ? 'never' : age.toFixed(1) + ' s'}</td><td class="dq ${q ? 'dq-' + q.q : ''}">${esc(qs)}</td></tr>`;
     }).join('');
+    const dq = hub.dq, sc = dq.score(CHANNELS.map((c) => c.key));
+    const ev = dq.events.slice(-8).reverse().map((e) => `<li><time>${new Date(e.at).toLocaleTimeString()}</time> ${esc(CH[e.ch]?.label || e.ch)}: <b>${esc(e.q)}</b> <span>${esc(e.flags)}</span></li>`).join('');
     const miss = hub.missing();
     body.innerHTML = `<p class="note">Status <b>${esc(hub.status)}</b> · ${esc(hub.statusMsg)} · ${hub.msgCount} messages · last ${hub.lastMsg ? ((now - hub.lastMsg) / 1000).toFixed(1) + ' s ago' : 'never'}</p>
       ${miss.length ? `<p class="note warnline">Missing required channels: ${miss.map(esc).join(', ')}</p>` : ''}
-      <div class="tscroll" style="max-height:60vh"><table class="t"><thead><tr><th>Channel</th><th class="n">Value</th><th class="n">Age</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      <p class="note">Data quality <b class="${sc === null ? '' : sc >= 90 ? 'good' : sc >= 70 ? 'warnline' : 'bad'}">${sc === null ? '—' : sc + ' %'}</b> · latency ${dq.latency === null ? 'not reported' : dq.latency.toFixed(1) + ' s'} · spikes removed ${dq.counts.spikes} · out of range ${dq.counts.range} · frozen ${dq.counts.frozen}</p>
+      <div class="tscroll" style="max-height:52vh"><table class="t"><thead><tr><th>Channel</th><th class="n">Value</th><th class="n">Age</th><th>Quality</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${ev ? `<h4>Data-quality events</h4><ul class="dq-ev">${ev}</ul>` : ''}
+      <p class="note">Checks: plausible range, frozen sensor (identical value for ${dq.frozenSec} s while pumping), spikes (median/MAD test; single spikes are replaced by the median, a step that holds 3 samples is accepted), stale data and source latency. A channel that fails range or frozen checks is not used by the model.</p>`;
   }
 
   renderRec(body) {

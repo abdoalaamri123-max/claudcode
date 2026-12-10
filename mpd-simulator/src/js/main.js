@@ -159,7 +159,7 @@ class App {
     const o = d.out, n = (a) => (Math.random() - 0.5) * a;
     this.hub.ingest({
       '0108': d.bitMD, '0110': d.well.holeTD, '0130': o.qIn + n(4), '0131': o.flowOut + n(6), '0123': o.sbp + n(3), '0121': o.spp + n(10),
-      CHOKE: o.choke, BPQ: o.qBp, PWD: o.pBit + 35 + n(4), '0126': d.pit.vol + n(0.1), '0124': d.well.mud.mw, '0125': d.well.mud.mw + 0.02,
+      CHOKE: o.choke, BPQ: o.qBp, PWD: o.pBit + 35 + n(4), '0126': d.pit.vol + n(0.1), '0124': d.well.mud.mw, '0125': d.well.mud.mw + 0.02 + n(0.01),
       '0120': o.rpm, '0116': o.wob, '0113': o.rop, '0118': o.torque, '0114': o.hookload, SPM: o.spm, SBPSP: o.sbpSp, GAS: o.gasRate > 0 ? 12 : 0.4 + n(0.1),
     });
   }

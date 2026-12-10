@@ -75,13 +75,18 @@ An integrated Managed Pressure Drilling application: training simulator, live ad
 
 ```
 WITS0 (TCP client/server, UDP, serial) ┐
-Modbus TCP (PLC MPD: choke, PWD, BP)   ├─► bridge ──WebSocket /live──► HMI (Live mode)
-CSV historian export (tail)            ┘        └─ HTTP /api/latest, /api/health
-                                    HMI ──setpoint (allowWrite only)──► bridge ──► Modbus write + audit log
+Modbus TCP (PLC MPD: choke, PWD, BP)   │
+OPC UA (subscription, signed+encrypted)├─► bridge ──WebSocket /live──► HMI (Live mode)
+WITSML 1.4.1.1 store (latest log values)│        └─ HTTP /api/latest, /api/health
+CSV historian export (tail)            ┘
+                                    HMI ──setpoint (allowWrite only)──► bridge ──► Modbus / OPC UA write + audit log
 ```
 
 - **ملف الإعداد:** `bridge/bridge.config.json`، وانطلق من `bridge.config.example.json`. في تطبيق سطح المكتب تفتحه من File ← Edit bridge configuration.
 - **ربط القنوات (Channel mapping):** الافتراضي هو رموز WITS0 الشائعة في السجل 01. تحقّق منها مقابل إعدادات WITS في حفارتك، وعدّل الرمز والوحدة والمعامل والإزاحة لكل قناة. الربط يُصدَّر ويُستورد بصيغة JSON.
+- **WITSML 1.4.1.1** (`"type": "witsml141"`): يستعلم الجسر من خادم WITSML بـ `WMLS_GetFromStore` عن آخر قيم سجلّ واحد (`requestLatestValues=1`) كل `pollMs`، بمصادقة Basic. لم يُختبر بعد مع خوادم الشركات المزوّدة، بل مع خادم اختباري محلي فقط، فجرّبه على خادمك قبل الاعتماد عليه. واجهة ETP 2.0 الخاصة بـ WITSML 2.0 غير مدعومة في هذا الإصدار.
+- **OPC UA** (`"type": "opcua"`): اشتراك في العقد المحددة مع إشعار عند التغيّر، وكتابة نقطة الضبط إلى عقدة محددة. لا تُمرَّر إلا القيم ذات الجودة Good. الإعداد الافتراضي `SignAndEncrypt` / `Basic256Sha256`، ويكتب الجسر تحذيراً إذا اخترت `None`. يحتاج الحزمة الاختيارية: `cd bridge && npm install node-opcua`.
+- **جودة البيانات:** تفحص الواجهة كل قيمة حيّة قبل أن يستخدمها النموذج: المدى المعقول، والحسّاس المتجمّد (القيمة نفسها 30 ثانية والمضخات تعمل)، والقفزات (اختبار الوسيط/MAD؛ تُستبدل القفزة المفردة بالوسيط، وتُقبل الخطوة التي تستمر 3 عينات)، والتأخر، وزمن الوصول من الجسر. القناة التي تفشل في فحص المدى أو التجمّد لا يستخدمها النموذج، وتظهر في Data hub ← Monitor مع نسبة الجودة وسجلّ الأحداث.
 - **القنوات المطلوبة للحساب:** عمق اللقمة، وعمق البئر، والتدفق الداخل والخارج، وSBP. **قنوات اختيارية:** PWD، وكثافة الطين، وحجم الحوض، وموضع الخانق، ومضخة الضغط الخلفي، ونقطة ضبط نظام MPD، وRPM وWOB وROP والعزم.
 
 ## ما يحسبه وضع Live / Live calculations
@@ -115,6 +120,7 @@ node test/auth.mjs test/shots         # sign-in, password change, sign out
 node test/tablet.mjs test/shots       # iPad / Android layouts with touch
 node test/live.mjs test/shots         # live mode, demo, replay, xlsx/csv/las import, library
 (cd bridge && npm install) && node test/bridge.mjs   # WITS0 + Modbus + CSV → bridge → HMI → PLC write
+node test/dq.mjs && node test/integration.mjs           # data quality; WITSML + OPC UA (OPC UA needs node-opcua)
 cd desktop && npm install && npm run dist            # desktop installer for this OS
 ```
 

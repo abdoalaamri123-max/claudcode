@@ -12,6 +12,7 @@
 // WITS level 0 text (&& / 0108xxxx / !!).
 
 import { UNIT_DEFS } from './units.js';
+import { DataQuality } from './dq.js';
 
 // Canonical channels. `wits` are the usual WITS0 record-01 item codes; rigs
 // differ, so every mapping can be edited in the Data hub.
@@ -101,6 +102,7 @@ export class LiveHub {
     this.recording = true;
     this.listeners = [];
     this.replay = null;
+    this.dq = new DataQuality(this.cfg.dq || {});
     try { const b = JSON.parse(sessionStorage.getItem(`${STORE}.bridgeSession`) || 'null'); if (b && b.exp > Date.now()) { this.token = b.token; this.bridgeUser = b; } } catch (e) { /* ignore */ }
   }
 
@@ -139,7 +141,9 @@ export class LiveHub {
       const c = CH[m.ch];
       const v = tags[m.tag] * (m.scale ?? 1) + (m.offset ?? 0);
       if (!isFinite(v) || v <= -999) continue; // WITS null values are often -999.25
-      this.values[m.ch] = toBase(c.kind, m.unit, v);
+      const q = this.dq.check(m.ch, toBase(c.kind, m.unit, v), now, { qIn: this.values.qIn });
+      if (q === undefined) { delete this.values[m.ch]; continue; } // failed a data-quality check
+      this.values[m.ch] = q;
       this.valT[m.ch] = now;
     }
   }
@@ -170,6 +174,7 @@ export class LiveHub {
       ws.onmessage = (e) => {
         if (typeof e.data !== 'string') return;
         if (/"type":"(setpoint-result|approval-request|approval-closed)"/.test(e.data)) { try { this.onControl(JSON.parse(e.data)); } catch (er) { /* ignore */ } return; }
+        const ts = /"t":(\d{13})/.exec(e.data); if (ts) this.dq.noteLatency(+ts[1], Date.now());
         this.ingest(parseMessage(e.data));
       };
       ws.onerror = () => this.setStatus('error', `Cannot reach ${c.url}. Is the bridge running?`);
@@ -200,6 +205,7 @@ export class LiveHub {
     clearInterval(this.timer); clearTimeout(this.retry); this.timer = null;
     if (this.ws) { const w = this.ws; this.ws = null; try { w.close(); } catch (e) { /* ignore */ } }
     if (this.demo) { this.demo = null; }
+    this.dq.reset();
     this.status = 'idle'; this.statusMsg = 'Not connected'; this.emit();
   }
 

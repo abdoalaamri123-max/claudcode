@@ -6,6 +6,12 @@
 // FIT, LOT...) are kept as they are.
 
 const AR = {
+  'Quality': 'الجودة',
+  'Data-quality events': 'أحداث جودة البيانات',
+  'good': 'جيدة',
+  'Channel': 'القناة',
+  'Value': 'القيمة',
+  'Age': 'العمر',
   'Moving analog indicator: shaded band = normal range, marker = current value': 'مؤشر تناظري متحرك: الشريط المظلل = النطاق الطبيعي، والعلامة = القيمة الحالية',
   'Active': 'نشطة',
   'Alarms in last 10 min': 'إنذارات آخر 10 دقائق',

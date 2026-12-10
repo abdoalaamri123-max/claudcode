@@ -448,3 +448,11 @@ html[dir="rtl"] .log .al-head time { margin-left: 0; margin-right: auto; }
 .al-row .pr.p1::before { content: "⬤ "; color: var(--crit); }
 .al-row .pr.p2::before { content: "▲ "; color: var(--warn); }
 .al-row .pr.p3::before { content: "◆ "; color: var(--accent, #2b8ab0); }
+/* live data quality */
+td.dq { font-size: 12px; color: var(--muted); }
+td.dq.dq-good { color: var(--good); }
+td.dq.dq-suspect { color: var(--warn); }
+td.dq.dq-bad { color: var(--crit); font-weight: 600; }
+.dq-ev { list-style: none; margin: 4px 0; padding: 0; font-size: 12px; }
+.dq-ev li { padding: 2px 0; border-bottom: 1px solid var(--line); }
+.dq-ev time { color: var(--muted); margin-inline-end: 6px; }
