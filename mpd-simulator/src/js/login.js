@@ -93,11 +93,26 @@ function showLogin(auth) {
   return new Promise((resolve) => { waiting = resolve; });
 }
 
-export function signIn() {
+// Sign-in is off for now. The offline copy, PWA and Android app open
+// directly. Turn it back on with localStorage 'humaid.mpd.auth.require' = '1'
+// (or window.__MPD_LOGIN__ = true). Served by a bridge, the bridge decides:
+// its config "auth": true asks for sign-in, "auth": false opens directly.
+const OPEN = { name: 'Humaid Alaamri', email: '', role: 'admin', mode: 'open' };
+async function loginRequired(auth) {
+  if (auth.bridge) {
+    try { const r = await fetch('api/health', { cache: 'no-store' }); return (await r.json()).auth !== false; }
+    catch (e) { return true; }
+  }
+  let flag = null; try { flag = localStorage.getItem('humaid.mpd.auth.require'); } catch (e) { /* storage off */ }
+  return window.__MPD_LOGIN__ === true || flag === '1';
+}
+export async function signIn() {
   const auth = new Auth();
   window.__auth = auth;
   const existing = auth.current();
-  if (existing || window.__MPD_PRESET__) return Promise.resolve({ auth, session: existing || { name: 'Operator', email: '', role: 'operator', mode: 'file' } });
+  if (existing) return { auth, session: existing };
+  if (window.__MPD_PRESET__) return { auth, session: { name: 'Operator', email: '', role: 'operator', mode: 'file' } };
+  if (!(await loginRequired(auth))) return { auth, session: OPEN };
   return showLogin(auth);
 }
 
@@ -126,9 +141,9 @@ export function mountAccount(ui, auth, session0) {
   };
   btn.addEventListener('click', () => {
     const b = $('#account-body');
-    b.innerHTML = `<div class="acct"><div class="av big">${esc(initials)}</div><div><div class="acct-name">${esc(session.name || 'Operator')}</div><div class="muted">${esc(session.email || 'operator file')}</div><div class="chip">${esc(session.role)}</div></div></div>
-      <p class="note">${session.mode === 'bridge' ? `Signed in through the bridge at ${esc(location.host)}. Live data and set points use this session.` : session.mode === 'file' ? 'Operator file: opens without sign-in.' : 'Signed in on this computer (offline copy).'}</p>`;
-    if (session.mode !== 'file') {
+    b.innerHTML = `<div class="acct"><div class="av big">${esc(initials)}</div><div><div class="acct-name">${esc(session.name || 'Operator')}</div><div class="muted">${esc(session.email || (session.mode === 'open' ? 'sign-in off' : 'operator file'))}</div><div class="chip">${esc(session.role)}</div></div></div>
+      <p class="note">${session.mode === 'open' ? 'Sign-in is turned off for now: the system opens without a user name or password.' : session.mode === 'bridge' ? `Signed in through the bridge at ${esc(location.host)}. Live data and set points use this session.` : session.mode === 'file' ? 'Operator file: opens without sign-in.' : 'Signed in on this computer (offline copy).'}</p>`;
+    if (session.mode !== 'file' && session.mode !== 'open') {
       const f = document.createElement('form');
       f.className = 'fields'; f.id = 'pw-form';
       f.innerHTML = '<label class="field"><span>Current password</span><input type="password" id="pw-old" autocomplete="current-password"></label><label class="field"><span>New password (10+ characters)</span><input type="password" id="pw-new" autocomplete="new-password"></label><label class="field"><span>Repeat new password</span><input type="password" id="pw-new2" autocomplete="new-password"></label>';

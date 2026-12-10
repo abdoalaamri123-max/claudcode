@@ -13,6 +13,8 @@ An integrated Managed Pressure Drilling application: training simulator, live ad
 
 ## الحسابات وتسجيل الدخول / Accounts & sign-in
 
+> **تسجيل الدخول متوقف حالياً.** يفتح النظام مباشرة بلا اسم مستخدم ولا كلمة مرور، في Windows وAndroid وiPad والنسخة دون اتصال. لإعادة تفعيله: في الجسر أو تطبيق Windows اجعل `"auth": true` في ملف الإعداد (File ← Edit bridge configuration، ثم Restart bridge)؛ وفي النسخة دون اتصال نفّذ في وحدة تحكم المتصفح `localStorage.setItem('humaid.mpd.auth.require','1')`. / Sign-in is off for now; set `"auth": true` in the bridge config to turn it back on.
+
 - الحساب الافتراضي: `admin@humaid-mpd.local`، بدور admin. يُسلَّم كلمة المرور لصاحب النظام خارج المستودع، ولا تُحفظ في الكود إلا مُجزّأة (PBKDF2-SHA256، 210,000 تكرار). **غيّرها عند أول دخول** من زر الحساب ← Change password.
 - **عند التشغيل عبر الجسر أو تطبيق سطح المكتب:** الجسر هو الذي يتحقق من كلمة المرور، ويصدر رمز جلسة صالحاً 12 ساعة، ويرفض البيانات الحية دون جلسة صحيحة.
   - تُقيَّد المحاولات الفاشلة بخمس محاولات في الدقيقة.

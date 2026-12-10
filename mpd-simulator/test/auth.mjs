@@ -10,6 +10,7 @@ const hash = `pbkdf2$210000$${salt.toString('base64')}$${crypto.pbkdf2Sync('Test
 const errs = []; const fail = (m) => { errs.push(m); console.log('FAIL', m); };
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 const ctx = await b.newContext({ viewport: { width: 1600, height: 1000 } });
+await ctx.addInitScript(() => localStorage.setItem('humaid.mpd.auth.require', '1'));
 await ctx.addInitScript((h) => { if (!localStorage.getItem('humaid.mpd.auth.users')) localStorage.setItem('humaid.mpd.auth.users', JSON.stringify([{ email: 'test@humaid-mpd.local', name: 'Test Engineer', role: 'admin', hash: h }])); }, hash);
 const pg = await ctx.newPage();
 pg.on('pageerror', (e) => fail('pageerror ' + e.message));
@@ -45,9 +46,16 @@ await pg.waitForFunction(() => document.querySelector('#login').hidden && app.ru
     console.log('typed:', await pg.inputValue('#login-pass'), await pg.inputValue('#login-email')); fail('new password not accepted'); });
 // phone layout
 const ph = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+await ph.addInitScript(() => localStorage.setItem('humaid.mpd.auth.require', '1'));
 const p2 = await ph.newPage(); await p2.goto('file://' + resolve('dist/mpd_simulator.html'));
 await p2.waitForSelector('#login:not([hidden])'); await p2.waitForTimeout(500);
 await p2.screenshot({ path: `${out}/34_login_phone.png`, fullPage: false });
 const sw = await p2.evaluate(() => document.querySelector('#login').scrollWidth); if (sw > 391) fail('login overflows phone width: ' + sw);
+// default: sign-in is off, the app opens directly
+const open = await b.newContext({ viewport: { width: 1280, height: 800 } });
+const p3 = await open.newPage(); p3.on('pageerror', (e) => fail('pageerror ' + e.message));
+await p3.goto('file://' + resolve('dist/mpd_simulator.html'));
+await p3.waitForFunction(() => window.app && app.running, null, { timeout: 15000 }).then(() => console.log('opens without sign-in')).catch(() => fail('app did not open without sign-in'));
+if (!(await p3.evaluate(() => document.querySelector('#login').hidden))) fail('login screen shown although sign-in is off');
 console.log('ERRORS', errs.length ? errs.join('\n') : 'none');
 await b.close(); process.exit(errs.length ? 1 : 0);
