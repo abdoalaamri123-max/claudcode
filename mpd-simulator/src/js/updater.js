@@ -8,11 +8,15 @@
 // 2. In the background (on start and every 20 minutes): ask the update
 //    channel for its version. If it is newer, download it, store it and show
 //    a banner "Update now". The newer version is also used at the next start.
-// 3. Safety: a downloaded version that fails to start twice is ignored, and
-//    the built-in version runs.
+// 3. Safety: every downloaded version must carry an ECDSA P-256 signature
+//    made with the publisher's private key (kept outside the repository);
+//    it is checked when downloaded and again before each start. Unsigned or
+//    altered code is refused, only newer versions are accepted (no
+//    rollback), and a version that fails to start twice is dropped.
 (function () {
   var BUILT = '@@MPD_VERSION@@';
   var CHANNEL = '@@MPD_CHANNEL@@';
+  var KEY = '@@MPD_KEY@@';
   var K = 'humaid.mpd.update.';
   var ls; try { ls = window.localStorage; ls.getItem('x'); } catch (e) { ls = null; }
   function newer(a, b) {
@@ -22,19 +26,30 @@
   }
   window.__MPD_VERSION__ = BUILT;
   window.__MPD_SWAP__ = false;
-  if (!ls || !CHANNEL || /^@@/.test(CHANNEL)) return;
+  if (!ls || !CHANNEL || /^@@/.test(CHANNEL) || !KEY || /^@@/.test(KEY)) return;
+  var subtle = window.crypto && window.crypto.subtle;
+  if (!subtle) return;
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  var keyP = null;
+  function verify(bytes, sig) {
+    keyP = keyP || subtle.importKey('spki', b64(KEY), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    return keyP.then(function (k) { return subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, k, b64(sig), bytes); }).catch(function () { return false; });
+  }
+  function drop() { ['html', 'version', 'sig', 'tries'].forEach(function (k) { ls.removeItem(K + k); }); }
   var off = ls.getItem(K + 'off') === '1';
   var cv = ls.getItem(K + 'version'), html = null;
   var tries = +(ls.getItem(K + 'tries') || 0);
-  if (!off && cv && newer(cv, BUILT) && ls.getItem(K + 'ok') !== cv && tries >= 2) { ls.removeItem(K + 'html'); ls.removeItem(K + 'version'); cv = null; }
+  if (!off && cv && newer(cv, BUILT) && ls.getItem(K + 'ok') !== cv && tries >= 2) { drop(); cv = null; }
   if (!off && cv && newer(cv, BUILT) && (html = ls.getItem(K + 'html'))) {
     if (ls.getItem(K + 'ok') !== cv) ls.setItem(K + 'tries', String(tries + 1));
     window.__MPD_SWAP__ = true;
-    document.addEventListener('DOMContentLoaded', function () {
-      setTimeout(function () {
-        window.__MPD_SWAP__ = false;
-        document.open(); document.write(html); document.close();
-      }, 0);
+    var sig = ls.getItem(K + 'sig') || '';
+    var ready = new Promise(function (res) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', res); else res(); });
+    Promise.all([verify(new TextEncoder().encode(html), sig), ready]).then(function (r) {
+      window.__MPD_SWAP__ = false;
+      if (r[0] && html.indexOf("'" + cv + "'") >= 0) { document.open(); document.write(html); document.close(); return; }
+      drop(); // stored copy was altered: run the built-in version
+      if (window.__MPD_BOOT__) window.__MPD_BOOT__();
     });
     return;
   }
@@ -50,10 +65,16 @@
     fetch(base + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
       if (!v || !v.version || !newer(v.version, window.__MPD_VERSION__)) return null;
       if (ls.getItem(K + 'version') === v.version && ls.getItem(K + 'html')) return v;
-      return fetch(CHANNEL + '?v=' + encodeURIComponent(v.version), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) {
-        if (!t || t.indexOf("'" + v.version + "'") < 0) return null;
-        try { ls.setItem(K + 'html', t); ls.setItem(K + 'version', v.version); ls.removeItem(K + 'tries'); } catch (e) { return null; }
-        return v;
+      if (!v.sig) return null;
+      return fetch(CHANNEL + '?v=' + encodeURIComponent(v.version), { cache: 'no-store' }).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (buf) {
+        if (!buf) return null;
+        return verify(new Uint8Array(buf), v.sig).then(function (ok) {
+          if (!ok) { console.warn('MPD update refused: signature does not match'); return null; }
+          var t = new TextDecoder().decode(buf);
+          if (t.indexOf("'" + v.version + "'") < 0) return null;
+          try { ls.setItem(K + 'html', t); ls.setItem(K + 'sig', v.sig); ls.setItem(K + 'version', v.version); ls.removeItem(K + 'tries'); } catch (e) { drop(); return null; }
+          return v;
+        });
       });
     }).then(function (v) { if (v) banner(v); }).catch(function () { /* offline */ }).then(function () { busy = false; });
   }

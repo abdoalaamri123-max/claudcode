@@ -13,5 +13,6 @@
     "esbuild": "^0.24.0",
     "three": "^0.170.0"
   },
-  "updateChannel": "https://raw.githubusercontent.com/abdoalaamri123-max/claudcode/ccr-0de031ef-a0qvfb/mpd-simulator/dist/mpd_simulator.html"
+  "updateChannel": "https://raw.githubusercontent.com/abdoalaamri123-max/claudcode/ccr-0de031ef-a0qvfb/mpd-simulator/dist/mpd_simulator.html",
+  "updateKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEhR5epz0dyR97Eue8VeVZbC8c1PJ/wJ4LI3Ajb6jUGnICcxTPmjK/79ycOg25wBLurakeAMGFqbnyWQl1H/UPYw=="
 }

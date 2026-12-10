@@ -169,7 +169,7 @@ export class LiveHub {
       ws.onopen = () => this.setStatus('live', `Connected: ${c.url}`);
       ws.onmessage = (e) => {
         if (typeof e.data !== 'string') return;
-        if (e.data.includes('"setpoint-result"')) { try { const r = JSON.parse(e.data); this.lastWrite = r; this.emit(); } catch (er) { /* ignore */ } return; }
+        if (/"type":"(setpoint-result|approval-request|approval-closed)"/.test(e.data)) { try { this.onControl(JSON.parse(e.data)); } catch (er) { /* ignore */ } return; }
         this.ingest(parseMessage(e.data));
       };
       ws.onerror = () => this.setStatus('error', `Cannot reach ${c.url}. Is the bridge running?`);
@@ -234,6 +234,16 @@ export class LiveHub {
     if (!this.recording) return;
     this.rec.push({ wall: Date.now(), t, ...o });
     if (this.rec.length > 172800) this.rec.shift();
+  }
+
+  // control messages from the bridge: write results and two-person approvals
+  onControl(m) {
+    this.approvals = this.approvals || new Map();
+    if (m.type === 'approval-request') this.approvals.set(m.id, m);
+    else if (m.type === 'approval-closed') this.approvals.delete(m.id);
+    else { this.lastWrite = { ...m, at: Date.now() }; if (m.id && !m.pending) this.approvals.delete(m.id); }
+    this.onControlMsg?.(m);
+    this.emit();
   }
 
   send(msg) {

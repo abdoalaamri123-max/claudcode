@@ -389,3 +389,7 @@ canvas { touch-action: pan-y; }
 }
 body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 .topbar { padding-top: max(8px, env(safe-area-inset-top, 0px)); }
+
+/* two-person approvals */
+.approvals { display: grid; gap: 6px; }
+.approval { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border: 1px solid var(--warn, #d9a441); border-radius: 8px; }

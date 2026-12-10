@@ -236,7 +236,11 @@ function migrate(w) {
 }
 
 // updater.js swaps in a newer downloaded version: then this copy stays idle
-if (!window.__MPD_SWAP__) signIn().then(({ auth, session }) => {
+// (it can still be started with __MPD_BOOT__ if the stored version is refused)
+let booted = false;
+window.__MPD_BOOT__ = () => { if (!booted) { booted = true; boot(); } };
+if (!window.__MPD_SWAP__) window.__MPD_BOOT__();
+function boot() { signIn().then(({ auth, session }) => {
   try {
     window.app = new App();
     window.app.auth = auth; window.app.session = session;
@@ -249,4 +253,4 @@ if (!window.__MPD_SWAP__) signIn().then(({ auth, session }) => {
     const el = document.getElementById('boot-err');
     if (el) el.textContent = 'Start-up error: ' + e.message;
   }
-});
+}); }

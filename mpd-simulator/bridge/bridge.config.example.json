@@ -4,6 +4,11 @@
   "webRoot": "../dist/web",
   "auth": false,
   "allowWrite": false,
+  "twoPerson": false,
+  "limits": { "sbp": [0, 1500] },
+  "minWriteIntervalMs": 2000,
+  "allowOrigins": [],
+  "tls": null,
   "auditLog": "setpoint_audit.log",
   "inputs": [
     { "type": "wits0-tcp-client", "name": "Mud logging WITS", "host": "192.168.1.50", "port": 5000, "enabled": false },

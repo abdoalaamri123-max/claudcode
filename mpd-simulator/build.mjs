@@ -4,6 +4,7 @@
 //   dist/web/                 installable web app (PWA): served by the bridge,
 //                             the desktop app or GitHub Pages
 import { build } from 'esbuild';
+import crypto from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 
 const res = await build({ entryPoints: ['src/js/main.js'], bundle: true, format: 'iife', minify: true, write: false, target: ['es2020'], legalComments: 'none' });
@@ -16,14 +17,26 @@ const withLogos = tpl.replace(/<!--LOGO:(\w+)-->/g, (_, id) => logo.split('__ID_
 // (served from the public repository branch) and update themselves.
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const channel = pkg.updateChannel || '';
-const updater = readFileSync('src/js/updater.js', 'utf8').split('@@MPD_VERSION@@').join(pkg.version).split('@@MPD_CHANNEL@@').join(channel);
+const updater = readFileSync('src/js/updater.js', 'utf8').split('@@MPD_VERSION@@').join(pkg.version).split('@@MPD_CHANNEL@@').join(channel).split('@@MPD_KEY@@').join(pkg.updateKey || '');
 const html = withLogos.split('/*__UPDATER__*/').join(updater).split('/*__CSS__*/').join(css).split('/*__JS__*/').join(js);
 mkdirSync('dist/web', { recursive: true });
 writeFileSync('dist/mpd_simulator.html', html);
 writeFileSync('dist/index.html', html);
 
 const version = pkg.version;
-writeFileSync('dist/version.json', JSON.stringify({ version, released: new Date().toISOString().slice(0, 10) }) + '\n');
+// Sign the update with the publisher's ECDSA P-256 key when it is available
+// (MPD_SIGN_KEY = PEM text, or MPD_SIGN_KEY_FILE = path). The key never goes
+// into the repository. Unsigned builds carry no "sig" and installed copies
+// ignore them.
+const keyPem = process.env.MPD_SIGN_KEY || (process.env.MPD_SIGN_KEY_FILE ? readFileSync(process.env.MPD_SIGN_KEY_FILE, 'utf8') : '');
+const meta = { version, released: new Date().toISOString().slice(0, 10) };
+if (keyPem) {
+  const sig = crypto.sign('sha256', Buffer.from(html, 'utf8'), { key: keyPem, dsaEncoding: 'ieee-p1363' }).toString('base64');
+  const pub = crypto.createPublicKey(keyPem).export({ type: 'spki', format: 'der' }).toString('base64');
+  if (pub !== pkg.updateKey) { console.error('MPD_SIGN_KEY does not match updateKey in package.json'); process.exit(1); }
+  meta.sig = sig;
+}
+writeFileSync('dist/version.json', JSON.stringify(meta) + '\n');
 for (const f of ['icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']) copyFileSync(`src/assets/${f}`, `dist/web/${f}`);
 const head = `<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0b131b">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="HUMAID MPD">

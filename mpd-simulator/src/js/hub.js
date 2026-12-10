@@ -216,6 +216,35 @@ export class HubUI {
       s().log(ok ? 'warn' : 'info', ok ? `Live: SBP set point ${v} psi sent to the MPD system.` : 'Live: set point not sent (no WebSocket link).');
     }, 'warn');
     ui.refreshers.push(() => { send.disabled = !this.hub.cfg.allowWrite; });
+    // results and two-person approvals from the bridge
+    this.hub.onControlMsg = (m) => {
+      if (m.type === 'approval-request') { ui.toast(`Approval needed: ${m.user} asks SBP ${m.value} ${m.unit || 'psi'}.`, 6000); s().log('warn', `Live: ${m.user} requests SBP ${m.value} ${m.unit || 'psi'}; a second supervisor must approve.`); }
+      else if (m.type === 'setpoint-result') {
+        const t = m.pending ? 'Set point waits for a second supervisor to approve.' : m.ok ? 'Set point written to the MPD system.' : `Set point not written: ${m.error}`;
+        ui.toast(t, 5000); s().log(m.ok ? 'info' : 'warn', 'Live: ' + t);
+      }
+    };
+    g = ui.grp(p, 'Set-point approvals (two-person rule)');
+    const ap = document.createElement('div'); ap.className = 'approvals'; g.appendChild(ap);
+    let apKey = '';
+    ui.refreshers.push(() => {
+      const list = [...(this.hub.approvals?.values() || [])].filter((a) => a.exp > Date.now());
+      const lw = this.hub.lastWrite;
+      const key = list.map((a) => a.id).join() + '|' + (lw ? lw.at : '');
+      if (key === apKey) return; apKey = key;
+      ap.textContent = '';
+      if (!list.length) { const n = document.createElement('div'); n.className = 'muted'; n.textContent = 'No requests waiting.'; ap.appendChild(n); }
+      for (const a of list) {
+        const row = document.createElement('div'); row.className = 'approval';
+        const txt = document.createElement('span'); txt.textContent = `${a.user}: SBP ${a.value} ${a.unit || 'psi'}${a.well ? ' · ' + a.well : ''}`;
+        row.appendChild(txt);
+        const bb = ui.btns(row);
+        ui.btn(bb, 'Approve', () => { if (window.confirm(`Approve SBP ${a.value} psi requested by ${a.user}?`)) this.hub.send({ type: 'approve', id: a.id }); }, 'warn');
+        ui.btn(bb, 'Reject', () => this.hub.send({ type: 'reject', id: a.id }));
+        ap.appendChild(row);
+      }
+      if (lw) { const n = document.createElement('div'); n.className = 'muted'; n.textContent = `Last result: ${lw.pending ? 'waiting for approval' : lw.ok ? 'written' : 'not written – ' + (lw.error || '')} (${new Date(lw.at).toLocaleTimeString()})`; ap.appendChild(n); }
+    });
     g = ui.grp(p, 'Flow & pit (kick / loss detection)');
     ui.readouts(g, [
       ['Flow in', () => fmtU('flow', o().qIn)], ['Flow out', () => fmtU('flow', o().flowOut)], ['Δ flow (10 s filter)', () => fmtU('flow', o().deltaFlow)],

@@ -8,9 +8,19 @@
 //   GET /api/health            inputs and their state
 //   GET /*                     the web application (webRoot)
 // Set points from the HMI ({type:"setpoint", channel:"sbp", value}) are only
-// forwarded when "allowWrite": true, and every request is written to the audit log.
+// forwarded when "allowWrite": true, inside the configured limits, by an
+// admin or supervisor; with "twoPerson": true a second, different supervisor
+// must approve each one. Every request is written to a tamper-evident audit
+// log (each line carries the SHA-256 of the previous one: --verify-audit).
+//
+// Security (IEC 62443 / NIST SP 800-82 practice for a zone-boundary service):
+// browser requests and WebSocket upgrades are accepted only from the app's own
+// origins (same host, file://, localhost, the Android app) or the origins
+// listed in "allowOrigins"; security headers on every response; optional
+// HTTPS/WSS ("tls": {"cert": "file.pem", "key": "file.pem"}).
 
 import http from 'node:http';
+import https from 'node:https';
 import net from 'node:net';
 import dgram from 'node:dgram';
 import fs from 'node:fs';
@@ -37,6 +47,49 @@ export function verifyPassword(pw, stored) {
   return got.length === want.length && crypto.timingSafeEqual(got, want);
 }
 const WRITE_ROLES = new Set(['admin', 'supervisor']);
+// default limits for set points sent to the MPD system (psi)
+const LIMITS = { sbp: [0, 1500] };
+
+// ---------- tamper-evident audit log ----------
+// Each line: {at, ...entry, prev, hash}; hash = SHA-256(prev + JSON of the
+// entry without hash). Editing, removing or reordering lines breaks the chain.
+export function auditHash(prev, o) { return crypto.createHash('sha256').update(prev + JSON.stringify(o)).digest('hex'); }
+export function verifyAudit(file) {
+  if (!fs.existsSync(file)) return { ok: true, lines: 0 };
+  const lines = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean);
+  let prev = '0'.repeat(64);
+  for (let i = 0; i < lines.length; i++) {
+    let o; try { o = JSON.parse(lines[i]); } catch (e) { return { ok: false, lines: lines.length, badLine: i + 1, reason: 'not JSON' }; }
+    if (!o.hash) { prev = '0'.repeat(64); continue; } // lines written before chaining
+    const { hash, ...rest } = o;
+    if (rest.prev !== prev || auditHash(prev, rest) !== hash) return { ok: false, lines: lines.length, badLine: i + 1, reason: 'chain broken' };
+    prev = hash;
+  }
+  return { ok: true, lines: lines.length };
+}
+const lastAuditHash = (file) => {
+  try { const l = fs.readFileSync(file, 'utf8').trim().split('\n').pop(); return JSON.parse(l).hash || '0'.repeat(64); } catch (e) { return '0'.repeat(64); }
+};
+
+// origins a browser may call the bridge from
+export function originAllowed(origin, host, extra = []) {
+  if (!origin || origin === 'null') return true; // non-browser clients, file://
+  if (extra.includes('*') || extra.includes(origin)) return true;
+  let u; try { u = new URL(origin); } catch (e) { return false; }
+  if (u.host === host) return true; // the app served by this bridge
+  if (['localhost', '127.0.0.1', '[::1]'].includes(u.hostname)) return true; // desktop app, Android app, local copy
+  return u.protocol === 'capacitor:';
+}
+const SEC_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-site',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  // the single-file app uses inline scripts and styles; everything else is locked down
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ws: wss: http: https:; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+};
 
 // ---------- WITS0 stream parser ----------
 export function witsParser(onTags) {
@@ -149,7 +202,19 @@ export async function startBridge(cfg, { log = console.log } = {}) {
   const clients = new Set();
   let dirty = false;
   const base = cfg.baseDir || HERE;
-  const audit = (o) => { try { fs.appendFileSync(path.resolve(base, cfg.auditLog || 'setpoint_audit.log'), JSON.stringify({ at: new Date().toISOString(), ...o }) + '\n'); } catch (e) { log('audit log error', e.message); } };
+  const auditFile = path.resolve(base, cfg.auditLog || 'setpoint_audit.log');
+  let auditPrev = lastAuditHash(auditFile);
+  const audit = (o) => {
+    try {
+      const rec = { at: new Date().toISOString(), ...o, prev: auditPrev };
+      rec.hash = auditHash(auditPrev, rec);
+      fs.appendFileSync(auditFile, JSON.stringify(rec) + '\n');
+      auditPrev = rec.hash;
+    } catch (e) { log('audit log error', e.message); }
+  };
+  const allowOrigins = cfg.allowOrigins || [];
+  const limits = { ...LIMITS, ...(cfg.limits || {}) };
+  const pending = new Map(); // two-person approvals: id -> {entry, by, exp}
 
   const push = (src) => (tags) => {
     const now = Date.now();
@@ -255,9 +320,13 @@ export async function startBridge(cfg, { log = console.log } = {}) {
   // ---------- HTTP + WebSocket ----------
   const webRoot = path.resolve(base, cfg.webRoot || '../dist/web');
   const health = () => ({ ok: true, bridge: 'humaid-mpd-bridge', auth: authOn, allowWrite: !!cfg.allowWrite, tags: Object.keys(latest).length, clients: clients.size, inputs: inputs.map((s) => ({ name: s.name, type: s.type, state: s.state, messages: s.count, lastAgeSec: s.last ? (Date.now() - s.last) / 1000 : null, error: s.err })) });
-  const server = http.createServer((req, res) => {
+  const handler = (req, res) => {
     const url = new URL(req.url, 'http://x');
-    res.setHeader('Access-Control-Allow-Origin', '*');
+    for (const [k, v] of Object.entries(SEC_HEADERS)) res.setHeader(k, v);
+    if (tlsOpts) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+    const origin = req.headers.origin;
+    if (!originAllowed(origin, req.headers.host, allowOrigins)) { res.statusCode = 403; return res.end('origin not allowed'); }
+    if (origin) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); }
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
     if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
@@ -303,8 +372,21 @@ export async function startBridge(cfg, { log = console.log } = {}) {
       res.setHeader('Content-Type', MIME[path.extname(file)] || 'application/octet-stream');
       res.end(data);
     });
+  };
+  let tlsOpts = null;
+  if (cfg.tls?.cert && cfg.tls?.key) tlsOpts = { cert: fs.readFileSync(path.resolve(base, cfg.tls.cert)), key: fs.readFileSync(path.resolve(base, cfg.tls.key)) };
+  const server = tlsOpts ? https.createServer(tlsOpts, handler) : http.createServer(handler);
+  const wss = new WebSocketServer({
+    server, path: '/live', maxPayload: 64 * 1024,
+    verifyClient: ({ origin, req }) => originAllowed(origin, req.headers.host, allowOrigins),
   });
-  const wss = new WebSocketServer({ server, path: '/live' });
+  const toApprovers = (msg, except) => { for (const c of clients) if (c !== except && c.readyState === 1 && WRITE_ROLES.has(c.ses.role)) c.send(JSON.stringify(msg)); };
+  const doWrite = async (entry, ws) => {
+    const target = inputs.find((s) => s.write);
+    if (!target) { audit({ ...entry, result: 'refused: no writable input' }); return { ok: false, error: 'No writable input configured.' }; }
+    try { await target.write(entry.channel, +entry.value); audit({ ...entry, result: 'written', to: target.name }); return { ok: true }; }
+    catch (e) { audit({ ...entry, result: 'error: ' + e.message }); return { ok: false, error: e.message }; }
+  };
   wss.on('connection', (ws, req) => {
     const ses = sessionOf(req, new URL(req.url, 'http://x'));
     if (!ses) { ws.close(4401, 'sign in'); return; }
@@ -315,22 +397,49 @@ export async function startBridge(cfg, { log = console.log } = {}) {
     ws.on('close', () => clients.delete(ws));
     ws.on('message', async (raw) => {
       let m; try { m = JSON.parse(raw.toString()); } catch (e) { return; }
+      const reply = (o) => ws.send(JSON.stringify({ type: 'setpoint-result', ...o }));
+      if (m.type === 'approve' || m.type === 'reject') {
+        const p = pending.get(String(m.id));
+        if (!p || p.exp < Date.now()) { pending.delete(String(m.id)); return reply({ ok: false, error: 'This request is no longer pending.' }); }
+        if (!WRITE_ROLES.has(ws.ses.role)) return reply({ ok: false, error: 'Your role cannot approve set points.' });
+        if (ws.ses.email === p.entry.user) { audit({ ...p.entry, id: m.id, result: 'refused: self-approval' }); return reply({ ok: false, error: 'A second person must approve.' }); }
+        pending.delete(String(m.id));
+        let r;
+        if (m.type === 'reject') { audit({ ...p.entry, id: m.id, approver: ws.ses.email, result: 'rejected' }); r = { ok: false, error: `Rejected by ${ws.ses.email}` }; }
+        else r = await doWrite({ ...p.entry, id: m.id, approver: ws.ses.email }, ws);
+        reply({ ...r, id: m.id });
+        if (p.ws.readyState === 1 && p.ws !== ws) p.ws.send(JSON.stringify({ type: 'setpoint-result', id: m.id, ...r }));
+        return toApprovers({ type: 'approval-closed', id: m.id }, null);
+      }
       if (m.type !== 'setpoint') return;
-      const entry = { from: req.socket.remoteAddress, user: ws.ses.email, channel: m.channel, value: m.value, unit: m.unit, well: m.well };
-      if (!WRITE_ROLES.has(ws.ses.role)) { audit({ ...entry, result: 'refused: role ' + ws.ses.role }); return ws.send(JSON.stringify({ type: 'setpoint-result', ok: false, error: 'Your role cannot send set points.' })); }
-      if (!cfg.allowWrite) { audit({ ...entry, result: 'refused: allowWrite is false' }); return ws.send(JSON.stringify({ type: 'setpoint-result', ok: false, error: 'Bridge does not allow writes (allowWrite=false).' })); }
-      const target = inputs.find((s) => s.write);
-      if (!target) { audit({ ...entry, result: 'refused: no writable input' }); return ws.send(JSON.stringify({ type: 'setpoint-result', ok: false, error: 'No writable input configured.' })); }
-      try { await target.write(m.channel, +m.value); audit({ ...entry, result: 'written', to: target.name }); ws.send(JSON.stringify({ type: 'setpoint-result', ok: true })); }
-      catch (e) { audit({ ...entry, result: 'error: ' + e.message }); ws.send(JSON.stringify({ type: 'setpoint-result', ok: false, error: e.message })); }
+      const entry = { from: req.socket.remoteAddress, user: ws.ses.email, channel: String(m.channel || ''), value: +m.value, unit: m.unit, well: String(m.well || '').slice(0, 80) };
+      if (!WRITE_ROLES.has(ws.ses.role)) { audit({ ...entry, result: 'refused: role ' + ws.ses.role }); return reply({ ok: false, error: 'Your role cannot send set points.' }); }
+      if (!cfg.allowWrite) { audit({ ...entry, result: 'refused: allowWrite is false' }); return reply({ ok: false, error: 'Bridge does not allow writes (allowWrite=false).' }); }
+      const lim = limits[entry.channel];
+      if (!lim) { audit({ ...entry, result: 'refused: unknown channel' }); return reply({ ok: false, error: `Unknown set-point channel ${entry.channel}.` }); }
+      if (!Number.isFinite(entry.value) || entry.value < lim[0] || entry.value > lim[1]) { audit({ ...entry, result: `refused: outside ${lim[0]}..${lim[1]}` }); return reply({ ok: false, error: `Value outside the allowed range ${lim[0]}–${lim[1]}.` }); }
+      const now = Date.now();
+      if (ws.lastWrite && now - ws.lastWrite < (cfg.minWriteIntervalMs ?? 2000)) { audit({ ...entry, result: 'refused: too frequent' }); return reply({ ok: false, error: 'Wait a moment between set points.' }); }
+      ws.lastWrite = now;
+      if (cfg.twoPerson) {
+        if (!authOn) { audit({ ...entry, result: 'refused: two-person rule needs sign-in' }); return reply({ ok: false, error: 'Two-person approval needs sign-in (auth) on the bridge.' }); }
+        const id = crypto.randomBytes(6).toString('hex');
+        pending.set(id, { entry, ws, exp: now + (cfg.approvalSeconds || 120) * 1000 });
+        audit({ ...entry, id, result: 'pending approval' });
+        toApprovers({ type: 'approval-request', id, user: entry.user, channel: entry.channel, value: entry.value, unit: entry.unit, well: entry.well, exp: now + (cfg.approvalSeconds || 120) * 1000 }, ws);
+        return reply({ ok: true, pending: true, id, info: 'Waiting for a second supervisor to approve.' });
+      }
+      reply(await doWrite(entry, ws));
     });
   });
   await new Promise((r) => server.listen(cfg.port ?? 8090, cfg.host || '0.0.0.0', r));
   const port = server.address().port;
-  log(`HUMAID MPD bridge on http://localhost:${port}  (WebSocket ws://localhost:${port}/live, web root ${webRoot})`);
+  const sch = tlsOpts ? 'https' : 'http', wsch = tlsOpts ? 'wss' : 'ws';
+  log(`HUMAID MPD bridge on ${sch}://localhost:${port}  (WebSocket ${wsch}://localhost:${port}/live, web root ${webRoot})`);
+  if (!authOn && (cfg.host || '0.0.0.0') !== '127.0.0.1') log('WARNING: sign-in is off and the bridge listens on the network. Anyone on this network can read rig data. Set "auth": true or "host": "127.0.0.1".');
 
   return {
-    port, latest, health,
+    port, latest, health, auditFile,
     async stop() {
       clearInterval(flush);
       for (const s of inputs) { clearInterval(s.timer); clearTimeout(s.timer); s.sock?.destroy(); s.server?.close(); s.udp?.close(); s.mb?.close(); s.port?.close?.(); }
@@ -351,11 +460,19 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   fs.writeFileSync(file, JSON.stringify(users, null, 2));
   console.log(`${u ? 'Updated' : 'Added'} ${email} (${role}) in ${file}`);
   process.exit(0);
-} else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+} else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) && process.argv[2] !== '--verify-audit') {
   const cfgPath = path.resolve(process.argv[2] || path.join(HERE, 'bridge.config.json'));
   if (!fs.existsSync(cfgPath)) { console.error(`Config not found: ${cfgPath}\nCopy bridge.config.example.json to bridge.config.json and edit it.`); process.exit(1); }
   const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
   cfg.baseDir = path.dirname(cfgPath);
   const b = await startBridge(cfg);
   process.on('SIGINT', async () => { await b.stop(); process.exit(0); });
+}
+
+// node server.mjs --verify-audit [file]
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) && process.argv[2] === '--verify-audit') {
+  const f = path.resolve(process.argv[3] || path.join(HERE, 'setpoint_audit.log'));
+  const r = verifyAudit(f);
+  console.log(r.ok ? `audit log OK: ${r.lines} lines, chain intact (${f})` : `AUDIT LOG ALTERED at line ${r.badLine}: ${r.reason} (${f})`);
+  process.exit(r.ok ? 0 : 2);
 }
