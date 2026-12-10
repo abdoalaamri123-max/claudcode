@@ -35,10 +35,11 @@ console.log('toast:', await pg.textContent('#toast'));
 { const st = JSON.parse(await pg.evaluate(() => localStorage.getItem('humaid.mpd.auth.users')))[0].hash.split('$');
   console.log('after change, matches new:', crypto.pbkdf2Sync('New-pass-4567', Buffer.from(st[2], 'base64'), +st[1], 32, 'sha256').toString('base64') === st[3]); }
 await pg.screenshot({ path: `${out}/33_account.png` });
-await Promise.all([pg.waitForNavigation(), pg.click('#account-body button:has-text("Sign out")')]);
+await pg.click('#account-body button:has-text("Sign out")');
+if (!(await pg.evaluate(() => !!window.app))) fail('sign out should keep the app loaded behind the lock screen');
 await pg.waitForSelector('#login:not([hidden])');
 await pg.fill('#login-email', 'test@humaid-mpd.local'); await pg.fill('#login-pass', 'New-pass-4567'); await pg.click('#login-btn');
-await pg.waitForFunction(() => !!window.app, null, { timeout: 15000 }).then(() => console.log('signed in with the new password')).catch(async () => { console.log('err text:', await pg.textContent('#login-err'), 'users:', await pg.evaluate(() => localStorage.getItem('humaid.mpd.auth.users')));
+await pg.waitForFunction(() => document.querySelector('#login').hidden && app.running, null, { timeout: 15000 }).then(() => console.log('signed in with the new password')).catch(async () => { console.log('err text:', await pg.textContent('#login-err'), 'users:', await pg.evaluate(() => localStorage.getItem('humaid.mpd.auth.users')));
     const st = JSON.parse(await pg.evaluate(() => localStorage.getItem('humaid.mpd.auth.users')))[0].hash.split('$');
     for (const cand of ['Test-pass-123', 'New-pass-4567']) console.log(cand, crypto.pbkdf2Sync(cand, Buffer.from(st[2], 'base64'), +st[1], 32, 'sha256').toString('base64') === st[3]);
     console.log('typed:', await pg.inputValue('#login-pass'), await pg.inputValue('#login-email')); fail('new password not accepted'); });

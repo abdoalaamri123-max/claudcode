@@ -51,20 +51,24 @@ function drawWindow(box) {
   return ro;
 }
 
-export function signIn() {
-  const auth = new Auth();
-  window.__auth = auth;
-  const existing = auth.current();
-  if (existing || window.__MPD_PRESET__) return Promise.resolve({ auth, session: existing || { name: 'Operator', email: '', role: 'operator', mode: 'file' } });
+let waiting = null; // resolver of the current sign-in
+let bound = false;
+let fig = null;
+
+// Show the sign-in screen; resolves with the new session. Used at start-up
+// and after "Sign out" (no page reload, so nothing depends on storage timing).
+function showLogin(auth) {
   const el = $('#login');
+  el.classList.remove('out');
   el.hidden = false;
   document.getElementById('boot')?.remove();
-  const ro = drawWindow($('#login-fig'));
+  if (!fig) fig = drawWindow($('#login-fig'));
   $('#login-meta').textContent = auth.bridge ? `Connected to the rig data bridge at ${location.host}. Your password is checked by the bridge.` : 'Offline copy: the password is checked on this computer.';
   const show = $('#login-show'), pass = $('#login-pass');
-  show.addEventListener('click', () => { const on = pass.type === 'password'; pass.type = on ? 'text' : 'password'; show.textContent = on ? 'Hide' : 'Show'; show.setAttribute('aria-pressed', on); });
-  $('#login-email').focus();
-  return new Promise((resolve) => {
+  $('#login-err').textContent = ''; pass.value = ''; pass.type = 'password'; show.textContent = 'Show';
+  if (!bound) {
+    bound = true;
+    show.addEventListener('click', () => { const on = pass.type === 'password'; pass.type = on ? 'text' : 'password'; show.textContent = on ? 'Hide' : 'Show'; show.setAttribute('aria-pressed', on); });
     $('#login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = $('#login-btn'), err = $('#login-err');
@@ -75,23 +79,51 @@ export function signIn() {
       try {
         const session = await auth.login(email, pw, $('#login-remember').checked);
         el.classList.add('out');
-        setTimeout(() => { el.hidden = true; ro.disconnect(); }, 350);
-        resolve({ auth, session });
+        setTimeout(() => { el.hidden = true; }, 350);
+        pass.value = '';
+        const w = waiting; waiting = null; if (w) w({ auth, session });
       } catch (er) {
         err.textContent = er.message;
         el.querySelector('.login-card').classList.remove('shake'); void el.offsetWidth; el.querySelector('.login-card').classList.add('shake');
         pass.select();
       } finally { btn.disabled = false; btn.textContent = 'Sign in'; }
     });
-  });
+  }
+  $('#login-email').focus();
+  return new Promise((resolve) => { waiting = resolve; });
+}
+
+export function signIn() {
+  const auth = new Auth();
+  window.__auth = auth;
+  const existing = auth.current();
+  if (existing || window.__MPD_PRESET__) return Promise.resolve({ auth, session: existing || { name: 'Operator', email: '', role: 'operator', mode: 'file' } });
+  return showLogin(auth);
 }
 
 // account button + modal
-export function mountAccount(ui, auth, session) {
+export function mountAccount(ui, auth, session0) {
   const btn = $('#btn-account');
-  const initials = (session.name || session.email || '?').split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
-  btn.querySelector('.av').textContent = initials;
-  btn.title = `${session.name || ''} ${session.email || ''}`.trim();
+  let session = session0, initials = '';
+  const paint = () => {
+    initials = (session.name || session.email || '?').split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+    btn.querySelector('.av').textContent = initials;
+    btn.title = `${session.name || ''} ${session.email || ''}`.trim();
+  };
+  paint();
+  const signOut = () => {
+    auth.logout();
+    $('#m-account').hidden = true;
+    const app = ui.app;
+    if (app.mode === 'live') app.setMode('sim');
+    app.running = false; ui.tickClock?.();
+    showLogin(auth).then(({ session: s }) => {
+      session = s; paint();
+      app.session = s; app.hub.token = s.token || null;
+      app.running = true; ui.tickClock?.();
+      app.sim.log('info', `Signed in as ${s.email}.`);
+    });
+  };
   btn.addEventListener('click', () => {
     const b = $('#account-body');
     b.innerHTML = `<div class="acct"><div class="av big">${esc(initials)}</div><div><div class="acct-name">${esc(session.name || 'Operator')}</div><div class="muted">${esc(session.email || 'operator file')}</div><div class="chip">${esc(session.role)}</div></div></div>
@@ -107,7 +139,7 @@ export function mountAccount(ui, auth, session) {
         if (n !== $('#pw-new2').value) return ui.toast('The new passwords do not match.');
         try { await auth.changePassword($('#pw-old').value, n); ui.toast('Password changed.'); f.reset(); } catch (e) { ui.toast(e.message, 4500); }
       }, 'primary');
-      ui.btn(r, 'Sign out', () => { auth.logout(); ui.toast('Signing out…'); setTimeout(() => location.reload(), 1200); }, 'danger');
+      ui.btn(r, 'Sign out', signOut, 'danger');
     }
     $('#m-account').hidden = false;
   });
