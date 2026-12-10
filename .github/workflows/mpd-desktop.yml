@@ -1,15 +1,18 @@
-# Builds the desktop installers (Windows .exe, macOS .dmg, Linux AppImage).
-# Run it from the Actions tab, or push a tag such as mpd-v1.0.0 to also
-# publish a GitHub Release with the installers and the offline HTML file.
+# Builds the desktop installers (Windows .exe, macOS .dmg, Linux AppImage)
+# and publishes a GitHub Release named mpd-v<version> (from package.json).
+# Triggers: the Actions tab, a tag mpd-v*, or any commit whose message
+# contains [release].
 name: MPD · desktop installers
 on:
   workflow_dispatch:
   push:
     tags: ['mpd-v*']
+    branches: ['**']
 permissions:
   contents: write
 jobs:
   build:
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/') || contains(github.event.head_commit.message, '[release]')
     strategy:
       fail-fast: false
       matrix:
@@ -35,7 +38,7 @@ jobs:
             mpd-simulator/desktop/dist/*.AppImage
           if-no-files-found: ignore
   release:
-    if: startsWith(github.ref, 'refs/tags/mpd-v')
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/') || contains(github.event.head_commit.message, '[release]')
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -50,4 +53,8 @@ jobs:
         run: |
           cp mpd-simulator/dist/mpd_simulator.html installers/HUMAID-MPD-offline.html
           (cd mpd-simulator && zip -r ../installers/HUMAID-MPD-bridge.zip bridge -x 'bridge/node_modules/*' 'bridge/bridge.config.json')
-          gh release create "$GITHUB_REF_NAME" installers/* --title "HUMAID ALAAMRI MPD $GITHUB_REF_NAME" --notes "Desktop installers (Windows, macOS, Linux), offline single-file HMI and the rig data bridge."
+          V=$(node -p "require('./mpd-simulator/package.json').version")
+          TAG=$([[ "$GITHUB_REF" == refs/tags/* ]] && echo "$GITHUB_REF_NAME" || echo "mpd-v$V")
+          NOTES="HUMAID ALAAMRI MPD $V: Windows installer (.exe setup and portable), macOS .dmg, Linux AppImage, the offline single-file HMI and the rig data bridge. Sign in with the account issued by the system owner and change the password at first sign-in. Installers are not code-signed: Windows SmartScreen may ask you to confirm (More info > Run anyway)."
+          if gh release view "$TAG" >/dev/null 2>&1; then gh release upload "$TAG" installers/* --clobber
+          else gh release create "$TAG" installers/* --target "$GITHUB_SHA" --title "HUMAID ALAAMRI MPD $V" --notes "$NOTES"; fi
