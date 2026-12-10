@@ -1,8 +1,8 @@
-# Builds the desktop installers (Windows .exe, macOS .dmg, Linux AppImage)
+# Builds the desktop installers (Windows .exe, Linux AppImage) and the Android .apk; macOS .dmg can be built locally
 # and publishes a GitHub Release named mpd-v<version> (from package.json).
 # Triggers: the Actions tab, a tag mpd-v*, or any commit whose message
 # contains [release].
-name: MPD · installers (Windows, macOS, Linux, Android)
+name: MPD · installers (Windows, Linux, Android)
 on:
   workflow_dispatch:
   push:
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -88,6 +88,6 @@ jobs:
           (cd mpd-simulator && zip -r ../installers/HUMAID-MPD-bridge.zip bridge -x 'bridge/node_modules/*' 'bridge/bridge.config.json')
           V=$(node -p "require('./mpd-simulator/package.json').version")
           TAG=$([[ "$GITHUB_REF" == refs/tags/* ]] && echo "$GITHUB_REF_NAME" || echo "mpd-v$V")
-          NOTES="HUMAID ALAAMRI MPD $V: Windows installer (.exe setup and portable), Android .apk (tablets and phones), macOS .dmg, Linux AppImage, the offline single-file HMI and the rig data bridge. Sign in with the account issued by the system owner and change the password at first sign-in. Installers are not code-signed: Windows SmartScreen may ask you to confirm (More info > Run anyway); on Android allow installing from this source. iPad: open the web app in Safari and use Share > Add to Home Screen."
+          NOTES="HUMAID ALAAMRI MPD $V: Windows installer (.exe setup and portable), Android .apk (tablets and phones), Linux AppImage, the offline single-file HMI and the rig data bridge. Sign in with the account issued by the system owner and change the password at first sign-in. Installers are not code-signed: Windows SmartScreen may ask you to confirm (More info > Run anyway); on Android allow installing from this source. iPad: open the web app in Safari and use Share > Add to Home Screen."
           if gh release view "$TAG" >/dev/null 2>&1; then gh release upload "$TAG" installers/* --clobber
           else gh release create "$TAG" installers/* --target "$GITHUB_SHA" --title "HUMAID ALAAMRI MPD $V" --notes "$NOTES"; fi

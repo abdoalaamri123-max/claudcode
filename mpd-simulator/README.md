@@ -27,7 +27,7 @@ An integrated Managed Pressure Drilling application: training simulator, live ad
 | الطريقة | الاستخدام |
 |---|---|
 | `dist/mpd_simulator.html` | ملف واحد يعمل دون إنترنت ودون تثبيت، ويضم المحاكاة والاستيراد ووضع Live مع المصدر التجريبي وإعادة التشغيل. |
-| **تطبيق سطح المكتب** (Windows `.exe`، macOS `.dmg`، Linux `.AppImage`) | يشغّل الجسر داخلياً ويفتح الواجهة، وهو الخيار المناسب لحاسوب الحفارة. يُبنى تلقائياً عبر GitHub Actions. |
+| **تطبيق سطح المكتب** (Windows `.exe`، Linux `.AppImage`؛ وmacOS `.dmg` يُبنى محلياً) | يشغّل الجسر داخلياً ويفتح الواجهة، وهو الخيار المناسب لحاسوب الحفارة. يُبنى تلقائياً عبر GitHub Actions. |
 | **الجسر + المتصفح** | `cd bridge && npm install && npm start`، ثم افتح `http://localhost:8090`. يمكن لأي جهاز على الشبكة فتح الواجهة. |
 | **تطبيق ويب قابل للتثبيت (PWA)** | محتوى `dist/web/`، ويُنشر على GitHub Pages عبر workflow جاهز. |
 
@@ -92,7 +92,7 @@ cd desktop && npm install && npm run dist            # desktop installer for thi
 ## GitHub Actions
 
 - `MPD · tests`: يعمل عند كل push، ويشغّل كل الاختبارات أعلاه.
-- `MPD · installers`: يبني مثبّتات Windows وAndroid وmacOS وLinux، وينشر Release باسم `mpd-v<version>`. يُشغَّل يدوياً من تبويب Actions، أو بدفع tag `mpd-v*`، أو بأي commit تحتوي رسالته على `[release]`.
+- `MPD · installers`: يبني مثبّتات Windows وAndroid وLinux، وينشر Release باسم `mpd-v<version>`. يُشغَّل يدوياً من تبويب Actions، أو بدفع tag `mpd-v*`، أو بأي commit تحتوي رسالته على `[release]`.
 - `MPD · web app on GitHub Pages`: يُشغَّل يدوياً بعد تفعيل Pages (Settings ← Pages ← Source: GitHub Actions).
 
 ## حدود النموذج / Model limits

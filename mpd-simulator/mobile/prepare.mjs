@@ -5,6 +5,7 @@ cpSync('../dist/web', 'www', { recursive: true, force: true });
 mkdirSync('assets', { recursive: true });
 copyFileSync('../src/assets/icon-1024.png', 'assets/icon-only.png');
 copyFileSync('../src/assets/icon-1024.png', 'assets/icon-foreground.png');
+copyFileSync('../src/assets/icon-background.png', 'assets/icon-background.png');
 copyFileSync('../src/assets/icon-1024.png', 'assets/splash.png');
 copyFileSync('../src/assets/icon-1024.png', 'assets/splash-dark.png');
 console.log('mobile web assets prepared');
