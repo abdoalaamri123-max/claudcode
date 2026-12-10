@@ -1,0 +1,74 @@
+{
+  "name": "humaid-mpd-desktop",
+  "productName": "HUMAID ALAAMRI MPD",
+  "version": "1.0.0",
+  "description": "HUMAID ALAAMRI MPD: simulator, live advisory HMI and rig data bridge",
+  "author": "HUMAID ALAAMRI",
+  "type": "module",
+  "main": "main.mjs",
+  "scripts": {
+    "prepare-app": "node prepare.mjs",
+    "start": "node prepare.mjs && electron .",
+    "dist": "node prepare.mjs && electron-builder --publish never"
+  },
+  "dependencies": {
+    "ws": "8.18.0"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.humaidalaamri.mpd",
+    "productName": "HUMAID ALAAMRI MPD",
+    "files": [
+      "main.mjs",
+      "bridge/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "web",
+        "to": "web"
+      },
+      {
+        "from": "bridge.config.default.json",
+        "to": "bridge.config.default.json"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Science"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "artifactName": "HUMAID-MPD-${version}-${os}-${arch}.${ext}",
+    "publish": null,
+    "directories": {
+      "buildResources": "buildres",
+      "output": "dist"
+    },
+    "icon": "buildres/icon.png"
+  },
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abdoalaamri123-max/claudcode.git"
+  }
+}

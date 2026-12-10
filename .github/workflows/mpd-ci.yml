@@ -1,0 +1,27 @@
+# Engine, import, live-mode and bridge tests for the HUMAID ALAAMRI MPD app.
+name: MPD · tests
+on:
+  push:
+    paths: ['mpd-simulator/**', '.github/workflows/mpd-*.yml']
+  pull_request:
+    paths: ['mpd-simulator/**']
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mpd-simulator } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci || npm install
+      - run: npm run build
+      - run: node test/engine.mjs && node test/engine2.mjs
+      - run: (cd bridge && npm install --omit=optional)
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: mkdir -p test/shots && node test/smoke.mjs test/shots && node test/live.mjs test/shots && node test/bridge.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-screenshots, path: mpd-simulator/test/shots }
+      - uses: actions/upload-artifact@v4
+        with: { name: mpd-web-app, path: mpd-simulator/dist }

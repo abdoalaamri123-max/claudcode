@@ -1,39 +1,77 @@
-# HUMAID ALAAMRI · MPD Simulator & Control HMI
+# HUMAID ALAAMRI · MPD
 
-محاكي تدريبي للحفر بالضغط المُدار (MPD) يعمل بالكامل داخل المتصفح في ملف HTML واحد دون اتصال بالإنترنت.
-A browser-based, offline, single-file training simulator for Managed Pressure Drilling (MPD).
+نظام متكامل للحفر بالضغط المُدار (MPD)، يجمع ثلاث وظائف في تطبيق واحد:
 
-> **تنبيه / Disclaimer:** أداة تدريب وتعليم فقط، وليست مخصصة لاتخاذ قرارات تشغيلية في الموقع.
-> Training and education only — not for operational decisions.
+1. **محاكي تدريبي** لكل عمليات MPD.
+2. **واجهة مراقبة وإرشاد حية (Live advisory HMI)** تعمل على بيانات الحفارة الفعلية.
+3. **جسر بيانات (Bridge)** يقرأ WITS0 وModbus وملفات CSV المتنامية، ويرسل البيانات إلى الواجهة.
 
-## التشغيل / Run
-افتح الملف `dist/mpd_simulator.html` في أي متصفح حديث. لا يحتاج إلى خادم ولا إلى إنترنت.
-Open `dist/mpd_simulator.html` in any modern browser.
+An integrated Managed Pressure Drilling application: training simulator, live advisory HMI on real rig data, and a rig data bridge, delivered as a desktop app, an installable web app and a single offline HTML file.
 
-## البناء / Build
-```bash
-npm install
-npm run build      # -> dist/mpd_simulator.html , dist/index.html
-node test/engine.mjs && node test/engine2.mjs   # engine regression checks
-node test/smoke.mjs test/shots                   # UI smoke test (Playwright)
+> **مسؤولية القرار:** وضع Live إرشادي، والقرار يبقى لمشرف MPD. إرسال نقاط الضبط إلى نظام التحكم معطّل افتراضياً، ويحتاج تفعيلاً صريحاً في الواجهة وفي الجسر، وكل طلب يُسجَّل في سجل تدقيق.
+> Live mode is advisory. Writing set points is off by default, needs explicit enabling in both the HMI and the bridge, and every request is audit-logged.
+
+## طرق التشغيل / Ways to run
+
+| الطريقة | الاستخدام |
+|---|---|
+| `dist/mpd_simulator.html` | ملف واحد يعمل دون إنترنت ودون تثبيت، ويضم المحاكاة والاستيراد ووضع Live مع المصدر التجريبي وإعادة التشغيل. |
+| **تطبيق سطح المكتب** (Windows `.exe`، macOS `.dmg`، Linux `.AppImage`) | يشغّل الجسر داخلياً ويفتح الواجهة، وهو الخيار المناسب لحاسوب الحفارة. يُبنى تلقائياً عبر GitHub Actions. |
+| **الجسر + المتصفح** | `cd bridge && npm install && npm start`، ثم افتح `http://localhost:8090`. يمكن لأي جهاز على الشبكة فتح الواجهة. |
+| **تطبيق ويب قابل للتثبيت (PWA)** | محتوى `dist/web/`، ويُنشر على GitHub Pages عبر workflow جاهز. |
+
+## الربط بالحفارة / Rig connection
+
+```
+WITS0 (TCP client/server, UDP, serial) ┐
+Modbus TCP (PLC MPD: choke, PWD, BP)   ├─► bridge ──WebSocket /live──► HMI (Live mode)
+CSV historian export (tail)            ┘        └─ HTTP /api/latest, /api/health
+                                    HMI ──setpoint (allowWrite only)──► bridge ──► Modbus write + audit log
 ```
 
-## الميزات / Features
-- توأم رقمي ثلاثي الأبعاد (Three.js) للحفارة: البرج، وRCD، وBOP، ومشعب الخنق، ومقياس Coriolis، وMGS، ومضخات الطين ومضخة الضغط الخلفي، والأحواض، ومسار البئر المنحرف. يدعم التلميحات عند المرور بالمؤشر، والتحريك والتكبير، والأشعة السينية للتغليف.
-- عروض ثنائية الأبعاد: مقطع البئر مع الموائع، ومخطط P&ID لدورة MPD المغلقة، والمسح الاتجاهي، وتجميعة BHA المكوّنة من 22 عنصراً.
-- محرك هيدروليكي: Herschel-Bulkley على طريقة API RP 13D، وحلقة قابلة للانضغاط، وقانون الخنق، وتحكم CBHP بالتغذية الأمامية وPI، ومضخة ضغط خلفي في وضع آلي.
-- العمليات: الحفر والوصلات، وPOOH/RIH مع السحب والاندفاع (Burkhardt)، وإنزال التغليف، والتسميت مع MPD وبدونه، وورقة القتل (Driller's وW&W)، واختبارات FIT/LOT/DLOT، وبصمة MPD، والسيناريوهات (الركلة، والفقد، وتسرب مطاط RCD، وتعطل المضخة)، ومخطِّط المرحلة التالية.
-- الوحدات: حقلية أو مترية أو مختلطة، مع ECD بوحدات ppg وpcf وSG وkg/m³ وkPa/m.
-- مخططات زمنية بقراءة عند المرور بالمؤشر، ونافذة الضغط مقابل العمق، و8 سمات، ولوحات قابلة للسحب، ولقطة شاشة وتسجيل فيديو، وتصدير ملف مشغّل مستقل، وحفظ الجلسة بصيغة JSON، وتصدير CSV.
+- **ملف الإعداد:** `bridge/bridge.config.json`، وانطلق من `bridge.config.example.json`. في تطبيق سطح المكتب تفتحه من File ← Edit bridge configuration.
+- **ربط القنوات (Channel mapping):** الافتراضي هو رموز WITS0 الشائعة في السجل 01. تحقّق منها مقابل إعدادات WITS في حفارتك، وعدّل الرمز والوحدة والمعامل والإزاحة لكل قناة. الربط يُصدَّر ويُستورد بصيغة JSON.
+- **القنوات المطلوبة للحساب:** عمق اللقمة، وعمق البئر، والتدفق الداخل والخارج، وSBP. **قنوات اختيارية:** PWD، وكثافة الطين، وحجم الحوض، وموضع الخانق، ومضخة الضغط الخلفي، ونقطة ضبط نظام MPD، وRPM وWOB وROP والعزم.
 
-## مصدر البيانات / Data provenance
+## ما يحسبه وضع Live / Live calculations
+
+- ضغط القاع وECD عند TD وعند الحذاء، من نموذج Herschel-Bulkley على التدفق وSBP والعمق المقاسة، مع تتبّع كثافة الطين الداخل.
+- معايرة بطيئة على PWD، وتنبيه عند ابتعاد النموذج عن القراءة.
+- قيمة SBP المطلوبة لتثبيت هدف ضغط القاع، والفرق بينها وبين SBP الفعلي.
+- كشف الركلة والفقد من Δflow المرشّح ومن اتجاه حجم الحوض، وتنبيهات نافذة الضغط، وجودة البيانات (قنوات متأخرة أو مفقودة).
+- مسجّل لكل ثانية يُصدَّر بصيغة CSV.
+
+## البيانات / Data import
+
+الملفات المدعومة: Excel `.xlsx`، وCSV/TSV/TXT، وLAS 2.0، وJSON (جلسة أو بئر أو مشروع)، أو جدول يُلصق من Excel. تتعرّف الواجهة على الأعمدة والوحدات من العناوين، وتعرض معاينة قبل الاعتماد.
+
+يمكن استيراد: المسح الاتجاهي، وجدول PPFG، وتجميعة BHA، والتغليف، والثقب المفتوح، وسجل زمني لإعادة التشغيل. توجد كذلك مكتبة آبار متعددة، وتصدير المشروع واستيراده.
+
+## مصدر البيانات الافتراضية / Default data provenance
+
 | البند | الحالة |
 |---|---|
-| سائل الحفر OBM بكثافة 91 pcf، وخصائصه الريولوجية، والتغليف 13-3/8" عند 5,366 ft، والثقب المفتوح حتى 6,624 ft، وأسماء مكونات BHA | من بيانات المستخدم (HUMAID 1) |
-| محطات المسح الـ71 | **عينة**، والمحطات الحقيقية كانت في صور فقط. استبدلها من نافذة Well setup ← Survey ← Paste |
-| أطوال مكونات BHA | **عينة**، فاستبدلها بالأطوال الحقيقية |
-| جدول ضغط المسام والكسر (PPFG) | **عينة**، فاستبدله ببيانات البئر |
+| سائل الحفر OBM بكثافة 91 pcf، وخصائصه الريولوجية، والتغليف 13-3/8" عند 5,366 ft، والثقب حتى 6,624 ft، وأسماء مكونات BHA | من بيانات HUMAID 1 |
+| محطات المسح الـ71، وأطوال BHA، وجدول PPFG | **عينات**: استبدلها بالبيانات الحقيقية عبر Import data |
+
+## البناء والاختبار / Build & test
+
+```bash
+npm install && npm run build          # dist/mpd_simulator.html, dist/web/
+node test/engine.mjs && node test/engine2.mjs
+node test/smoke.mjs test/shots        # UI (Playwright)
+node test/live.mjs test/shots         # live mode, demo, replay, xlsx/csv/las import, library
+(cd bridge && npm install) && node test/bridge.mjs   # WITS0 + Modbus + CSV → bridge → HMI → PLC write
+cd desktop && npm install && npm run dist            # desktop installer for this OS
+```
+
+## GitHub Actions
+
+- `MPD · tests`: يعمل عند كل push، ويشغّل كل الاختبارات أعلاه.
+- `MPD · desktop installers`: يُشغَّل يدوياً من تبويب Actions، أو بدفع tag مثل `mpd-v1.0.0`، فيبني مثبّتات Windows وmacOS وLinux وينشئ Release.
+- `MPD · web app on GitHub Pages`: يُشغَّل يدوياً بعد تفعيل Pages (Settings ← Pages ← Source: GitHub Actions).
 
 ## حدود النموذج / Model limits
-نموذج أحادي البعد ومُبسّط: الغاز يتبع قانون Boyle مع انزلاق، وتأثير الحرارة على الكثافة والريولوجيا غير مُنمذج، والتدفق الداخل والفقد يتبعان مؤشرات خطية. النتائج لأغراض التدريب ويجب معايرتها ببيانات حقلية.
-1-D simplified model; no thermal/PVT compositional effects; linear influx/loss indices. Calibrate against field data before relying on any number.
+
+نموذج هيدروليكي أحادي البعد. لا يحسب تأثير الحرارة والضغط على الكثافة والريولوجيا، والغاز يتبع قانون Boyle مع انزلاق مبسّط. عاير النموذج على PWD أو بصمة MPD للبئر قبل الاعتماد على أرقامه.
+1-D hydraulics; no thermal/PVT effects; simplified gas. Calibrate with PWD or an MPD fingerprint.

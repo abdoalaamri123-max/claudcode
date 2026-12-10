@@ -1,0 +1,5 @@
+node_modules/
+web/
+bridge/
+bridge.config.default.json
+dist/

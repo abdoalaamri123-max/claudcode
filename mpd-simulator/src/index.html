@@ -34,7 +34,11 @@
     <div id="clock-date">—</div>
     <div id="clock-time">—</div>
   </div>
-  <div class="simtime"><span class="muted">SIM</span> <span id="sim-time">00:00:00</span></div>
+  <div class="mode-wrap">
+    <div class="seg mode-switch" id="mode-switch" role="group" aria-label="Operating mode"><button data-mode="sim" class="on" type="button">Simulator</button><button data-mode="live" type="button">Live</button></div>
+    <button class="live-pill" id="live-pill" data-st="off" type="button">Data hub</button>
+  </div>
+  <div class="simtime"><span class="muted" id="time-lbl">SIM</span> <span id="sim-time">00:00:00</span></div>
   <div class="btn-group" role="group" aria-label="Run control">
     <button id="btn-run" class="btn primary" title="Pause / resume (Space)">❚❚ Pause</button>
     <button class="btn speed" data-speed="1">1×</button>
@@ -44,7 +48,10 @@
     <button class="btn speed" data-speed="30">30×</button>
   </div>
   <div class="menus">
+    <button class="btn" data-modal="m-wells">Wells</button>
     <button class="btn" data-modal="m-well">Well setup</button>
+    <button class="btn" data-modal="m-import">Import data</button>
+    <button class="btn" data-modal="m-live">Live data</button>
     <button class="btn" data-modal="m-units">Units</button>
     <button class="btn" data-modal="m-theme">Theme</button>
     <button class="btn" id="btn-layout">Layout ▾</button>
@@ -153,9 +160,11 @@
         <div class="pbtns"><button class="pmin">–</button><button class="pmax">⤢</button></div></header>
       <div class="pb">
         <nav class="tabs wrap" id="con-tabs">
-          <button data-con="mpd" class="on">MPD</button><button data-con="drill">Drilling</button><button data-con="trip">Trip &amp; casing</button><button data-con="cement">Cement</button><button data-con="kill">Well control</button><button data-con="tests">FIT · LOT · Fingerprint</button><button data-con="faults">Scenarios</button><button data-con="plan">Next plan</button>
+          <button data-con="live" class="live-tab">Live</button><button data-con="mpd" class="on">MPD</button><button data-con="drill">Drilling</button><button data-con="trip">Trip &amp; casing</button><button data-con="cement">Cement</button><button data-con="kill">Well control</button><button data-con="tests">FIT · LOT · Fingerprint</button><button data-con="faults">Scenarios</button><button data-con="plan">Next plan</button>
         </nav>
+        <div class="con-pane" data-pane="live" id="con-live"></div>
         <div class="con-pane on" data-pane="mpd" id="con-mpd"></div>
+        <div class="live-lock" id="live-lock" hidden>Live mode: simulator controls are locked. Use the <b>Live</b> tab.</div>
         <div class="con-pane" data-pane="drill" id="con-drill"></div>
         <div class="con-pane" data-pane="trip" id="con-trip"></div>
         <div class="con-pane" data-pane="cement" id="con-cement"></div>
@@ -170,7 +179,7 @@
 
 <footer class="foot">
   <span>HUMAID ALAAMRI · MPD Simulator &amp; Control HMI · <span id="foot-well">HUMAID 1</span></span>
-  <span class="muted">Training simulator. Simplified physics: not for operational decisions.</span>
+  <span class="muted" id="foot-note">Simulator mode · Live mode is advisory: decisions stay with the MPD supervisor.</span>
 </footer>
 
 <!-- Modals -->
@@ -199,6 +208,30 @@
 <div class="modal" id="m-help" hidden><div class="mbox wide">
   <header><h3>About this simulator</h3><button class="mclose" aria-label="Close">✕</button></header>
   <div class="mbody scrolly" id="help-body"></div>
+</div></div>
+
+<div class="modal" id="m-live" hidden><div class="mbox wide">
+  <header><h3>Live data hub · <span class="wname">HUMAID 1</span></h3><button class="mclose" aria-label="Close">✕</button></header>
+  <nav class="tabs" id="live-tabs"><button data-lt="conn" class="on">Connection</button><button data-lt="map">Channel mapping</button><button data-lt="mon">Monitor</button><button data-lt="rec">Recorder</button></nav>
+  <div class="mbody scrolly" id="live-body"></div>
+</div></div>
+
+<div class="modal" id="m-import" hidden><div class="mbox wide">
+  <header><h3>Import data into <span class="wname">HUMAID 1</span></h3><button class="mclose" aria-label="Close">✕</button></header>
+  <div class="mbody scrolly">
+    <div class="imp-top">
+      <label class="drop" id="imp-drop"><input type="file" id="imp-file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.las,.json" hidden><b>Drop a file here or click to choose</b><span class="muted">Excel .xlsx · CSV / TSV / TXT · LAS 2.0 · JSON (session, well or project)</span></label>
+      <div class="paste"><textarea id="imp-paste" placeholder="…or paste a table copied from Excel (with its header row)" aria-label="Paste table"></textarea><button class="btn" id="imp-paste-go" type="button">Read pasted table</button></div>
+    </div>
+    <label class="field" style="max-width:420px"><span>Import as</span><select id="imp-target"></select></label>
+    <div id="imp-map"><p class="note">Choose, drop or paste a file first.</p></div>
+  </div>
+  <footer><span class="muted">Columns and units are guessed from the headers: check them in the preview.</span><button class="btn primary" id="imp-apply" type="button">Import</button></footer>
+</div></div>
+
+<div class="modal" id="m-wells" hidden><div class="mbox wide">
+  <header><h3>Well library</h3><button class="mclose" aria-label="Close">✕</button></header>
+  <div class="mbody scrolly" id="wells-body"></div>
 </div></div>
 
 <div class="toast" id="toast" hidden></div>

@@ -7,6 +7,8 @@ import { WellView, PidView, SurveyView, BhaView } from './view2d.js';
 import { Twin3D } from './twin3d.js';
 import { UI } from './ui.js';
 import { onUnitsChange, units } from './units.js';
+import { LiveHub } from './live.js';
+import { library } from './hub.js';
 
 // Capture the untouched document first: it is the template for the
 // "send to someone" operator file.
@@ -29,6 +31,10 @@ class App {
     if (preset?.units) Object.assign(units, preset.units);
     if (preset?.theme) document.documentElement.dataset.theme = preset.theme;
     this.sim = new Simulator(well);
+    this.mode = 'sim';
+    this.hub = new LiveHub();
+    this.hub.bblPerStk = well.pumps.bblPerStk;
+    if (!Object.keys(library.all()).length) library.put(well);
     if (preset?.state) this.applyState(preset.state);
     this.ui = new UI(this);
     refreshChartColors();
@@ -110,6 +116,52 @@ class App {
     $('#twin-depth').addEventListener('input', (e) => this.twin.ok && this.twin.scrollTo(+e.target.value / 1000));
   }
 
+  // Simulator <-> Live advisory mode
+  setMode(m, connect = false) {
+    if (m === 'live') {
+      if (this.mode !== 'live') {
+        this.mode = 'live';
+        this.sim.history = []; this.sim.t = 0; this.sim.proc = null; this.sim.trip.dir = 0;
+        this.sim.log('info', 'LIVE mode: the model now runs on measured rig data. Simulator controls are locked.');
+        document.body.classList.add('live-mode'); document.getElementById('live-lock').hidden = false;
+        document.getElementById('time-lbl').textContent = 'LIVE';
+        connect = true;
+      }
+      this.hub.bblPerStk = this.sim.well.pumps.bblPerStk;
+      if (connect) {
+        if (this.hub.cfg.type === 'demo') { const w = structuredClone(this.sim.well); w.bitMD = w.holeTD; this.demoSim = new Simulator(w); this.demoAcc = 0; }
+        else this.demoSim = null;
+        this.hub.connect(this.sim.well);
+      }
+      this.ui.buildConsole();
+      document.querySelector('#con-tabs [data-con="live"]').click();
+    } else if (this.mode !== 'sim') {
+      this.mode = 'sim';
+      this.hub.disconnect(); this.demoSim = null;
+      document.body.classList.remove('live-mode'); document.getElementById('live-lock').hidden = true;
+      document.getElementById('time-lbl').textContent = 'SIM';
+      this.restart(structuredClone(this.sim.well));
+      this.sim.log('info', 'Back to SIMULATOR mode at the last live state of the well.');
+      document.querySelector('#con-tabs [data-con="mpd"]').click();
+    }
+    this.ui.hub.pill();
+  }
+
+  // demo source: a second simulator publishes WITS0-style tags once a second
+  demoTick(dt) {
+    const d = this.demoSim; if (!d) return;
+    let t = dt; while (t > 1e-6) { const k = Math.min(0.1, t); d.step(k); t -= k; }
+    this.demoAcc += dt;
+    if (this.demoAcc < 1) return;
+    this.demoAcc = 0;
+    const o = d.out, n = (a) => (Math.random() - 0.5) * a;
+    this.hub.ingest({
+      '0108': d.bitMD, '0110': d.well.holeTD, '0130': o.qIn + n(4), '0131': o.flowOut + n(6), '0123': o.sbp + n(3), '0121': o.spp + n(10),
+      CHOKE: o.choke, BPQ: o.qBp, PWD: o.pBit + 35 + n(4), '0126': d.pit.vol + n(0.1), '0124': d.well.mud.mw, '0125': d.well.mud.mw + 0.02,
+      '0120': o.rpm, '0116': o.wob, '0113': o.rop, '0118': o.torque, '0114': o.hookload, SPM: o.spm, SBPSP: o.sbpSp, GAS: o.gasRate > 0 ? 12 : 0.4 + n(0.1),
+    });
+  }
+
   togglePause() { this.running = !this.running; this.ui.tickClock(); }
 
   restart(well) {
@@ -139,7 +191,18 @@ class App {
   loop(now) {
     const realDt = Math.min(0.25, (now - this.last) / 1000);
     this.last = now;
-    if (this.running) {
+    if (this.mode === 'live') {
+      this.demoTick(realDt);
+      const hub = this.hub;
+      this.sim.liveStep(realDt, hub.snapshot(), { pwdCal: hub.cfg.pwdCal, stale: hub.stale(), missing: hub.status === 'live' && hub.msgCount > 3 ? hub.missing() : [] });
+      this.recAcc = (this.recAcc || 0) + realDt;
+      if (this.recAcc >= 1 && hub.status === 'live') {
+        this.recAcc = 0;
+        const o = this.sim.out;
+        hub.record(this.sim.t, { bit_md: o.bitMD, hole_td: o.holeTD, flow_in: o.qIn, flow_out: o.flowOut, bp_pump: o.qBp, sbp: o.sbp, sbp_rec: o.sbpRec, spp: o.spp, pwd: o.pwdMeas, bhp_est: o.bhp, bhp_model: o.bhpModel, bhp_target: o.bhpSp, ecd_td: o.ecdBit, margin_pore: o.marginPore, margin_frac: o.marginFrac, delta_flow: o.deltaFlow, pit_gain: o.pitGain, choke: o.choke, rop: o.rop, rpm: o.rpm, wob: o.wob, mw_in: o.mwIn });
+      }
+      if ((this.pillAcc = (this.pillAcc || 0) + realDt) > 1) { this.pillAcc = 0; this.ui.hub.pill(); }
+    } else if (this.running) {
       let simDt = realDt * this.speed;
       let n = 0;
       while (simDt > 1e-6 && n < 80) { const d = Math.min(0.1, simDt); this.sim.step(d); simDt -= d; n++; }

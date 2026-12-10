@@ -1,0 +1,24 @@
+{
+  "port": 8090,
+  "host": "0.0.0.0",
+  "webRoot": "../dist/web",
+  "allowWrite": false,
+  "auditLog": "setpoint_audit.log",
+  "inputs": [
+    { "type": "wits0-tcp-client", "name": "Mud logging WITS", "host": "192.168.1.50", "port": 5000, "enabled": false },
+    { "type": "wits0-tcp-server", "name": "WITS push", "port": 5001, "enabled": false },
+    { "type": "wits0-udp", "name": "WITS UDP", "port": 5002, "enabled": false },
+    { "type": "wits0-serial", "name": "WITS serial", "path": "COM3", "baudRate": 9600, "enabled": false },
+    { "type": "modbus-tcp", "name": "MPD PLC", "host": "192.168.1.60", "port": 502, "unitId": 1, "pollMs": 1000, "wordOrder": "ABCD", "enabled": false,
+      "registers": [
+        { "tag": "CHOKE", "fn": 3, "addr": 100, "type": "float32" },
+        { "tag": "PWD", "fn": 3, "addr": 102, "type": "float32" },
+        { "tag": "BPQ", "fn": 3, "addr": 104, "type": "float32" },
+        { "tag": "SBPSP", "fn": 3, "addr": 106, "type": "float32" }
+      ],
+      "writes": { "sbp": { "addr": 200, "type": "float32" } }
+    },
+    { "type": "csv-tail", "name": "Historian export", "file": "C:/rigdata/live.csv", "enabled": false },
+    { "type": "demo", "name": "Demo generator", "enabled": true }
+  ]
+}

@@ -6,6 +6,7 @@ import { FLUIDS } from './fluids.js';
 import { defaultWell, PHASE_PLAN } from './data.js';
 import { computeSurvey, deepestShoe, stringVolume, stringLayout } from './well.js';
 import { refreshChartColors } from './charts.js';
+import { HubUI, library } from './hub.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -21,6 +22,7 @@ export class UI {
     this.app = app;
     this.refreshers = [];
     this.unitRefreshers = [];
+    this.hub = new HubUI(this);
   }
   get sim() { return this.app.sim; }
 
@@ -106,6 +108,8 @@ export class UI {
     this.buildTheme();
     this.buildShare();
     this.buildHelp();
+    this.hub.init();
+    $('#imp-apply').addEventListener('click', () => (this.hub.applyFn ? this.hub.applyFn() : this.toast('Load a file first.')));
     this.sim.on('event', (e) => this.addLog(e));
     this.sim.on('alarm', (k, lvl) => this.beep(lvl));
     this.sim.events.forEach((e) => this.addLog(e));
@@ -185,7 +189,8 @@ export class UI {
   buildConsole() {
     this.refreshers = this.refreshers.filter((f) => f.kpiOnly);
     this.unitRefreshers = [];
-    for (const id of ['mpd', 'drill', 'trip', 'cement', 'kill', 'tests', 'faults', 'plan']) $(`#con-${id}`).innerHTML = '';
+    for (const id of ['live', 'mpd', 'drill', 'trip', 'cement', 'kill', 'tests', 'faults', 'plan']) $(`#con-${id}`).innerHTML = '';
+    this.hub.conLive();
     this.conMpd(); this.conDrill(); this.conTrip(); this.conCement(); this.conKill(); this.conTests(); this.conFaults(); this.conPlan();
     // kpi unit refresh
     this.unitRefreshers.push(() => this.app.charts.forEach((c) => c.renderLegend()));
@@ -584,6 +589,7 @@ export class UI {
       if (last && last.md > 0) d.holeTD = Math.max(...d.openHole.map((o) => o.bottom), deepestShoe(d)?.shoe || 0, d.holeTD);
       d.bitMD = d.holeTD;
       store.set('well', d);
+      library.put(d);
       this.app.restart(structuredClone(d));
       $('#m-well').hidden = true;
       this.toast('Well applied and simulator restarted. Your well is saved in this browser.');
@@ -593,6 +599,9 @@ export class UI {
   openModal(id) {
     if (id === 'm-well') { this.draft = structuredClone(this.sim.well); this.wsTab ||= 'general'; this.renderWell(); }
     if (id === 'm-share') this.renderShare();
+    if (id === 'm-live') this.hub.renderLive();
+    if (id === 'm-wells') this.hub.renderWells();
+    if (id === 'm-import') this.hub.renderImport();
     $$('.wname').forEach((e) => (e.textContent = this.sim.well.name));
     $('#' + id).hidden = false;
   }
@@ -867,6 +876,10 @@ export class UI {
   buildHelp() {
     $('#help-body').innerHTML = `
       <p><b>HUMAID ALAAMRI · MPD Simulator &amp; Control HMI</b> is a training simulator for managed pressure drilling on well <b>HUMAID 1</b>. It runs fully in the browser and offline.</p>
+      <h4>Two modes</h4>
+      <p><b>Simulator</b>: the engine drives the well; every operation and fault can be practised. <b>Live</b>: the same screens run on measured rig data (WITS0, Modbus, WebSocket, HTTP or a replayed log). The model computes the bottom-hole pressure, ECD and the SBP needed to hold the target, calibrates itself to PWD, and raises influx / loss, window and data-quality alarms. Live mode advises; the MPD supervisor decides. Set points are only sent when you enable it in the Data hub and the bridge allows it, and each one is logged.</p>
+      <h4>Data</h4>
+      <p><b>Import data</b> reads Excel .xlsx, CSV/TSV, LAS 2.0 and JSON (survey, PPFG, BHA tally, casing, open hole, time logs) with automatic column and unit detection. <b>Wells</b> keeps a library of wells in this browser and exports a project file.</p>
       <h4>What the model does</h4>
       <ul>
         <li><b>Hydraulics:</b> Herschel-Bulkley rheology (slot-flow approximation for annuli, as in API RP 13D) with a generalized-Reynolds turbulent branch; bit and motor pressure drops; pipe-rotation effect on annular friction.</li>

@@ -1,0 +1,12 @@
+{
+  "name": "humaid-mpd-bridge",
+  "version": "1.0.0",
+  "description": "HUMAID ALAAMRI MPD bridge: WITS0 (TCP/UDP/serial), Modbus TCP and CSV-tail inputs streamed to the MPD HMI over WebSocket/HTTP",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": { "humaid-mpd-bridge": "server.mjs" },
+  "scripts": { "start": "node server.mjs bridge.config.json" },
+  "dependencies": { "ws": "8.18.0" },
+  "optionalDependencies": { "serialport": "12.0.0" },
+  "license": "UNLICENSED"
+}

@@ -378,6 +378,124 @@ export class Simulator {
     }
   }
 
+  // ---------------- live (real-time advisory) step ----------------
+  // m: measured channels in engine units (see live.js). The hydraulic model
+  // runs on the measured flow, SBP, bit depth and mud density, and reports
+  // the modelled BHP/ECD, the SBP needed to hold the BHP target and alarms.
+  liveStep(dt, m, opt = {}) {
+    const w = this.well, mud = w.mud, P = this.pump, C = this.ctl, D = this.drill;
+    this.t += dt;
+    this.live = true;
+    C.mode = 'LIVE';
+    const prevBit = this.bitMD;
+    if (isFinite(m.holeTD) && m.holeTD > w.holeTD + 0.5) {
+      const top = w.holeTD;
+      w.holeTD = m.holeTD;
+      const oh = w.openHole[w.openHole.length - 1];
+      if (oh && oh.dia === w.bitSize && Math.abs(oh.bottom - top) < 1) oh.bottom = w.holeTD;
+      else w.openHole.push({ top, bottom: w.holeTD, dia: w.bitSize, ff: 0.25 });
+    }
+    if (isFinite(m.bitMD)) this.bitMD = clamp(m.bitMD, 0, w.holeTD);
+    // pipe speed from the depth signal (smoothed) for surge / swab
+    const vInst = dt > 0 ? ((this.bitMD - prevBit) / dt) * 60 : 0; // ft/min
+    this.liveV = (this.liveV ?? 0) * 0.85 + vInst * 0.15;
+    const drilling = isFinite(m.rop) && m.rop > 0.5 && this.bitMD >= w.holeTD - 1;
+    this.trip.dir = !drilling && Math.abs(this.liveV) > 3 ? Math.sign(this.liveV) : 0;
+    this.trip.speed = Math.abs(this.liveV);
+    D.onBottom = this.bitMD >= w.holeTD - 1;
+    P.q = isFinite(m.qIn) ? Math.max(0, m.qIn) : 0; P.sp = P.q;
+    P.bp = isFinite(m.qBp) ? Math.max(0, m.qBp) : 0;
+    if (isFinite(m.sbp)) this.sbp = Math.max(0, m.sbp);
+    if (isFinite(m.choke)) C.pos = m.choke;
+    if (isFinite(m.rpm)) D.rpm = m.rpm;
+    if (isFinite(m.wob)) D.wob = m.wob;
+    D.rop = isFinite(m.rop) ? m.rop : 0;
+    if (isFinite(m.torque)) D.torque = m.torque;
+    if (isFinite(m.hookload)) D.hookload = m.hookload;
+    this.suction = { f: 'mud', dens: isFinite(m.mwIn) && m.mwIn > 5 ? m.mwIn : mud.mw };
+
+    // geometry and fluid transport with the measured flow
+    this.layout = stringLayout(w, this.bitMD, this.stringOverride);
+    const pipeCap = stringVolume(this.layout);
+    const annCap = annularVolume(w, this.layout, this.bitMD);
+    this.pipe.pushEntry(this.suction.f, this.suction.dens, (P.q * dt) / 60 / 42);
+    const ex = this.pipe.total() - pipeCap;
+    if (ex > 0) for (const x of this.pipe.takeExit(ex)) this.ann.pushEntry(x.f, x.dens, x.vol);
+    else this.pipe.pushEntry('mud', this.suction.dens, -ex);
+    const lv = this.ann.total() - annCap;
+    if (lv > 0) this.ann.takeExit(lv); else if (lv < 0) this.ann.pushExit('mud', this.suction.dens, -lv);
+    this.qInflux = 0; this.qLoss = 0;
+    const aBit = w.bitSize * w.bitSize;
+    const caT = D.rop > 0 && P.q > 100 ? (D.rop * aBit) / (1471 * P.q) / Math.max(0.35, this.out.rt || 0.6) : 0;
+    const lag = Math.max(60, ((annCap * 42) / Math.max(50, P.q)) * 60);
+    this.cuttings.ca += ((caT - this.cuttings.ca) * dt) / lag;
+    this.computeProfile();
+    const o = this.out;
+
+    // PWD calibration: slow bias between measured and modelled pressure at the bit
+    const ready = isFinite(m.qIn) && isFinite(m.sbp) && isFinite(m.bitMD);
+    this.liveReady = ready ? (this.liveReady || 0) + dt : 0;
+    const settled = this.liveReady > 4;
+    const pwdOk = isFinite(m.pwd) && m.pwd > 0;
+    if (pwdOk && settled) { const e = m.pwd - o.pBit; this.pwdBias = this.pwdBias === undefined ? e : this.pwdBias + (e - this.pwdBias) * Math.min(1, dt / 120); }
+    const bias = opt.pwdCal && this.pwdBias !== undefined ? this.pwdBias : 0;
+    const bhpModel = o.bhp;
+    const bhpEst = bhpModel + bias;
+    if (!this.liveInit && settled) { C.bhpSp = Math.round(bhpEst / 5) * 5; this.liveInit = true; }
+    const sbpRec = clamp(C.bhpSp - (bhpEst - this.sbp), C.minSbp, 1800);
+    C.sbpSp = isFinite(m.sbpSpExt) ? m.sbpSpExt : sbpRec;
+
+    // flow and pit trends
+    const qOut = isFinite(m.flowOut) ? m.flowOut : NaN;
+    const dq = isFinite(qOut) ? qOut - P.q - P.bp : NaN;
+    if (!isFinite(this.dqF)) this.dqF = dq;
+    else if (isFinite(dq)) this.dqF += (dq - this.dqF) * Math.min(1, dt / 10);
+    if (isFinite(m.pit)) { if (this.pit.refLive === undefined) this.pit.refLive = m.pit; this.pit.vol = m.pit; this.pit.ref = this.pit.refLive; }
+    const pitGain = isFinite(m.pit) ? m.pit - this.pit.ref : NaN;
+    this.pitHist = this.pitHist || [];
+    if (isFinite(pitGain)) { this.pitHist.push([this.t, pitGain]); while (this.pitHist.length && this.t - this.pitHist[0][0] > 120) this.pitHist.shift(); }
+    const pitTrend = this.pitHist.length > 5 ? ((this.pitHist[this.pitHist.length - 1][1] - this.pitHist[0][1]) / Math.max(1, this.t - this.pitHist[0][0])) * 60 : 0; // bbl/min
+    const tdTvd = o.tdTvd;
+    Object.assign(o, {
+      bhp: bhpEst, bhpModel, pwdMeas: pwdOk ? m.pwd : NaN, pwdBias: this.pwdBias, ecdBit: tdTvd > 1 ? bhpEst / (G * tdTvd) : mud.mw,
+      marginPore: bhpEst - o.poreBit, marginFrac: Math.min(o.fracBit - bhpEst, o.shoeFrac - o.pShoe - bias),
+      sbp: this.sbp, sbpRec, sbpSp: C.sbpSp, bhpSp: C.bhpSp, qIn: P.q, qBp: P.bp, qChoke: isFinite(qOut) ? qOut : P.q, qLeak: 0,
+      flowOut: qOut, deltaFlow: this.dqF, choke: C.pos, pitGain, pit: this.pit.vol, pitTrend, qInflux: 0, qLoss: 0, gasRate: 0,
+      influxTotal: 0, lossTotal: 0, bitMD: this.bitMD, holeTD: w.holeTD, rop: D.rop, rpm: D.rpm, wob: D.wob, torque: D.torque, hookload: D.hookload,
+      pwd: pwdOk ? m.pwd : o.pBit + bias, spm: isFinite(m.spm) ? m.spm : P.q / (w.pumps.bblPerStk * 42), gasInHole: 0, ca: this.cuttings.ca,
+      sppMeas: isFinite(m.spp) ? m.spp : NaN, sppModel: o.spp, spp: isFinite(m.spp) ? m.spp : o.spp, mwIn: this.suction.dens, mwOut: m.mwOut, gasPct: m.gas,
+    });
+
+    // alarms (advisory)
+    const lim = opt.limits || { dq: 15, pit: 5, pitRate: 1, pwdDev: 150 };
+    this.setAlarm('underbalance', o.marginPore < 0, 'crit', 'Kick risk: estimated BHP below pore pressure');
+    this.setAlarm('frac', o.marginFrac < 0, 'crit', 'Loss risk: estimated pressure above fracture gradient');
+    this.setAlarm('influx', (this.dqF > lim.dq) || (pitTrend > lim.pitRate && pitGain > lim.pit), 'crit', 'Possible influx: flow out / pit volume rising');
+    this.setAlarm('loss', (this.dqF < -lim.dq) || (pitTrend < -lim.pitRate && pitGain < -lim.pit), 'warn', 'Possible losses: flow out / pit volume falling');
+    this.setAlarm('sbpHigh', this.sbp > 1200, 'warn', 'SBP above 1,200 psi RCD working limit');
+    this.setAlarm('pwdDev', pwdOk && Math.abs(m.pwd - o.pBit) > lim.pwdDev, 'warn', 'Model and PWD differ by more than the limit: check well data / calibrate');
+    this.setAlarm('sbpDev', this.liveInit && Math.abs(this.sbp - sbpRec) > 75 && P.q > 50, 'warn', 'SBP is away from the value needed to hold the BHP target');
+    this.setAlarm('stale', !!opt.stale, 'crit', 'Live data stale: no update from the source');
+    this.setAlarm('missing', !!(opt.missing && opt.missing.length), 'warn', `Live channels missing: ${(opt.missing || []).join(', ')}`);
+
+    this.histAccum += dt;
+    if (this.histAccum >= 1) {
+      this.histAccum = 0;
+      this.history.push({
+        t: this.t, bhp: o.bhp, sbp: o.sbp, spp: o.spp, bhpSp: C.bhpSp, sbpSp: sbpRec, pore: o.poreBit, frac: o.fracBit, qIn: o.qIn, qOut: o.flowOut, qBp: o.qBp,
+        dq: o.deltaFlow, choke: o.choke, pit: o.pitGain, ecd: o.ecdBit, md: this.bitMD, tvd: o.bitTvd, rop: o.rop, gas: 0, pwd: o.pwdMeas,
+      });
+      if (this.history.length > 21600) this.history.shift();
+    }
+  }
+
+  // leave live mode: settle the model at the current state
+  endLive() {
+    this.live = false; this.liveInit = false; this.liveReady = 0; this.pwdBias = undefined; this.dqF = undefined; this.pitHist = []; this.pit.refLive = undefined;
+    this.ctl.mode = 'CBHP'; this.ctl.bhpSp = Math.round(this.out.bhp); this.trip.dir = 0;
+    for (const k of ['stale', 'missing', 'pwdDev', 'sbpDev']) this.setAlarm(k, false, 'info', k);
+  }
+
   updateGas(dt) {
     const segs = this.ann.segs;
     if (!segs.some((s) => FLUIDS[s.f]?.gas)) return;
