@@ -436,3 +436,15 @@ html[dir="rtl"] .log .al-row.p1 { border-right-color: var(--crit); } html[dir="r
 html[dir="rtl"] .log .al-head time { margin-left: 0; margin-right: auto; }
 .lang-btn { font-weight: 700; }
 .login-lang { position: absolute; top: 14px; inset-inline-end: 14px; z-index: 3; }
+
+/* ISA-101 moving analog indicators: grey scale when normal, colour only when out of range */
+.kpi .rng { position: relative; height: 5px; margin-top: 4px; background: color-mix(in srgb, var(--muted) 22%, transparent); border-radius: 3px; direction: ltr; }
+.kpi .rng .band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 3px; }
+.kpi .rng .ptr { position: absolute; top: -3px; width: 3px; height: 11px; margin-left: -1.5px; background: var(--ink); border-radius: 1px; transition: left .3s linear; }
+.kpi .rng .ptr.out { background: var(--warn); }
+.kpi.st-crit .rng .ptr { background: var(--crit); }
+@media (prefers-reduced-motion: reduce) { .kpi .rng .ptr { transition: none; } }
+/* priority is coded by shape as well as colour (ISA-101) */
+.al-row .pr.p1::before { content: "⬤ "; color: var(--crit); }
+.al-row .pr.p2::before { content: "▲ "; color: var(--warn); }
+.al-row .pr.p3::before { content: "◆ "; color: var(--accent, #2b8ab0); }

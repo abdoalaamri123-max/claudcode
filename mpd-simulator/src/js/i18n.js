@@ -6,9 +6,9 @@
 // FIT, LOT...) are kept as they are.
 
 const AR = {
+  'Moving analog indicator: shaded band = normal range, marker = current value': 'مؤشر تناظري متحرك: الشريط المظلل = النطاق الطبيعي، والعلامة = القيمة الحالية',
   'Active': 'نشطة',
   'Alarms in last 10 min': 'إنذارات آخر 10 دقائق',
-  'Shelved': 'معلّقة',
   'Chattering': 'متكررة',
   'Standing >24 h': 'قائمة أكثر من 24 ساعة',
   '· FLOOD': '· فيضان',
@@ -21,7 +21,6 @@ const AR = {
   'HUMAID 1 · 12" section · pore and fracture gradients are sample values': 'HUMAID 1 · قسم 12" · تدرجات المسام والتشقق قيم نموذجية',
   'Kick risk': 'خطر ركلة',
   'Losses': 'فقد',
-  'Fracture': 'التشقق',
   'gradient': 'تدرج',
   'held by MPD at TD': 'يثبّته MPD عند القاع',
   'Equivalent mud weight (ppg)': 'الوزن المكافئ للطين (ppg)',

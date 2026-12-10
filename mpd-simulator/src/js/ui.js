@@ -139,25 +139,26 @@ export class UI {
   buildKpis() {
     const s = () => this.sim, o = () => this.sim.out;
     this.kpis = [
-      { k: 'BHP @TD', v: () => fmt('press', o().bhp), u: () => uLabel('press'), s: () => (s().ctl.mode === 'CBHP' ? `set ${fmt('press', s().ctl.bhpSp)}` : `PWD ${fmt('press', o().pBit)} @bit`), st: () => (o().marginPore < 0 || o().marginFrac < 0 ? 'crit' : '') },
+      { k: 'BHP @TD', v: () => fmt('press', o().bhp), u: () => uLabel('press'), s: () => (s().ctl.mode === 'CBHP' ? `set ${fmt('press', s().ctl.bhpSp)}` : `PWD ${fmt('press', o().pBit)} @bit`), st: () => (o().marginPore < 0 || o().marginFrac < 0 ? 'crit' : ''), g: () => { const v = o().bhp, a = v - o().marginPore, b = v + o().marginFrac; return { lo: a - 300, hi: b + 300, a, b, v }; } },
       { k: 'ECD @TD', v: () => fmt('dens', o().ecdBit), u: () => uLabel('dens'), s: () => `MW ${fmt('dens', s().well.mud.mw)} · shoe ${fmt('dens', o().shoeEmw)}`, dens: true },
-      { k: 'SBP', v: () => fmt('press', o().sbp), u: () => uLabel('press'), s: () => (s().ctl.mode === 'MANUAL' ? 'manual choke' : `set ${fmt('press', o().sbpSp)}`), st: () => (o().sbp > 1200 ? 'warn' : '') },
+      { k: 'SBP', v: () => fmt('press', o().sbp), u: () => uLabel('press'), s: () => (s().ctl.mode === 'MANUAL' ? 'manual choke' : `set ${fmt('press', o().sbpSp)}`), st: () => (o().sbp > 1200 ? 'warn' : ''), g: () => { const L = s().well.ime?.sbpLimit || 1500; return { lo: 0, hi: L, a: 0, b: 0.8 * L, v: o().sbp }; } },
       { k: 'SPP', v: () => fmt('press', o().spp), u: () => uLabel('press'), s: () => `AFP ${fmt('press', o().afp)}` },
       { k: 'Flow in', v: () => fmt('flow', o().qIn), u: () => uLabel('flow'), s: () => `${Math.round(o().spm)} spm · BP ${fmt('flow', o().qBp)}` },
       { k: 'Flow out', v: () => fmt('flow', o().flowOut), u: () => uLabel('flow'), s: () => `Coriolis${s().faults.coriolisFail ? ' FROZEN' : ''}` },
-      { k: 'Δ Flow', v: () => (o().deltaFlow > 0 ? '+' : '') + fmt('flow', o().deltaFlow), u: () => uLabel('flow'), s: () => (o().deltaFlow > 15 ? 'possible influx' : o().deltaFlow < -15 ? 'possible losses' : 'balanced'), st: () => (Math.abs(o().deltaFlow) > 15 ? 'crit' : Math.abs(o().deltaFlow) > 8 ? 'warn' : '') },
-      { k: 'Pit gain', v: () => (o().pitGain > 0 ? '+' : '') + fmt('vol', o().pitGain), u: () => uLabel('vol'), s: () => `active ${fmt('vol', s().pit.vol)}`, st: () => (Math.abs(o().pitGain) > 10 ? 'crit' : Math.abs(o().pitGain) > 5 ? 'warn' : '') },
-      { k: 'Choke', v: () => o().choke.toFixed(1), u: () => '%', s: () => s().ctl.mode, st: () => (s().alarms.chokeSat ? 'warn' : '') },
+      { k: 'Δ Flow', v: () => (o().deltaFlow > 0 ? '+' : '') + fmt('flow', o().deltaFlow), u: () => uLabel('flow'), s: () => (o().deltaFlow > 15 ? 'possible influx' : o().deltaFlow < -15 ? 'possible losses' : 'balanced'), st: () => (Math.abs(o().deltaFlow) > 15 ? 'crit' : Math.abs(o().deltaFlow) > 8 ? 'warn' : ''), g: () => ({ lo: -40, hi: 40, a: -8, b: 8, v: o().deltaFlow }) },
+      { k: 'Pit gain', v: () => (o().pitGain > 0 ? '+' : '') + fmt('vol', o().pitGain), u: () => uLabel('vol'), s: () => `active ${fmt('vol', s().pit.vol)}`, st: () => (Math.abs(o().pitGain) > 10 ? 'crit' : Math.abs(o().pitGain) > 5 ? 'warn' : ''), g: () => ({ lo: -20, hi: 20, a: -5, b: 5, v: o().pitGain }) },
+      { k: 'Choke', v: () => o().choke.toFixed(1), u: () => '%', s: () => s().ctl.mode, st: () => (s().alarms.chokeSat ? 'warn' : ''), g: () => ({ lo: 0, hi: 100, a: 10, b: 90, v: o().choke }) },
       { k: 'Bit MD / TVD', v: () => fmt('depth', s().bitMD), u: () => uLabel('depth'), s: () => `TVD ${fmt('depth', o().bitTvd)} · TD ${fmt('depth', s().well.holeTD)}` },
-      { k: 'Window', v: () => `+${fmt('press', o().marginPore)}`, u: () => uLabel('press'), s: () => `to frac ${fmt('press', o().marginFrac)}`, st: () => (o().marginPore < 0 || o().marginFrac < 0 ? 'crit' : o().marginPore < 50 || o().marginFrac < 50 ? 'warn' : '') },
+      { k: 'Window', v: () => (o().marginPore >= 0 ? '+' : '') + fmt('press', o().marginPore), u: () => uLabel('press'), s: () => `to frac ${fmt('press', o().marginFrac)}`, st: () => (o().marginPore < 0 || o().marginFrac < 0 ? 'crit' : o().marginPore < 50 || o().marginFrac < 50 ? 'warn' : '') },
       { k: 'ROP', v: () => fmt('rop', o().rop), u: () => uLabel('rop'), s: () => `${Math.round(o().rpm)} rpm · WOB ${fmt('weight', o().wob)}` },
       { k: 'Torque', v: () => fmt('torque', o().torque), u: () => uLabel('torque'), s: () => `hookload ${fmt('weight', o().hookload)} ${uLabel('weight')}` },
       { k: 'Gas in hole', v: () => fmt('vol', o().gasInHole, 1), u: () => uLabel('vol'), s: () => (o().gasRate > 0.01 ? `at surface ${o().gasRate.toFixed(2)} bbl/min` : `influx ${fmt('flow', o().qInflux)}`), st: () => (o().gasInHole > 0.05 ? 'crit' : '') },
     ];
     const root = $('#kpis'); root.innerHTML = '';
     for (const k of this.kpis) {
-      const el = h('div', { class: 'kpi' }, `<div class="k"><span>${k.k}</span>${k.dens ? '<select class="unit-sel" aria-label="ECD unit"></select>' : ''}</div><div><span class="v">—</span><span class="u"></span></div><div class="s"></div>`);
+      const el = h('div', { class: 'kpi' }, `<div class="k"><span>${k.k}</span>${k.dens ? '<select class="unit-sel" aria-label="ECD unit"></select>' : ''}</div><div><span class="v">—</span><span class="u"></span></div><div class="s"></div>${k.g ? '<div class="rng" aria-hidden="true"><i class="band"></i><i class="ptr"></i></div>' : ''}`);
       k.el = el; k.vEl = el.querySelector('.v'); k.uEl = el.querySelector('.u'); k.sEl = el.querySelector('.s');
+      if (k.g) { k.bandEl = el.querySelector('.band'); k.ptrEl = el.querySelector('.ptr'); el.title = 'Moving analog indicator: shaded band = normal range, marker = current value'; }
       if (k.dens) {
         const sel = el.querySelector('select');
         sel.innerHTML = Object.entries(UNIT_DEFS.dens).map(([key, d]) => `<option value="${key}">${d.label}</option>`).join('');
@@ -175,6 +176,11 @@ export class UI {
         k.vEl.textContent = k.v(); k.uEl.textContent = k.u(); k.sEl.textContent = k.s();
         const st = k.st ? k.st() : '';
         k.el.classList.toggle('st-crit', st === 'crit'); k.el.classList.toggle('st-warn', st === 'warn');
+        if (k.g) {
+          const g = k.g(), span = g.hi - g.lo || 1, pc = (x) => Math.max(0, Math.min(100, ((x - g.lo) / span) * 100));
+          k.bandEl.style.left = pc(g.a) + '%'; k.bandEl.style.width = (pc(g.b) - pc(g.a)) + '%';
+          k.ptrEl.style.left = pc(g.v) + '%'; k.ptrEl.classList.toggle('out', g.v < g.a || g.v > g.b);
+        }
       } catch (e) { /* value unavailable */ }
     }
     // ISA-18.2 annunciation: unacknowledged alarms (active or returned to
