@@ -21,6 +21,7 @@
     <p class="login-cap">HUMAID 1 · 12" section · pore and fracture gradients are sample values</p>
   </section>
   <section class="login-pane">
+    <button type="button" class="btn lang-btn login-lang" id="login-lang" aria-label="Language">عربي</button>
     <form class="login-card" id="login-form" novalidate>
       <span class="lc-mark"><!--LOGO:m--></span>
       <h1>Sign in</h1>
@@ -82,6 +83,7 @@
     <button class="btn" data-modal="m-share">Share / Export</button>
     <button class="btn" id="btn-mute" title="Alarm sound on/off">🔔</button>
     <button class="btn" data-modal="m-help">Help</button>
+    <button class="btn lang-btn" id="btn-lang" title="Language" aria-label="Language">عربي</button>
     <button class="btn acct-btn" id="btn-account" title="Account"><span class="av">··</span></button>
   </div>
   <div id="layout-menu" class="dropdown" hidden>
@@ -138,7 +140,7 @@
     </section>
     <section class="panel" id="p-log" data-title="Events & alarms">
       <header class="ph"><span class="grip">⋮⋮</span><h2>Events &amp; alarms</h2>
-        <nav class="tabs" id="log-filter"><button data-lv="all" class="on">All</button><button data-lv="crit">Critical</button><button data-lv="warn">Warnings</button></nav>
+        <nav class="tabs" id="log-filter"><button data-lv="summary">Alarm summary</button><button data-lv="all" class="on">All</button><button data-lv="crit">Critical</button><button data-lv="warn">Warnings</button></nav>
         <div class="pbtns"><button class="pmin">–</button><button class="pmax">⤢</button></div>
       </header>
       <div class="pb"><ol class="log" id="log"></ol></div>

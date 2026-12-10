@@ -17,7 +17,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mpdb-'));
 const regs = Buffer.alloc(2000);
 encodeReg(43.5, 'float32').copy(regs, 200); encodeReg(4525, 'float32').copy(regs, 204);
 let written = null;
-const plc = net.createServer((s) => s.on('data', (d) => {
+const plc = net.createServer((s) => s.on('error', () => {}).on('data', (d) => {
   const tid = d.readUInt16BE(0), unit = d[6], fc = d[7], addr = d.readUInt16BE(8);
   let pdu;
   if (fc === 3 || fc === 4) { const n = d.readUInt16BE(10); pdu = Buffer.concat([Buffer.from([fc, n * 2]), regs.subarray(addr * 2, addr * 2 + n * 2)]); }

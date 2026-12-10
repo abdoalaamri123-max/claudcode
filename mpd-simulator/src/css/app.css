@@ -401,3 +401,38 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .ime-legend .sw.g { background: color-mix(in srgb, var(--ok, #2fbf9b) 45%, transparent); }
 .ime-legend .sw.a { background: color-mix(in srgb, var(--warn, #d9a441) 45%, transparent); }
 .ime-legend .sw.r { background: var(--crit, #e5484d); }
+
+/* ISA-18.2 alarm annunciation and summary */
+.alarm-banner .al { display: inline-flex; align-items: center; gap: 6px; white-space: normal; }
+.alarm-banner .al.p1::before { content: "⬤"; color: var(--crit); }
+.alarm-banner .al.p2::before { content: "▲"; color: var(--warn); }
+.alarm-banner .al.p3::before { content: "◆"; color: var(--accent, #2b8ab0); }
+.alarm-banner .al.rtn { opacity: .75; }
+.alarm-banner .al.p1 { animation: alblink 1s steps(2, start) infinite; }
+@keyframes alblink { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .alarm-banner .al.p1 { animation: none; } }
+.btn.mini { padding: 2px 8px; font-size: 12px; min-height: 0; }
+.log .al-kpi { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line, #22323f); padding-bottom: 6px; }
+.log .al-kpi b.bad { color: var(--crit); }
+.log .al-row { display: block; border-left: 4px solid var(--line, #33495a); padding: 6px 8px; margin: 6px 0; border-radius: 6px; background: color-mix(in srgb, var(--panel) 85%, transparent); }
+.log .al-row.p1 { border-left-color: var(--crit); }
+.log .al-row.p2 { border-left-color: var(--warn); }
+.log .al-row.p3 { border-left-color: var(--accent, #2b8ab0); }
+.log .al-row.st-unack { background: color-mix(in srgb, var(--crit) 10%, var(--panel)); }
+.log .al-head { display: flex; gap: 10px; align-items: baseline; font-size: 12px; }
+.log .al-head .pr { font-weight: 700; }
+.log .al-head .pr.p1 { color: var(--crit); } .log .al-head .pr.p2 { color: var(--warn); }
+.log .al-head time { margin-left: auto; color: var(--muted); }
+.log .al-msg { font-weight: 600; margin: 2px 0; }
+.log .al-act { font-size: 12.5px; }
+
+/* Arabic (right-to-left) */
+html[lang="ar"] body { font-family: "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif; }
+html[dir="rtl"] canvas, html[dir="rtl"] svg, html[dir="rtl"] input, html[dir="rtl"] select, html[dir="rtl"] textarea,
+html[dir="rtl"] .kpi .v, html[dir="rtl"] time, html[dir="rtl"] .t td.n, html[dir="rtl"] .t th.n, html[dir="rtl"] .chart, html[dir="rtl"] .vis-wrap { direction: ltr; }
+html[dir="rtl"] .alarm-banner .ack { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .log .al-row { border-left: 0; border-right: 4px solid var(--line, #33495a); }
+html[dir="rtl"] .log .al-row.p1 { border-right-color: var(--crit); } html[dir="rtl"] .log .al-row.p2 { border-right-color: var(--warn); } html[dir="rtl"] .log .al-row.p3 { border-right-color: var(--accent, #2b8ab0); }
+html[dir="rtl"] .log .al-head time { margin-left: 0; margin-right: auto; }
+.lang-btn { font-weight: 700; }
+.login-lang { position: absolute; top: 14px; inset-inline-end: 14px; z-index: 3; }

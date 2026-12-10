@@ -2,6 +2,7 @@
 // units, capture, sharing and the event log.
 
 import { imeEnvelope } from './physics.js';
+import { P_NAME } from './alarms.js';
 import { units, setUnit, setPreset, toU, fromU, uLabel, fmt, fmtU, UNIT_DEFS, PSI_PER_FT_PER_PPG as G } from './units.js';
 import { FLUIDS } from './fluids.js';
 import { defaultWell, PHASE_PLAN } from './data.js';
@@ -176,14 +177,24 @@ export class UI {
         k.el.classList.toggle('st-crit', st === 'crit'); k.el.classList.toggle('st-warn', st === 'warn');
       } catch (e) { /* value unavailable */ }
     }
-    const al = Object.entries(this.sim.alarms);
-    const ban = $('#alarm-banner');
-    if (al.length && !this.ackAll) {
-      ban.hidden = false;
-      ban.innerHTML = al.map(([, a]) => `<span class="al ${a.level}">${esc(a.msg)}</span>`).join('') + '<button class="btn ack" id="btn-ack">Acknowledge</button>';
-      $('#btn-ack').onclick = () => { this.ackAll = true; this.ackSet = al.map(([k]) => k).join(); ban.hidden = true; };
-    } else if (!al.length) { ban.hidden = true; this.ackAll = false; }
-    if (this.ackAll && al.map(([k]) => k).join() !== this.ackSet) this.ackAll = false;
+    // ISA-18.2 annunciation: unacknowledged alarms (active or returned to
+    // normal) by priority; acknowledged active alarms stay in the summary.
+    const am = this.sim.am, ban = $('#alarm-banner');
+    const un = am ? am.unacked() : [];
+    const key = un.map((a) => a.key + am.state(a)).join();
+    if (key !== this.banKey) {
+      this.banKey = key;
+      if (!un.length) { ban.hidden = true; ban.innerHTML = ''; }
+      else {
+        ban.hidden = false;
+        ban.innerHTML = un.slice(0, 6).map((a) => `<span class="al p${a.p} ${am.state(a) === 'RTNUN' ? 'rtn' : ''}" title="${esc(am.info(a.key).action || '')}"><b>P${a.p}</b> ${esc(a.msg)}${am.state(a) === 'RTNUN' ? ' <i>(cleared)</i>' : ''} <button class="btn mini" data-ack="${a.key}">Ack</button></span>`).join('')
+          + (un.length > 6 ? `<span class="al">+${un.length - 6} more</span>` : '') + '<button class="btn ack" id="btn-ack">Acknowledge all</button><button class="btn" id="btn-alsum">Alarm summary</button>';
+        ban.querySelectorAll('[data-ack]').forEach((b) => { b.onclick = () => { am.ack(b.dataset.ack, this.app.session?.email || 'operator'); this.banKey = ''; this.renderLog(); }; });
+        $('#btn-ack').onclick = () => { am.ackAll(this.app.session?.email || 'operator'); this.banKey = ''; this.renderLog(); };
+        $('#btn-alsum').onclick = () => { const b = document.querySelector('#log-filter [data-lv="summary"]'); b?.click(); document.getElementById('p-log')?.scrollIntoView({ block: 'nearest' }); };
+      }
+    }
+    if (this.logFilter === 'summary' && (this.sumTick = (this.sumTick || 0) + 1) % 10 === 0) this.renderLog();
   }
 
   // ------------- console -------------
@@ -818,6 +829,7 @@ export class UI {
   addLog(e) {
     (this.logItems ||= []).push(e);
     if (this.logItems.length > 400) this.logItems.shift();
+    if (this.logFilter === 'summary') { this.renderLog(); return; }
     if (this.logFilter && this.logFilter !== 'all' && e.level !== this.logFilter) return;
     const ol = $('#log');
     ol.prepend(this.logLi(e));
@@ -827,7 +839,39 @@ export class UI {
     const t = Math.floor(e.t), p2 = (n) => String(n).padStart(2, '0');
     return h('li', {}, `<time>${p2(Math.floor(t / 3600))}:${p2(Math.floor((t % 3600) / 60))}:${p2(t % 60)}</time><span class="lv ${e.level}">${e.level.toUpperCase()}</span><span>${esc(e.msg)}</span>`);
   }
-  renderLog() { const ol = $('#log'); ol.innerHTML = ''; (this.logItems || []).filter((e) => !this.logFilter || this.logFilter === 'all' || e.level === this.logFilter).slice().reverse().forEach((e) => ol.appendChild(this.logLi(e))); }
+  // ISA-18.2 alarm summary: state, priority, rationalised action, shelving, KPIs
+  renderAlarmSummary(ol) {
+    const am = this.sim.am; if (!am) return;
+    const k = am.kpis(), list = am.list();
+    const p2 = (n) => String(n).padStart(2, '0'), tt = (t) => { t = Math.floor(t || 0); return `${p2(Math.floor(t / 3600))}:${p2(Math.floor((t % 3600) / 60))}:${p2(t % 60)}`; };
+    const kp = h('li', { class: 'al-kpi' }, `<span>Active <b>${k.active}</b></span><span>Alarms in last 10 min <b class="${k.flood ? 'bad' : ''}">${k.last10}</b>${k.flood ? ' · FLOOD' : ''}</span><span>Shelved <b>${k.shelved}</b></span><span>Chattering <b class="${k.chattering.length ? 'bad' : ''}">${k.chattering.length}</b></span><span>Standing &gt;24 h <b>${k.standing}</b></span>`);
+    ol.appendChild(kp);
+    if (!list.length) { ol.appendChild(h('li', { class: 'muted' }, 'No alarms. All conditions normal.')); return; }
+    for (const a of list) {
+      const inf = am.info(a.key), st = am.state(a);
+      const li = h('li', { class: `al-row p${a.p} st-${st.toLowerCase()}` }, `<div class="al-head"><span class="pr p${a.p}">P${a.p} ${P_NAME[a.p] || ''}</span><span class="st">${st === 'UNACK' ? 'Unacknowledged' : st === 'ACKED' ? 'Acknowledged' : st === 'RTNUN' ? 'Cleared, not acknowledged' : st === 'SHELVED' ? 'Shelved' : 'Normal'}</span><time>${tt(a.tIn)}</time></div>
+        <div class="al-msg">${esc(a.msg || a.key)}</div>
+        ${inf.action ? `<div class="al-act"><b>Action:</b> ${esc(inf.action)} <span class="muted">· <span>respond</span> ${esc(inf.respond || '')}</span></div>` : ''}
+        ${inf.consequence ? `<div class="muted"><span>If ignored:</span> ${esc(inf.consequence)}</div>` : ''}
+        ${st === 'SHELVED' ? `<div class="muted">Shelved until ${tt(a.shelvedUntil)} · ${esc(a.shelveReason || '')}</div>` : ''}`);
+      const bb = this.btns(li);
+      if (!a.acked) this.btn(bb, 'Acknowledge', () => { am.ack(a.key, this.app.session?.email || 'operator'); this.banKey = ''; this.renderLog(); });
+      if (st === 'SHELVED') this.btn(bb, 'Unshelve', () => { am.unshelve(a.key, this.app.session?.email || 'operator'); this.renderLog(); });
+      else if (a.active) this.btn(bb, 'Shelve…', () => {
+        const min = Number(window.prompt('Shelve for how many minutes? (max 720)', '30')); if (!(min > 0)) return;
+        const reason = window.prompt(a.p === 1 ? 'Reason (priority-1 alarms can only be shelved for instrument fault, maintenance or test):' : 'Reason for shelving:', a.p === 1 ? 'Instrument fault: ' : '');
+        if (!reason) return;
+        if (!am.shelve(a.key, min, reason, this.app.session?.email || 'operator')) this.toast('Priority-1 alarms can only be shelved for an instrument fault, maintenance or a test.', 5000);
+        this.banKey = ''; this.renderLog();
+      });
+      ol.appendChild(li);
+    }
+    const jr = h('li', { class: 'muted' }, `Alarm journal: ${am.journal.length} entries`);
+    const jb = this.btns(jr);
+    this.btn(jb, 'Export journal (CSV)', () => this.download('alarm_journal.csv', new Blob([['time_s,wall_time,alarm,event,by,note', ...am.journal.map((j) => [j.t.toFixed(0), j.wall, j.key, j.ev, j.by, (j.note || '').replace(/[,\n]/g, ' ')].join(','))].join('\n')], { type: 'text/csv' })));
+    ol.appendChild(jr);
+  }
+  renderLog() { const ol = $('#log'); ol.innerHTML = ''; if (this.logFilter === 'summary') return this.renderAlarmSummary(ol); (this.logItems || []).filter((e) => !this.logFilter || this.logFilter === 'all' || e.level === this.logFilter).slice().reverse().forEach((e) => ol.appendChild(this.logLi(e))); }
   beep(level) {
     if (this.muted || level === 'info') return;
     try {

@@ -6,6 +6,7 @@
 import { computeSurvey, surveyAt, holeAt, stringLayout, pipeAt, nodeDepths, annularVolume, stringVolume, ppfgAt, deepestShoe, CAP } from './well.js';
 import { frictionGradient, bitPressureDrop, motorPressureDrop, cuttingsTransport, surgeEquivalentFlow } from './hydraulics.js';
 import { Column, FLUIDS } from './fluids.js';
+import { AlarmManager } from './alarms.js';
 import { defaultPvt, defaultThermal, annulusT, pvtDensity, gasSlip, FrictionKF, Cusum, imeZone } from './physics.js';
 import { PSI_PER_FT_PER_PPG as G } from './units.js';
 
@@ -46,6 +47,7 @@ export class Simulator {
     this.proc = null;
     this.events = [];
     this.alarms = {};
+    this.am = new AlarmManager(this);
     this.history = [];
     this.histAccum = 0;
     this.influxTotal = 0; this.lossTotal = 0;
@@ -74,8 +76,8 @@ export class Simulator {
   }
 
   setAlarm(key, on, level, msg) {
-    if (on && !this.alarms[key]) { this.alarms[key] = { level, msg, t: this.t }; this.log(level, msg); this.emit('alarm', key, level, msg); }
-    else if (!on && this.alarms[key]) { delete this.alarms[key]; this.log('info', `Cleared: ${msg.split(':')[0]}`); }
+    if (on && !this.alarms[key]) { this.alarms[key] = { level, msg, t: this.t }; this.am?.update(key, true, level, msg, this.t); this.log(level, msg); if (!this.am?.shelvedNow(this.am.items[key] || {})) this.emit('alarm', key, level, msg); }
+    else if (!on && this.alarms[key]) { delete this.alarms[key]; this.am?.update(key, false, level, msg, this.t); this.log('info', `Cleared: ${msg.split(':')[0]}`); }
   }
 
   surveyAt(md) { return surveyAt(this.st, md); }

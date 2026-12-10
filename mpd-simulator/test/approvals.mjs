@@ -12,7 +12,7 @@ const out = process.argv[2] || 'test/shots';
 const errs = []; const fail = (m) => { errs.push(m); console.log('FAIL', m); };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mpda-'));
 const regs = Buffer.alloc(2000); const written = [];
-const plc = net.createServer((s) => s.on('data', (d) => {
+const plc = net.createServer((s) => s.on('error', () => {}).on('data', (d) => {
   const tid = d.readUInt16BE(0), unit = d[6], fc = d[7], addr = d.readUInt16BE(8), n = d.readUInt16BE(10);
   let pdu;
   if (fc === 3 || fc === 4) pdu = Buffer.concat([Buffer.from([fc, n * 2]), regs.subarray(addr * 2, addr * 2 + n * 2)]);

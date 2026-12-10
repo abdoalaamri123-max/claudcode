@@ -10,6 +10,7 @@ import { onUnitsChange, units } from './units.js';
 import { LiveHub } from './live.js';
 import { library } from './hub.js';
 import { signIn, mountAccount } from './login.js';
+import { initLang, setLang, getLang } from './i18n.js';
 
 // Capture the untouched document first: it is the template for the
 // "send to someone" operator file.
@@ -241,7 +242,12 @@ function migrate(w) {
 let booted = false;
 window.__MPD_BOOT__ = () => { if (!booted) { booted = true; boot(); } };
 if (!window.__MPD_SWAP__) window.__MPD_BOOT__();
-function boot() { signIn().then(({ auth, session }) => {
+function boot() {
+  initLang();
+  const paintLang = () => document.querySelectorAll('.lang-btn').forEach((b) => { b.textContent = getLang() === 'ar' ? 'English' : 'عربي'; b.classList.add('no-i18n'); });
+  paintLang();
+  document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => { setLang(getLang() === 'ar' ? 'en' : 'ar'); paintLang(); window.app?.charts?.forEach((c) => c.renderLegend?.()); }));
+  signIn().then(({ auth, session }) => {
   try {
     window.app = new App();
     window.app.auth = auth; window.app.session = session;
