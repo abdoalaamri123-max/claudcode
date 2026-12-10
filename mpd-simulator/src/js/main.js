@@ -235,13 +235,15 @@ function migrate(w) {
   return out;
 }
 
-signIn().then(({ auth, session }) => {
+// updater.js swaps in a newer downloaded version: then this copy stays idle
+if (!window.__MPD_SWAP__) signIn().then(({ auth, session }) => {
   try {
     window.app = new App();
     window.app.auth = auth; window.app.session = session;
     window.app.hub.token = session.token || window.app.hub.token || null;
     mountAccount(window.app.ui, auth, session);
     document.getElementById('boot')?.remove();
+    window.__MPD_STARTED__?.();
   } catch (e) {
     console.error(e);
     const el = document.getElementById('boot-err');

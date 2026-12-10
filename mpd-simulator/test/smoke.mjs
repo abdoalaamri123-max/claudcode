@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 const out = process.argv[2] || 'test/shots';
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 const ctx0 = await b.newContext({ viewport: { width: 1600, height: 1000 } });
+await ctx0.addInitScript(() => localStorage.setItem('humaid.mpd.update.off', '1')); // no network in this test
 await ctx0.addInitScript(() => sessionStorage.setItem('humaid.mpd.auth.session', JSON.stringify({ email: 'test@humaid-mpd.local', name: 'Test', role: 'admin', exp: Date.now() + 36e5, mode: 'local' })));
 const pg = await ctx0.newPage();
 const errs = [];

@@ -12,12 +12,18 @@ const css = readFileSync('src/css/app.css', 'utf8');
 const tpl = readFileSync('src/index.html', 'utf8');
 const logo = readFileSync('src/assets/logo.svg', 'utf8');
 const withLogos = tpl.replace(/<!--LOGO:(\w+)-->/g, (_, id) => logo.split('__ID__').join(id));
-const html = withLogos.split('/*__CSS__*/').join(css).split('/*__JS__*/').join(js);
+// Update channel: the installed copies check this file and its version.json
+// (served from the public repository branch) and update themselves.
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+const channel = pkg.updateChannel || '';
+const updater = readFileSync('src/js/updater.js', 'utf8').split('@@MPD_VERSION@@').join(pkg.version).split('@@MPD_CHANNEL@@').join(channel);
+const html = withLogos.split('/*__UPDATER__*/').join(updater).split('/*__CSS__*/').join(css).split('/*__JS__*/').join(js);
 mkdirSync('dist/web', { recursive: true });
 writeFileSync('dist/mpd_simulator.html', html);
 writeFileSync('dist/index.html', html);
 
-const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
+const version = pkg.version;
+writeFileSync('dist/version.json', JSON.stringify({ version, released: new Date().toISOString().slice(0, 10) }) + '\n');
 for (const f of ['icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']) copyFileSync(`src/assets/${f}`, `dist/web/${f}`);
 const head = `<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0b131b">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="HUMAID MPD">

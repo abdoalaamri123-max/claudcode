@@ -1,6 +1,6 @@
 {
   "name": "humaid-mpd-simulator",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "description": "HUMAID ALAAMRI MPD Simulator & Control HMI - managed pressure drilling training simulator (2D + 3D)",
@@ -12,5 +12,6 @@
   "devDependencies": {
     "esbuild": "^0.24.0",
     "three": "^0.170.0"
-  }
+  },
+  "updateChannel": "https://raw.githubusercontent.com/abdoalaamri123-max/claudcode/ccr-0de031ef-a0qvfb/mpd-simulator/dist/mpd_simulator.html"
 }
