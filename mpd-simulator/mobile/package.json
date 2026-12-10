@@ -1,0 +1,13 @@
+{
+  "name": "humaid-mpd-mobile",
+  "version": "1.2.0",
+  "private": true,
+  "description": "HUMAID ALAAMRI MPD Android app (Capacitor wrapper around dist/web)",
+  "type": "module",
+  "scripts": {
+    "prepare-web": "node prepare.mjs",
+    "android": "node prepare.mjs && npx cap add android && npx cap sync android"
+  },
+  "dependencies": { "@capacitor/android": "6.2.4", "@capacitor/core": "6.2.4" },
+  "devDependencies": { "@capacitor/cli": "6.2.4", "@capacitor/assets": "3.0.5" }
+}

@@ -509,6 +509,8 @@ export class UI {
     const wn = $('#well-name');
     wn.addEventListener('change', () => { const v = wn.value.trim() || 'HUMAID 1'; this.sim.well.name = v; document.title = `${v} · HUMAID ALAAMRI MPD Simulator`; $('#foot-well').textContent = v; $$('.wname').forEach((e) => (e.textContent = v)); this.sim.log('info', `Well renamed to ${v}.`); });
     wn.addEventListener('keydown', (e) => { if (e.key === 'Enter') wn.blur(); });
+    $('#btn-menu').addEventListener('click', (e) => { e.stopPropagation(); const m = $('#menus'); m.classList.toggle('open'); $('#btn-menu').setAttribute('aria-expanded', m.classList.contains('open')); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('#menus, #btn-menu') || e.target.closest('#menus .btn:not(#btn-layout)')) $('#menus').classList.toggle('open', false); });
     $('#btn-layout').addEventListener('click', (e) => { e.stopPropagation(); $('#layout-menu').hidden = !$('#layout-menu').hidden; });
     document.addEventListener('click', (e) => { if (!e.target.closest('#layout-menu')) $('#layout-menu').hidden = true; });
     $$('#layout-menu [data-layout]').forEach((b) => b.addEventListener('click', () => { $('#workspace').dataset.layout = b.dataset.layout; store.set('layoutPreset', b.dataset.layout); }));
@@ -543,7 +545,23 @@ export class UI {
     let dragging = null;
     $$('.panel').forEach((p) => {
       const grip = p.querySelector('.grip'), head = p.querySelector('.ph');
-      grip.addEventListener('pointerdown', () => { p.draggable = true; });
+      grip.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse') { p.draggable = true; return; }
+        // finger / pen: move the panel with pointer events (HTML drag-and-drop is unreliable on touch)
+        e.preventDefault(); grip.setPointerCapture(e.pointerId);
+        p.classList.add('dragging');
+        const clear = () => { $$('.drop-before').forEach((x) => x.classList.toggle('drop-before', false)); $$('.col').forEach((c) => c.classList.toggle('drop-target', false)); };
+        const target = (x, y) => { const col = document.elementsFromPoint(x, y).map((el) => el.closest('.col')).find(Boolean); if (!col) return null; return { col, after: $$('.panel:not(.dragging)', col).find((q) => y < q.getBoundingClientRect().top + q.offsetHeight / 2) }; };
+        const move = (ev) => { const t = target(ev.clientX, ev.clientY); clear(); if (t) t.col.classList.add('drop-target'); if (t?.after) t.after.classList.add('drop-before'); };
+        const up = (ev) => {
+          grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', up); grip.removeEventListener('pointercancel', up);
+          const t = target(ev.clientX, ev.clientY);
+          if (t && ev.type === 'pointerup') { if (t.after) t.col.insertBefore(p, t.after); else t.col.appendChild(p); }
+          p.classList.toggle('dragging', false); clear();
+          if (t) this.saveOrder();
+        };
+        grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up);
+      });
       head.addEventListener('dblclick', (e) => { if (!e.target.closest('button, select, input, nav')) p.classList.toggle('max'); });
       p.addEventListener('dragstart', (e) => { dragging = p; p.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', p.id); } catch (er) { /* ignore */ } });
       p.addEventListener('dragend', () => { p.classList.remove('dragging'); p.draggable = false; dragging = null; $$('.drop-before').forEach((x) => x.classList.remove('drop-before')); $$('.col').forEach((c) => c.classList.remove('drop-target')); this.saveOrder(); });

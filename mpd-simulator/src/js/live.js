@@ -101,6 +101,27 @@ export class LiveHub {
     this.recording = true;
     this.listeners = [];
     this.replay = null;
+    try { const b = JSON.parse(sessionStorage.getItem(`${STORE}.bridgeSession`) || 'null'); if (b && b.exp > Date.now()) { this.token = b.token; this.bridgeUser = b; } } catch (e) { /* ignore */ }
+  }
+
+  // sign in to a bridge on the network (tablet, phone or Android app)
+  bridgeBase() {
+    const c = this.cfg;
+    if (c.type === 'http') { try { const u = new URL(c.httpUrl); return u.origin; } catch (e) { return ''; } }
+    try { const u = new URL(c.url); return `${u.protocol === 'wss:' ? 'https' : 'http'}://${u.host}`; } catch (e) { return ''; }
+  }
+  async bridgeLogin(email, password) {
+    const base = this.bridgeBase();
+    if (!base) throw new Error('Enter the bridge address first.');
+    let r;
+    try { r = await fetch(`${base}/api/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) }); }
+    catch (e) { throw new Error(`Cannot reach ${base}. Same Wi-Fi / network as the bridge? (An https page cannot open an http bridge: open the app from the bridge address instead.)`); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || `Bridge refused (${r.status}).`);
+    this.token = j.token;
+    this.bridgeUser = { ...j.user, token: j.token, exp: j.exp, base };
+    try { sessionStorage.setItem(`${STORE}.bridgeSession`, JSON.stringify(this.bridgeUser)); } catch (e) { /* ignore */ }
+    return j.user;
   }
 
   on(fn) { this.listeners.push(fn); }

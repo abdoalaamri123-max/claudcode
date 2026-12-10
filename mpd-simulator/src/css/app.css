@@ -367,3 +367,25 @@ td.good { color: #2ee67a; } td.bad { color: var(--crit); }
 .acct-name { font-weight: 800; font-size: 17px; }
 #pw-form { grid-template-columns: minmax(0, 1fr); max-width: 380px; }
 #pw-form input { height: 40px; font-size: 16px; }
+
+/* ---------- tablets & phones ---------- */
+.menu-btn { display: none; }
+.grip { touch-action: none; cursor: grab; padding: 4px; }
+canvas { touch-action: pan-y; }
+#twin-canvas { touch-action: none; }
+@media (max-width: 1360px) {
+  .menu-btn { display: inline-flex; align-items: center; min-height: 40px; }
+  .topbar { position: relative; }
+  .menus { display: none !important; }
+  .menus.open { display: grid !important; position: absolute; right: 12px; top: calc(100% - 4px); z-index: 90; grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: 6px; padding: 10px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; box-shadow: 0 18px 40px #000a; }
+  .menus.open .btn { min-height: 44px; justify-content: flex-start; text-align: left; }
+  #layout-menu { z-index: 95; }
+}
+@media (max-width: 900px) { .signature { display: none; } }
+@media (pointer: coarse) {
+  .btn, .tabs button, .seg button { min-height: 40px; }
+  .pbtns button { min-width: 36px; min-height: 36px; }
+  .ctl input[type=range] { height: 28px; }
+}
+body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.topbar { padding-top: max(8px, env(safe-area-inset-top, 0px)); }

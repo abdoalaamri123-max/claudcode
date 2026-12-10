@@ -2,7 +2,7 @@
 <html lang="en" data-theme="scada">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HUMAID ALAAMRI MPD</title>
 <meta name="claude:search" content="A managed pressure drilling (MPD) application with a sign-in screen showing the drilling window, a training simulator, a live advisory control-room HMI with a 3D rig twin, strip charts and depth window, data import and a rig data hub. Looks like a dark SCADA drilling control screen with a gauge-and-derrick logo.">
 <!--MPD_PRESET-->
@@ -33,7 +33,7 @@
       <button class="login-btn" id="login-btn" type="submit">Sign in</button>
       <p class="login-meta" id="login-meta"></p>
     </form>
-    <p class="login-foot">HUMAID ALAAMRI MPD · v1.1.0 · Advisory system: decisions stay with the MPD supervisor.</p>
+    <p class="login-foot">HUMAID ALAAMRI MPD · v1.2.0 · Advisory system: decisions stay with the MPD supervisor.</p>
   </section>
 </div>
 
@@ -67,7 +67,8 @@
     <button class="btn speed" data-speed="10">10×</button>
     <button class="btn speed" data-speed="30">30×</button>
   </div>
-  <div class="menus">
+  <button class="btn menu-btn" id="btn-menu" aria-expanded="false" aria-controls="menus" type="button">☰ Menu</button>
+  <div class="menus" id="menus">
     <button class="btn" data-modal="m-wells">Wells</button>
     <button class="btn" data-modal="m-well">Well setup</button>
     <button class="btn" data-modal="m-import">Import data</button>

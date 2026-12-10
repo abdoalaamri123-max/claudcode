@@ -258,6 +258,9 @@ export async function startBridge(cfg, { log = console.log } = {}) {
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://x');
     res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
     const json = (code, o) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(o)); };
     if (url.pathname === '/api/login' && req.method === 'POST') {
       const ip = req.socket.remoteAddress, f = fails.get(ip) || { n: 0, t: Date.now() };

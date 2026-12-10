@@ -31,6 +31,17 @@ An integrated Managed Pressure Drilling application: training simulator, live ad
 | **الجسر + المتصفح** | `cd bridge && npm install && npm start`، ثم افتح `http://localhost:8090`. يمكن لأي جهاز على الشبكة فتح الواجهة. |
 | **تطبيق ويب قابل للتثبيت (PWA)** | محتوى `dist/web/`، ويُنشر على GitHub Pages عبر workflow جاهز. |
 
+## الأجهزة / Devices: Windows · iPad · Android
+
+| الجهاز | التثبيت |
+|---|---|
+| **Windows** | من صفحة Releases حمّل `HUMAID-MPD-<version>-win-x64.exe` (مثبّت) أو النسخة المحمولة. يضم الجسر، فيتصل مباشرة بالحفارة. |
+| **Android** (جوال ولوحي) | من Releases حمّل `HUMAID-MPD-<version>-android.apk`، واسمح بالتثبيت من هذا المصدر. النسخة الحالية موقّعة بمفتاح تطوير، فاحذف النسخة القديمة قبل تثبيت تحديث. |
+| **iPad** | افتح التطبيق في Safari، ثم Share ← Add to Home Screen، فيعمل بملء الشاشة وبأيقونته. لاستقبال البيانات الحية افتحه من عنوان الجسر على الشبكة: `http://<IP-حاسوب-الجسر>:8090`. |
+
+- **اللوحي والجوال على بيانات الحفارة:** شغّل الجسر على حاسوب الحفارة، أو شغّل تطبيق Windows. صل الجهاز بنفس شبكة Wi-Fi، ثم افتح Live data. أدخل عنوان الجسر (`ws://<IP>:8090/live`)، ثم سجّل الدخول بحساب الجسر واضغط Connect.
+- **تطبيق iOS أصلي (App Store أو TestFlight):** يحتاج حساب Apple Developer وتوقيعاً على Mac، وهو غير مُعدّ بعد. البديل الحالي على iPad هو التثبيت من Safari كما في الجدول.
+
 ## الربط بالحفارة / Rig connection
 
 ```
@@ -72,6 +83,7 @@ npm install && npm run build          # dist/mpd_simulator.html, dist/web/
 node test/engine.mjs && node test/engine2.mjs
 node test/smoke.mjs test/shots        # UI (Playwright)
 node test/auth.mjs test/shots         # sign-in, password change, sign out
+node test/tablet.mjs test/shots       # iPad / Android layouts with touch
 node test/live.mjs test/shots         # live mode, demo, replay, xlsx/csv/las import, library
 (cd bridge && npm install) && node test/bridge.mjs   # WITS0 + Modbus + CSV → bridge → HMI → PLC write
 cd desktop && npm install && npm run dist            # desktop installer for this OS
@@ -80,7 +92,7 @@ cd desktop && npm install && npm run dist            # desktop installer for thi
 ## GitHub Actions
 
 - `MPD · tests`: يعمل عند كل push، ويشغّل كل الاختبارات أعلاه.
-- `MPD · desktop installers`: يُشغَّل يدوياً من تبويب Actions، أو بدفع tag مثل `mpd-v1.0.0`، فيبني مثبّتات Windows وmacOS وLinux وينشئ Release.
+- `MPD · installers`: يبني مثبّتات Windows وAndroid وmacOS وLinux، وينشر Release باسم `mpd-v<version>`. يُشغَّل يدوياً من تبويب Actions، أو بدفع tag `mpd-v*`، أو بأي commit تحتوي رسالته على `[release]`.
 - `MPD · web app on GitHub Pages`: يُشغَّل يدوياً بعد تفعيل Pages (Settings ← Pages ← Source: GitHub Actions).
 
 ## حدود النموذج / Model limits

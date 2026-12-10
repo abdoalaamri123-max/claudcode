@@ -46,7 +46,7 @@ export class StripChart {
     this.legendEl = legendEl;
     this.tip = canvas.parentElement.querySelector('.ctip');
     this.hoverX = null;
-    canvas.addEventListener('mousemove', (e) => { const r = canvas.getBoundingClientRect(); this.hoverX = e.clientX - r.left; this.hoverY = e.clientY - r.top; });
+    const mv = (e) => { const r = canvas.getBoundingClientRect(); this.hoverX = e.clientX - r.left; this.hoverY = e.clientY - r.top; }; canvas.addEventListener('pointermove', mv); canvas.addEventListener('pointerdown', mv);
     canvas.addEventListener('mouseleave', () => { this.hoverX = null; if (this.tip) this.tip.hidden = true; });
     canvas.addEventListener('touchmove', (e) => { const r = canvas.getBoundingClientRect(); this.hoverX = e.touches[0].clientX - r.left; this.hoverY = 20; }, { passive: true });
     this.renderLegend();
@@ -145,7 +145,7 @@ export class DepthChart {
     this.cv = canvas; this.legendEl = legendEl;
     this.tip = canvas.parentElement.querySelector('.ctip');
     this.hoverY = null;
-    canvas.addEventListener('mousemove', (e) => { const r = canvas.getBoundingClientRect(); this.hoverY = e.clientY - r.top; this.hoverX = e.clientX - r.left; });
+    const mv = (e) => { const r = canvas.getBoundingClientRect(); this.hoverY = e.clientY - r.top; this.hoverX = e.clientX - r.left; }; canvas.addEventListener('pointermove', mv); canvas.addEventListener('pointerdown', mv);
     canvas.addEventListener('mouseleave', () => { this.hoverY = null; if (this.tip) this.tip.hidden = true; });
     this.renderLegend();
   }

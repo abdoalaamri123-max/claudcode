@@ -79,6 +79,18 @@ export class HubUI {
       sp.querySelector('input').onchange = (e) => { if (hub.replay) hub.replay.speed = Math.max(0.1, +e.target.value); };
       g.appendChild(sp);
     }
+    if ((c.type === 'ws' || c.type === 'http') && !window.__MPD_BRIDGE__) {
+      const gb = ui.grp(body, 'Sign in to the bridge');
+      gb.appendChild(h('p', { class: 'note' }, hub.bridgeUser ? `Signed in to <b>${esc(hub.bridgeUser.base)}</b> as <b>${esc(hub.bridgeUser.email)}</b> (${esc(hub.bridgeUser.role)}).` : 'This copy is not served by the bridge, so sign in to it with your bridge account before connecting (tablets, phones, the Android app).'));
+      const fb = h('div', { class: 'fields' });
+      fb.innerHTML = '<label class="field"><span>Bridge email</span><input type="email" id="br-email" autocomplete="username"></label><label class="field"><span>Bridge password</span><input type="password" id="br-pass" autocomplete="current-password"></label>';
+      gb.appendChild(fb);
+      const bb = ui.btns(gb);
+      ui.btn(bb, 'Sign in to bridge', async () => {
+        try { const u = await hub.bridgeLogin($('#br-email').value.trim(), $('#br-pass').value); ui.toast(`Signed in to the bridge as ${u.email}.`); this.renderLive(); }
+        catch (e) { ui.toast(e.message, 6000); }
+      }, 'primary');
+    }
     const g2 = ui.grp(body, 'Model options');
     ui.toggle(g2, 'Calibrate the model to PWD (slow bias correction)', () => c.pwdCal, (v) => { c.pwdCal = v; hub.saveCfg(); });
     ui.toggle(g2, 'Allow sending SBP set points to the MPD system (bridge must also allow it)', () => c.allowWrite, (v) => { c.allowWrite = v; hub.saveCfg(); });

@@ -4,7 +4,7 @@
 //   dist/web/                 installable web app (PWA): served by the bridge,
 //                             the desktop app or GitHub Pages
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 
 const res = await build({ entryPoints: ['src/js/main.js'], bundle: true, format: 'iife', minify: true, write: false, target: ['es2020'], legalComments: 'none' });
 const js = res.outputFiles[0].text.split('</script').join('<\\/script');
@@ -18,15 +18,17 @@ writeFileSync('dist/mpd_simulator.html', html);
 writeFileSync('dist/index.html', html);
 
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
-const head = `<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#0b131b">
+for (const f of ['icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']) copyFileSync(`src/assets/${f}`, `dist/web/${f}`);
+const head = `<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0b131b">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="HUMAID MPD">
 <script>window.__MPD_BRIDGE__=location.port!=='';if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>`;
 writeFileSync('dist/web/index.html', html.replace('<!--MPD_PRESET-->', head + '<!--MPD_PRESET-->'));
 const icon = logo.split('__ID__').join('i').replace(' class="mark"', '');
 writeFileSync('dist/web/icon.svg', icon);
-writeFileSync('dist/web/manifest.webmanifest', JSON.stringify({ name: 'HUMAID ALAAMRI MPD', short_name: 'HUMAID MPD', description: 'MPD simulator, live advisory HMI and digital twin', start_url: './', display: 'standalone', background_color: '#0b131b', theme_color: '#0b131b', icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }] }, null, 1));
+writeFileSync('dist/web/manifest.webmanifest', JSON.stringify({ name: 'HUMAID ALAAMRI MPD', short_name: 'HUMAID MPD', description: 'MPD simulator, live advisory HMI and digital twin', start_url: './', display: 'standalone', background_color: '#0b131b', theme_color: '#0b131b', orientation: 'any', icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }, { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 1));
 writeFileSync('dist/web/sw.js', `// offline cache for the HUMAID MPD web app
 const C = 'humaid-mpd-${version}-${Date.now()}';
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon.svg'])).then(() => self.skipWaiting())); });
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);

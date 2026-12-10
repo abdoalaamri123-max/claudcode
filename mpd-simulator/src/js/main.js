@@ -94,7 +94,7 @@ class App {
     }));
     const tip = $('#vis-tip');
     for (const [k, v] of Object.entries(this.views)) {
-      v.cv.addEventListener('mousemove', (e) => {
+      v.cv.addEventListener('pointermove', (e) => {
         const r = v.cv.getBoundingClientRect();
         const html = v.hover(this.sim, e.clientX - r.left, e.clientY - r.top);
         if (!html) { tip.hidden = true; return; }
@@ -239,7 +239,7 @@ signIn().then(({ auth, session }) => {
   try {
     window.app = new App();
     window.app.auth = auth; window.app.session = session;
-    window.app.hub.token = session.token || null;
+    window.app.hub.token = session.token || window.app.hub.token || null;
     mountAccount(window.app.ui, auth, session);
     document.getElementById('boot')?.remove();
   } catch (e) {
