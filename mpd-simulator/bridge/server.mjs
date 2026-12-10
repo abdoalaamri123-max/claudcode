@@ -16,10 +16,27 @@ import dgram from 'node:dgram';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 import { WebSocketServer } from 'ws';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+
+// ---------- accounts ----------
+// users.json: [{email, name, role: admin|supervisor|operator|viewer, hash}]
+// hash = pbkdf2$iterations$salt$hash (PBKDF2-SHA256, same format as the HMI).
+export const DEFAULT_USERS = [{ email: 'admin@humaid-mpd.local', name: 'Humaid Alaamri', role: 'admin', hash: 'pbkdf2$210000$lkD075XgVQ5UaHKrzhiJNw==$e4K3Xy/LMpzeoe/mN8guJ+H1TaxpOlF5z3/N9avOkR0=' }];
+export function hashPassword(pw, salt = crypto.randomBytes(16), iter = 210000) {
+  return `pbkdf2$${iter}$${salt.toString('base64')}$${crypto.pbkdf2Sync(pw, salt, iter, 32, 'sha256').toString('base64')}`;
+}
+export function verifyPassword(pw, stored) {
+  const [k, it, s, h] = String(stored).split('$');
+  if (k !== 'pbkdf2') return false;
+  const got = crypto.pbkdf2Sync(String(pw), Buffer.from(s, 'base64'), +it, 32, 'sha256');
+  const want = Buffer.from(h, 'base64');
+  return got.length === want.length && crypto.timingSafeEqual(got, want);
+}
+const WRITE_ROLES = new Set(['admin', 'supervisor']);
 
 // ---------- WITS0 stream parser ----------
 export function witsParser(onTags) {
@@ -107,6 +124,27 @@ export function encodeReg(v, type, order = 'ABCD') {
 // ---------- bridge ----------
 export async function startBridge(cfg, { log = console.log } = {}) {
   const latest = {}, stamp = {};
+  // accounts and sessions
+  const authOn = cfg.auth !== false;
+  const usersFile = path.resolve(cfg.baseDir || HERE, cfg.usersFile || 'users.json');
+  const loadUsers = () => {
+    if (Array.isArray(cfg.users)) return cfg.users;
+    if (!fs.existsSync(usersFile)) fs.writeFileSync(usersFile, JSON.stringify(DEFAULT_USERS, null, 2));
+    return JSON.parse(fs.readFileSync(usersFile, 'utf8'));
+  };
+  const saveUsers = (u) => { if (Array.isArray(cfg.users)) cfg.users = u; else fs.writeFileSync(usersFile, JSON.stringify(u, null, 2)); };
+  const sessions = new Map();
+  const fails = new Map();
+  const TTL = (cfg.sessionHours || 12) * 3600e3;
+  const sessionOf = (req, url) => {
+    if (!authOn) return { email: 'local', role: 'admin', name: 'No sign-in' };
+    const hdr = req.headers.authorization || '';
+    const tok = hdr.startsWith('Bearer ') ? hdr.slice(7) : url?.searchParams.get('token');
+    const s = tok && sessions.get(tok);
+    if (!s || s.exp < Date.now()) { if (s) sessions.delete(tok); return null; }
+    return s;
+  };
+  const body = (req) => new Promise((res) => { let d = ''; req.on('data', (c) => { d += c; if (d.length > 1e5) req.destroy(); }); req.on('end', () => { try { res(JSON.parse(d || '{}')); } catch (e) { res({}); } }); });
   const inputs = [];
   const clients = new Set();
   let dirty = false;
@@ -216,10 +254,41 @@ export async function startBridge(cfg, { log = console.log } = {}) {
 
   // ---------- HTTP + WebSocket ----------
   const webRoot = path.resolve(base, cfg.webRoot || '../dist/web');
-  const health = () => ({ ok: true, bridge: 'humaid-mpd-bridge', allowWrite: !!cfg.allowWrite, tags: Object.keys(latest).length, clients: clients.size, inputs: inputs.map((s) => ({ name: s.name, type: s.type, state: s.state, messages: s.count, lastAgeSec: s.last ? (Date.now() - s.last) / 1000 : null, error: s.err })) });
+  const health = () => ({ ok: true, bridge: 'humaid-mpd-bridge', auth: authOn, allowWrite: !!cfg.allowWrite, tags: Object.keys(latest).length, clients: clients.size, inputs: inputs.map((s) => ({ name: s.name, type: s.type, state: s.state, messages: s.count, lastAgeSec: s.last ? (Date.now() - s.last) / 1000 : null, error: s.err })) });
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://x');
     res.setHeader('Access-Control-Allow-Origin', '*');
+    const json = (code, o) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(o)); };
+    if (url.pathname === '/api/login' && req.method === 'POST') {
+      const ip = req.socket.remoteAddress, f = fails.get(ip) || { n: 0, t: Date.now() };
+      if (Date.now() - f.t > 60e3) { f.n = 0; f.t = Date.now(); }
+      if (f.n >= 5) return json(429, { error: 'Too many attempts. Wait a minute.' });
+      return body(req).then((b) => {
+        const u = loadUsers().find((x) => x.email.toLowerCase() === String(b.email || '').trim().toLowerCase());
+        const ok = u ? verifyPassword(b.password || '', u.hash) : (verifyPassword(b.password || '', DEFAULT_USERS[0].hash), false);
+        if (!ok) { f.n++; fails.set(ip, f); audit({ from: ip, event: 'login-failed', email: b.email }); return json(401, { error: 'Email or password is not correct.' }); }
+        fails.delete(ip);
+        const token = crypto.randomBytes(32).toString('base64url'), exp = Date.now() + TTL;
+        sessions.set(token, { email: u.email, name: u.name, role: u.role, exp });
+        audit({ from: ip, event: 'login', email: u.email });
+        json(200, { token, exp, user: { email: u.email, name: u.name, role: u.role } });
+      });
+    }
+    if (url.pathname.startsWith('/api/') && url.pathname !== '/api/health') {
+      const ses = sessionOf(req, url);
+      if (!ses) return json(401, { error: 'Sign in first.' });
+      if (url.pathname === '/api/logout') { const h = req.headers.authorization || ''; sessions.delete(h.slice(7)); return json(200, { ok: true }); }
+      if (url.pathname === '/api/password' && req.method === 'POST') {
+        return body(req).then((b) => {
+          const users = loadUsers(), u = users.find((x) => x.email === ses.email);
+          if (!u || !verifyPassword(b.old || '', u.hash)) return json(403, { error: 'Current password is not correct.' });
+          if (String(b.password || '').length < 10) return json(400, { error: 'Use at least 10 characters.' });
+          u.hash = hashPassword(b.password); saveUsers(users);
+          audit({ event: 'password-changed', email: u.email });
+          json(200, { ok: true });
+        });
+      }
+    }
     if (url.pathname === '/api/latest') { res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); return res.end(JSON.stringify({ t: Date.now(), values: latest, stamp })); }
     if (url.pathname === '/api/health') { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify(health())); }
     let p = path.normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/, '');
@@ -234,6 +303,9 @@ export async function startBridge(cfg, { log = console.log } = {}) {
   });
   const wss = new WebSocketServer({ server, path: '/live' });
   wss.on('connection', (ws, req) => {
+    const ses = sessionOf(req, new URL(req.url, 'http://x'));
+    if (!ses) { ws.close(4401, 'sign in'); return; }
+    ws.ses = ses;
     clients.add(ws);
     log(`HMI connected from ${req.socket.remoteAddress}`);
     ws.send(JSON.stringify({ t: Date.now(), values: latest }));
@@ -241,7 +313,8 @@ export async function startBridge(cfg, { log = console.log } = {}) {
     ws.on('message', async (raw) => {
       let m; try { m = JSON.parse(raw.toString()); } catch (e) { return; }
       if (m.type !== 'setpoint') return;
-      const entry = { from: req.socket.remoteAddress, channel: m.channel, value: m.value, unit: m.unit, well: m.well };
+      const entry = { from: req.socket.remoteAddress, user: ws.ses.email, channel: m.channel, value: m.value, unit: m.unit, well: m.well };
+      if (!WRITE_ROLES.has(ws.ses.role)) { audit({ ...entry, result: 'refused: role ' + ws.ses.role }); return ws.send(JSON.stringify({ type: 'setpoint-result', ok: false, error: 'Your role cannot send set points.' })); }
       if (!cfg.allowWrite) { audit({ ...entry, result: 'refused: allowWrite is false' }); return ws.send(JSON.stringify({ type: 'setpoint-result', ok: false, error: 'Bridge does not allow writes (allowWrite=false).' })); }
       const target = inputs.find((s) => s.write);
       if (!target) { audit({ ...entry, result: 'refused: no writable input' }); return ws.send(JSON.stringify({ type: 'setpoint-result', ok: false, error: 'No writable input configured.' })); }
@@ -265,7 +338,17 @@ export async function startBridge(cfg, { log = console.log } = {}) {
 }
 
 // CLI
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) && process.argv[2] === '--user') {
+  // node server.mjs --user <email> <password> [role] [name] [users.json]
+  const [, , , email, pw, role = 'operator', name = '', file = path.join(HERE, 'users.json')] = process.argv;
+  if (!email || !pw || pw.length < 10) { console.error('usage: node server.mjs --user <email> <password(10+ chars)> [admin|supervisor|operator|viewer] [name] [users.json]'); process.exit(1); }
+  const users = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : structuredClone(DEFAULT_USERS);
+  const u = users.find((x) => x.email.toLowerCase() === email.toLowerCase());
+  if (u) { u.hash = hashPassword(pw); u.role = role; if (name) u.name = name; } else users.push({ email, name, role, hash: hashPassword(pw) });
+  fs.writeFileSync(file, JSON.stringify(users, null, 2));
+  console.log(`${u ? 'Updated' : 'Added'} ${email} (${role}) in ${file}`);
+  process.exit(0);
+} else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const cfgPath = path.resolve(process.argv[2] || path.join(HERE, 'bridge.config.json'));
   if (!fs.existsSync(cfgPath)) { console.error(`Config not found: ${cfgPath}\nCopy bridge.config.example.json to bridge.config.json and edit it.`); process.exit(1); }
   const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));

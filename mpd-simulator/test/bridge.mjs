@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { startBridge, encodeReg } from '../bridge/server.mjs';
+import { startBridge, encodeReg, hashPassword } from '../bridge/server.mjs';
+import WebSocket from '../bridge/node_modules/ws/index.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const errs = [];
 const fail = (m) => { errs.push(m); console.log('FAIL', m); };
@@ -29,7 +30,7 @@ const plcPort = plc.address().port;
 const csv = path.join(tmp, 'live.csv');
 fs.writeFileSync(csv, 'GAS,MWOUT\n0.5,12.18\n');
 
-const cfg = { port: 0, host: '127.0.0.1', webRoot: path.resolve('dist/web'), allowWrite: true, baseDir: tmp, auditLog: 'audit.log', inputs: [
+const cfg = { users: [{ email: 'sup@test.local', name: 'Supervisor', role: 'supervisor', hash: hashPassword('Sup-pass-12345') }, { email: 'view@test.local', name: 'Viewer', role: 'viewer', hash: hashPassword('View-pass-12345') }], port: 0, host: '127.0.0.1', webRoot: path.resolve('dist/web'), allowWrite: true, baseDir: tmp, auditLog: 'audit.log', inputs: [
   { type: 'wits0-tcp-server', name: 'WITS', port: 0 },
   { type: 'modbus-tcp', name: 'PLC', host: '127.0.0.1', port: plcPort, pollMs: 300, registers: [{ tag: 'CHOKE', addr: 100 }, { tag: 'PWD', addr: 102 }], writes: { sbp: { addr: 200 } } },
   { type: 'csv-tail', name: 'CSV', file: csv, pollMs: 300 },
@@ -48,14 +49,31 @@ const sendFrame = () => {
 };
 const tick = setInterval(sendFrame, 1000); sendFrame();
 await new Promise((r) => setTimeout(r, 1500));
-const latest = await (await fetch(base + '/api/latest')).json();
+const noTok = await fetch(base + '/api/latest');
+if (noTok.status !== 401) fail('api/latest without a session must be 401');
+const bad = await fetch(base + '/api/login', { method: 'POST', body: JSON.stringify({ email: 'sup@test.local', password: 'wrong-password' }) });
+if (bad.status !== 401) fail('wrong password accepted');
+const login = async (email, password) => (await (await fetch(base + '/api/login', { method: 'POST', body: JSON.stringify({ email, password }) })).json()).token;
+const tok = await login('sup@test.local', 'Sup-pass-12345');
+const H = { headers: { Authorization: 'Bearer ' + tok } };
+const wsNo = new WebSocket(`ws://127.0.0.1:${b2.port}/live`);
+const closeCode = await new Promise((r) => wsNo.on('close', (c) => r(c)));
+if (closeCode !== 4401) fail('WebSocket without token not refused: ' + closeCode);
+const vt = await login('view@test.local', 'View-pass-12345');
+const wsV = new WebSocket(`ws://127.0.0.1:${b2.port}/live?token=${vt}`);
+await new Promise((r) => wsV.on('open', r));
+const vres = await new Promise((r) => { wsV.on('message', (m) => { const j = JSON.parse(m.toString()); if (j.type === 'setpoint-result') r(j); }); wsV.send(JSON.stringify({ type: 'setpoint', channel: 'sbp', value: 999 })); });
+console.log('viewer set point', JSON.stringify(vres));
+if (vres.ok || written) fail('viewer role was allowed to write');
+wsV.close();
+const latest = await (await fetch(base + '/api/latest', H)).json();
 console.log('api/latest', JSON.stringify(latest.values));
 if (latest.values['0108'] === undefined) fail('WITS tags not received');
 if (Math.abs(latest.values.CHOKE - 43.5) > 0.01) fail('Modbus float not decoded');
 if (latest.values.GAS !== 0.5) fail('CSV tail not read');
 fs.appendFileSync(csv, '0.9,12.20\n');
 await new Promise((r) => setTimeout(r, 800));
-const l2 = await (await fetch(base + '/api/latest')).json();
+const l2 = await (await fetch(base + '/api/latest', H)).json();
 if (l2.values.GAS !== 0.9) fail('CSV tail did not follow appended line');
 const health = await (await fetch(base + '/api/health')).json();
 console.log('health', JSON.stringify(health.inputs.map((i) => [i.name, i.state, i.messages])));
@@ -66,6 +84,12 @@ const pg = await brw.newPage({ viewport: { width: 1600, height: 1000 } });
 pg.on('pageerror', (e) => fail('pageerror ' + e.message));
 pg.on('dialog', (d) => d.accept());
 await pg.goto(base + '/');
+await pg.waitForSelector('#login:not([hidden])');
+await pg.fill('#login-email', 'sup@test.local'); await pg.fill('#login-pass', 'nope-nope-nope');
+await pg.click('#login-btn'); await pg.waitForTimeout(800);
+const errTxt = await pg.textContent('#login-err');
+if (!/not correct/.test(errTxt)) fail('bridge login error not shown: ' + errTxt);
+await pg.fill('#login-pass', 'Sup-pass-12345'); await pg.click('#login-btn');
 await pg.waitForTimeout(2500);
 const cfgUrl = await pg.evaluate(() => app.hub.cfg.url);
 console.log('hmi default ws url', cfgUrl);

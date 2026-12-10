@@ -11,6 +11,17 @@ An integrated Managed Pressure Drilling application: training simulator, live ad
 > **مسؤولية القرار:** وضع Live إرشادي، والقرار يبقى لمشرف MPD. إرسال نقاط الضبط إلى نظام التحكم معطّل افتراضياً، ويحتاج تفعيلاً صريحاً في الواجهة وفي الجسر، وكل طلب يُسجَّل في سجل تدقيق.
 > Live mode is advisory. Writing set points is off by default, needs explicit enabling in both the HMI and the bridge, and every request is audit-logged.
 
+## الحسابات وتسجيل الدخول / Accounts & sign-in
+
+- الحساب الافتراضي: `admin@humaid-mpd.local`، بدور admin. يُسلَّم كلمة المرور لصاحب النظام خارج المستودع، ولا تُحفظ في الكود إلا مُجزّأة (PBKDF2-SHA256، 210,000 تكرار). **غيّرها عند أول دخول** من زر الحساب ← Change password.
+- **عند التشغيل عبر الجسر أو تطبيق سطح المكتب:** الجسر هو الذي يتحقق من كلمة المرور، ويصدر رمز جلسة صالحاً 12 ساعة، ويرفض البيانات الحية دون جلسة صحيحة.
+  - تُقيَّد المحاولات الفاشلة بخمس محاولات في الدقيقة.
+  - يُسجَّل كل دخول في سجل التدقيق.
+  - لا يرسل نقاط الضبط إلا دور admin أو supervisor.
+- **إضافة مستخدم أو تغيير كلمة مروره:** `node bridge/server.mjs --user <email> <password> [admin|supervisor|operator|viewer] [name] [users.json]`
+- **في الملف المستقل غير المتصل:** التحقق يتم داخل المتصفح. هذا قفل للشاشة فقط، ولا يحمي ملفاً وصل إلى شخص آخر. بيانات الحفارة ونقاط الضبط تمر دائماً عبر الجسر المحمي.
+- **ملفات المشغّل** المُرسلة للتدريب (Share ← operator file) تُفتح دون تسجيل دخول.
+
 ## طرق التشغيل / Ways to run
 
 | الطريقة | الاستخدام |
@@ -60,6 +71,7 @@ CSV historian export (tail)            ┘        └─ HTTP /api/latest, /api/
 npm install && npm run build          # dist/mpd_simulator.html, dist/web/
 node test/engine.mjs && node test/engine2.mjs
 node test/smoke.mjs test/shots        # UI (Playwright)
+node test/auth.mjs test/shots         # sign-in, password change, sign out
 node test/live.mjs test/shots         # live mode, demo, replay, xlsx/csv/las import, library
 (cd bridge && npm install) && node test/bridge.mjs   # WITS0 + Modbus + CSV → bridge → HMI → PLC write
 cd desktop && npm install && npm run dist            # desktop installer for this OS

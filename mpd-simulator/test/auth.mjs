@@ -1,0 +1,52 @@
+// Sign-in screen (offline copy): wrong password, correct password, account
+// modal, password change, sign out. Uses an injected test account.
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import crypto from 'node:crypto';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const out = process.argv[2] || 'test/shots';
+const salt = crypto.randomBytes(16);
+const hash = `pbkdf2$210000$${salt.toString('base64')}$${crypto.pbkdf2Sync('Test-pass-123', salt, 210000, 32, 'sha256').toString('base64')}`;
+const errs = []; const fail = (m) => { errs.push(m); console.log('FAIL', m); };
+const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+const ctx = await b.newContext({ viewport: { width: 1600, height: 1000 } });
+await ctx.addInitScript((h) => { if (!localStorage.getItem('humaid.mpd.auth.users')) localStorage.setItem('humaid.mpd.auth.users', JSON.stringify([{ email: 'test@humaid-mpd.local', name: 'Test Engineer', role: 'admin', hash: h }])); }, hash);
+const pg = await ctx.newPage();
+pg.on('pageerror', (e) => fail('pageerror ' + e.message));
+await pg.goto('file://' + resolve('dist/mpd_simulator.html'));
+await pg.waitForSelector('#login:not([hidden])');
+await pg.waitForTimeout(600);
+await pg.screenshot({ path: `${out}/30_login.png` });
+if (await pg.evaluate(() => !!window.app)) fail('app started before sign-in');
+await pg.fill('#login-email', 'test@humaid-mpd.local'); await pg.fill('#login-pass', 'wrong-one');
+await pg.click('#login-btn'); await pg.waitForTimeout(1500);
+const e1 = await pg.textContent('#login-err'); console.log('wrong pw ->', e1);
+if (!/not correct/.test(e1)) fail('no error for wrong password');
+await pg.screenshot({ path: `${out}/31_login_error.png` });
+await pg.fill('#login-pass', 'Test-pass-123'); await pg.click('#login-btn');
+await pg.waitForFunction(() => !!window.app, null, { timeout: 15000 }).catch(() => fail('app did not start after sign-in'));
+await pg.waitForTimeout(1500);
+await pg.screenshot({ path: `${out}/32_after_login.png` });
+await pg.click('#btn-account'); await pg.waitForTimeout(300);
+await pg.fill('#pw-old', 'Test-pass-123'); await pg.fill('#pw-new', 'New-pass-4567'); await pg.fill('#pw-new2', 'New-pass-4567');
+await pg.click('#account-body button:has-text("Change password")');
+await pg.waitForFunction(() => /Password changed|not correct|match/.test(document.querySelector('#toast').textContent), null, { timeout: 15000 });
+console.log('toast:', await pg.textContent('#toast'));
+{ const st = JSON.parse(await pg.evaluate(() => localStorage.getItem('humaid.mpd.auth.users')))[0].hash.split('$');
+  console.log('after change, matches new:', crypto.pbkdf2Sync('New-pass-4567', Buffer.from(st[2], 'base64'), +st[1], 32, 'sha256').toString('base64') === st[3]); }
+await pg.screenshot({ path: `${out}/33_account.png` });
+await Promise.all([pg.waitForNavigation(), pg.click('#account-body button:has-text("Sign out")')]);
+await pg.waitForSelector('#login:not([hidden])');
+await pg.fill('#login-email', 'test@humaid-mpd.local'); await pg.fill('#login-pass', 'New-pass-4567'); await pg.click('#login-btn');
+await pg.waitForFunction(() => !!window.app, null, { timeout: 15000 }).then(() => console.log('signed in with the new password')).catch(async () => { console.log('err text:', await pg.textContent('#login-err'), 'users:', await pg.evaluate(() => localStorage.getItem('humaid.mpd.auth.users')));
+    const st = JSON.parse(await pg.evaluate(() => localStorage.getItem('humaid.mpd.auth.users')))[0].hash.split('$');
+    for (const cand of ['Test-pass-123', 'New-pass-4567']) console.log(cand, crypto.pbkdf2Sync(cand, Buffer.from(st[2], 'base64'), +st[1], 32, 'sha256').toString('base64') === st[3]);
+    console.log('typed:', await pg.inputValue('#login-pass'), await pg.inputValue('#login-email')); fail('new password not accepted'); });
+// phone layout
+const ph = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+const p2 = await ph.newPage(); await p2.goto('file://' + resolve('dist/mpd_simulator.html'));
+await p2.waitForSelector('#login:not([hidden])'); await p2.waitForTimeout(500);
+await p2.screenshot({ path: `${out}/34_login_phone.png`, fullPage: false });
+const sw = await p2.evaluate(() => document.querySelector('#login').scrollWidth); if (sw > 391) fail('login overflows phone width: ' + sw);
+console.log('ERRORS', errs.length ? errs.join('\n') : 'none');
+await b.close(); process.exit(errs.length ? 1 : 0);

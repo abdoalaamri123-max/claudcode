@@ -141,7 +141,8 @@ export class LiveHub {
     this.saveCfg();
     if (c.type === 'ws') {
       let ws;
-      try { ws = new WebSocket(c.url); } catch (e) { this.setStatus('error', 'Bad WebSocket address: ' + e.message); return; }
+      const url = this.token ? `${c.url}${c.url.includes('?') ? '&' : '?'}token=${encodeURIComponent(this.token)}` : c.url;
+      try { ws = new WebSocket(url); } catch (e) { this.setStatus('error', 'Bad WebSocket address: ' + e.message); return; }
       this.ws = ws;
       this.setStatus('connecting', `Connecting to ${c.url} …`);
       ws.onopen = () => this.setStatus('live', `Connected: ${c.url}`);
@@ -151,12 +152,13 @@ export class LiveHub {
         this.ingest(parseMessage(e.data));
       };
       ws.onerror = () => this.setStatus('error', `Cannot reach ${c.url}. Is the bridge running?`);
-      ws.onclose = () => { if (this.ws === ws) { this.ws = null; if (this.status !== 'error') this.setStatus('idle', 'Connection closed'); this.retry = setTimeout(() => this.status !== 'idle' && this.connect(well), 5000); } };
+      ws.onclose = (ev) => {
+        if (ev.code === 4401) { this.ws = null; this.setStatus('error', 'The bridge refused the session: sign in again.'); return; } if (this.ws === ws) { this.ws = null; if (this.status !== 'error') this.setStatus('idle', 'Connection closed'); this.retry = setTimeout(() => this.status !== 'idle' && this.connect(well), 5000); } };
     } else if (c.type === 'http') {
       this.setStatus('connecting', `Polling ${c.httpUrl} …`);
       const poll = async () => {
         try {
-          const r = await fetch(c.httpUrl, { cache: 'no-store' });
+          const r = await fetch(c.httpUrl, { cache: 'no-store', headers: this.token ? { Authorization: 'Bearer ' + this.token } : {} });
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           this.ingest(parseMessage(await r.text()));
           if (this.status !== 'live') this.setStatus('live', `Polling ${c.httpUrl} every ${c.pollMs} ms`);

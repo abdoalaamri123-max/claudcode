@@ -1,5 +1,5 @@
 // offline cache for the HUMAID MPD web app
-const C = 'humaid-mpd-1.0.0-1796931843000';
+const C = 'humaid-mpd-1.1.0-1796933126667';
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon.svg'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

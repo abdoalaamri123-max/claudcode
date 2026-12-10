@@ -3,26 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HUMAID ALAAMRI MPD Simulator</title>
-<meta name="claude:search" content="An interactive managed pressure drilling (MPD) training simulator and control-room HMI with a live 3D rig and wellbore twin, 2D wellbore, P&amp;ID, survey and BHA views. Operators drive pumps, choke and backpressure, drill, trip, run casing, cement, test the shoe and kill kicks while strip charts and a depth operating window update. Looks like a dark SCADA drilling control screen.">
+<title>HUMAID ALAAMRI MPD</title>
+<meta name="claude:search" content="A managed pressure drilling (MPD) application with a sign-in screen showing the drilling window, a training simulator, a live advisory control-room HMI with a 3D rig twin, strip charts and depth window, data import and a rig data hub. Looks like a dark SCADA drilling control screen with a gauge-and-derrick logo.">
 <!--MPD_PRESET-->
 <style>/*__CSS__*/</style>
 </head>
 <body>
-<div id="boot" class="boot"><div class="boot-card"><div class="boot-logo">HUMAID ALAAMRI</div><div>MPD Simulator &amp; Control HMI is loading…</div><div class="boot-err" id="boot-err"></div></div></div>
+<div id="boot" class="boot"><div class="boot-card"><div class="boot-mark"><!--LOGO:b--></div><div class="boot-logo">HUMAID ALAAMRI</div><div>MPD Simulator &amp; Control HMI is loading…</div><div class="boot-err" id="boot-err"></div></div></div>
+
+
+<div id="login" class="login" hidden>
+  <section class="login-art">
+    <div class="login-brand"><span class="lb-mark"><!--LOGO:l--></span><div><div class="lb-name">HUMAID ALAAMRI</div><div class="lb-sub">Managed Pressure Drilling</div></div></div>
+    <div class="login-head"><h2>Hold the well inside its window.</h2><p>Simulator, live advisory HMI and rig data bridge for MPD operations on HUMAID 1.</p></div>
+    <div class="login-fig" id="login-fig"></div>
+    <p class="login-cap">HUMAID 1 · 12" section · pore and fracture gradients are sample values</p>
+  </section>
+  <section class="login-pane">
+    <form class="login-card" id="login-form" novalidate>
+      <span class="lc-mark"><!--LOGO:m--></span>
+      <h1>Sign in</h1>
+      <p class="lc-sub">Use the account issued by your MPD supervisor.</p>
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" autocomplete="username" spellcheck="false" required>
+      <label for="login-pass">Password</label>
+      <div class="pw"><input id="login-pass" type="password" autocomplete="current-password" required><button type="button" id="login-show" aria-pressed="false">Show</button></div>
+      <label class="chk" for="login-remember"><input type="checkbox" id="login-remember"> Keep me signed in on this computer</label>
+      <p class="login-err" id="login-err" role="alert"></p>
+      <button class="login-btn" id="login-btn" type="submit">Sign in</button>
+      <p class="login-meta" id="login-meta"></p>
+    </form>
+    <p class="login-foot">HUMAID ALAAMRI MPD · v1.1.0 · Advisory system: decisions stay with the MPD supervisor.</p>
+  </section>
+</div>
 
 <header class="topbar">
   <div class="brand">
-    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-      <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs>
-      <rect x="2" y="2" width="60" height="60" rx="12" fill="var(--panel-2)" stroke="url(#lg1)" stroke-width="2.5"/>
-      <path d="M32 9 L21 48 M32 9 L43 48 M24 37 L40 37 M26.5 28 L37.5 28 M29 19 L35 19 M24 37 L37.5 28 M26.5 28 L35 19 M40 37 L26.5 28 M37.5 28 L29 19" stroke="url(#lg1)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-      <rect x="15" y="48" width="34" height="5" rx="1.5" fill="url(#lg1)"/>
-      <path d="M32 53 L32 60" stroke="var(--accent)" stroke-width="2.4"/>
-    </svg>
+    <span class="logo"><!--LOGO:t--></span>
     <div class="brand-text">
       <div class="brand-name">HUMAID ALAAMRI</div>
-      <div class="brand-sub">MPD Simulator &amp; Control HMI</div>
+      <div class="brand-sub">Managed Pressure Drilling</div>
     </div>
     <svg class="signature" viewBox="0 0 170 40" aria-label="Signature: Humaid Alaamri"><text x="4" y="29">Humaid Alaamri</text><path d="M6 34 C 50 38, 110 30, 164 33" /></svg>
   </div>
@@ -60,6 +80,7 @@
     <button class="btn" data-modal="m-share">Share / Export</button>
     <button class="btn" id="btn-mute" title="Alarm sound on/off">🔔</button>
     <button class="btn" data-modal="m-help">Help</button>
+    <button class="btn acct-btn" id="btn-account" title="Account"><span class="av">··</span></button>
   </div>
   <div id="layout-menu" class="dropdown" hidden>
     <button data-layout="balanced">Balanced</button>
@@ -232,6 +253,11 @@
 <div class="modal" id="m-wells" hidden><div class="mbox wide">
   <header><h3>Well library</h3><button class="mclose" aria-label="Close">✕</button></header>
   <div class="mbody scrolly" id="wells-body"></div>
+</div></div>
+
+<div class="modal" id="m-account" hidden><div class="mbox">
+  <header><h3>Account</h3><button class="mclose" aria-label="Close">✕</button></header>
+  <div class="mbody" id="account-body"></div>
 </div></div>
 
 <div class="toast" id="toast" hidden></div>

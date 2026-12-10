@@ -9,6 +9,7 @@ import { UI } from './ui.js';
 import { onUnitsChange, units } from './units.js';
 import { LiveHub } from './live.js';
 import { library } from './hub.js';
+import { signIn, mountAccount } from './login.js';
 
 // Capture the untouched document first: it is the template for the
 // "send to someone" operator file.
@@ -234,11 +235,16 @@ function migrate(w) {
   return out;
 }
 
-try {
-  window.app = new App();
-  document.getElementById('boot').remove();
-} catch (e) {
-  console.error(e);
-  const el = document.getElementById('boot-err');
-  if (el) el.textContent = 'Start-up error: ' + e.message;
-}
+signIn().then(({ auth, session }) => {
+  try {
+    window.app = new App();
+    window.app.auth = auth; window.app.session = session;
+    window.app.hub.token = session.token || null;
+    mountAccount(window.app.ui, auth, session);
+    document.getElementById('boot')?.remove();
+  } catch (e) {
+    console.error(e);
+    const el = document.getElementById('boot-err');
+    if (el) el.textContent = 'Start-up error: ' + e.message;
+  }
+});
