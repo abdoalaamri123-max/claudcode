@@ -1,6 +1,7 @@
 // DOM: KPI strip, console tabs, modals, panels (drag / min / max), themes,
 // units, capture, sharing and the event log.
 
+import { imeEnvelope } from './physics.js';
 import { units, setUnit, setPreset, toU, fromU, uLabel, fmt, fmtU, UNIT_DEFS, PSI_PER_FT_PER_PPG as G } from './units.js';
 import { FLUIDS } from './fluids.js';
 import { defaultWell, PHASE_PLAN } from './data.js';
@@ -189,9 +190,9 @@ export class UI {
   buildConsole() {
     this.refreshers = this.refreshers.filter((f) => f.kpiOnly);
     this.unitRefreshers = [];
-    for (const id of ['live', 'mpd', 'drill', 'trip', 'cement', 'kill', 'tests', 'faults', 'plan']) $(`#con-${id}`).innerHTML = '';
+    for (const id of ['live', 'mpd', 'drill', 'trip', 'cement', 'kill', 'tests', 'faults', 'plan', 'ime']) $(`#con-${id}`).innerHTML = '';
     this.hub.conLive();
-    this.conMpd(); this.conDrill(); this.conTrip(); this.conCement(); this.conKill(); this.conTests(); this.conFaults(); this.conPlan();
+    this.conMpd(); this.conDrill(); this.conTrip(); this.conCement(); this.conKill(); this.conTests(); this.conFaults(); this.conPlan(); this.conIme();
     // kpi unit refresh
     this.unitRefreshers.push(() => this.app.charts.forEach((c) => c.renderLegend()));
   }
@@ -431,6 +432,67 @@ export class UI {
       fpv.innerHTML = `<svg class="mini-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><text x="${L}" y="${H - 4}" fill="var(--muted)" font-size="10">flow (${uLabel('flow')})</text><text x="4" y="12" fill="var(--muted)" font-size="10">${uLabel('press')}</text>${line(as, '--s1')}${line(ss, '--s2')}<text x="${W - 120}" y="16" fill="var(--s1)" font-size="10">AFP</text><text x="${W - 80}" y="16" fill="var(--s2)" font-size="10">SBP</text></svg>
         <div class="tscroll"><table class="t"><thead><tr><th class="n">Flow</th><th class="n">SBP</th><th class="n">AFP</th><th class="n">SPP</th><th class="n">ECD</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="n">${fmt('flow', r.q)}</td><td class="n">${fmt('press', r.sbp)}</td><td class="n">${fmt('press', r.afp)}</td><td class="n">${fmt('press', r.spp)}</td><td class="n">${fmt('dens', r.ecd)}</td></tr>`).join('')}</tbody></table></div>`;
     });
+  }
+
+  // Influx Management Envelope (Culen et al. 2016, API RP 92M operations
+  // matrix) and the model-estimation readouts (Kalman, CUSUM, PVT).
+  conIme() {
+    const s = () => this.sim, o = () => this.sim.out, p = $('#con-ime');
+    let g = this.grp(p, 'Influx Management Envelope');
+    g.appendChild(h('p', { class: 'note' }, 'Largest gas influx that can be circulated out through the MPD choke without the peak surface pressure passing the SBP limit or the shoe passing its fracture pressure, for the SBP needed to stop the influx. Single-bubble, ideal-gas model: plan with margin and confirm with the well-control plan.'));
+    const ime = () => (s().well.ime ||= { sbpLimit: 1200, gasGrad: 0.1, vLimit: 20 });
+    this.ctl(g, { label: 'SBP limit (RCD / equipment)', kind: 'press', min: 200, max: 3000, step: 25, get: () => ime().sbpLimit, set: (v) => { ime().sbpLimit = v; } });
+    this.ctl(g, { label: 'Planned max influx (MGS / procedure)', kind: 'vol', min: 1, max: 100, step: 0.5, get: () => ime().vLimit ?? 20, set: (v) => { ime().vLimit = v; } });
+    this.ctl(g, { label: 'Gas gradient', unit: 'psi/ft', min: 0.02, max: 0.3, step: 0.01, dec: 2, get: () => ime().gasGrad, set: (v) => { ime().gasGrad = v; } });
+    const box = h('div', { class: 'ime-box' }); g.appendChild(box);
+    let key = '';
+    this.refreshers.push(() => {
+      const geo = s().imeGeometry(); if (!geo) return;
+      const cur = o().ime || { V: 0, sbp: o().sbp, zone: 'green' };
+      const k = [Math.round(geo.tvd), Math.round(geo.shoeTvd), geo.mw.toFixed(2), geo.sbpLimit, geo.gasGrad, geo.vLimit, Math.round(geo.shoeFrac), cur.V.toFixed(1), Math.round(cur.sbp), cur.zone, (cur.vmax ?? -1).toFixed(1), uLabel('press')].join();
+      if (k === key) return; key = k;
+      const env = imeEnvelope(geo, 30);
+      const W = 340, H = 200, L = 46, B = 36, T = 12, Rr = 12;
+      const vTop = Math.max(5, Math.min(500, Math.max(...env.map((e) => e.vmax)) * 1.1), cur.V * 1.3);
+      const X = (sbp) => L + (sbp / geo.sbpLimit) * (W - L - Rr), Y = (v) => T + (1 - Math.min(v, vTop) / vTop) * (H - T - B);
+      const pts = env.map((e) => `${X(e.sbp)},${Y(e.vmax)}`).join(' ');
+      const half = env.map((e) => `${X(Math.min(e.sbp, 0.8 * geo.sbpLimit))},${Y(e.vmax * 0.5)}`).join(' ');
+      const zc = { green: 'var(--ok, #2fbf9b)', amber: 'var(--warn, #d9a441)', red: 'var(--crit, #e5484d)' }[cur.zone];
+      const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => `<text x="${X(f * geo.sbpLimit)}" y="${H - 20}" fill="var(--muted)" font-size="10" text-anchor="middle">${fmt('press', f * geo.sbpLimit)}</text>`).join('')
+        + [0, 0.5, 1].map((f) => `<text x="${L - 6}" y="${Y(f * vTop) + 3}" fill="var(--muted)" font-size="10" text-anchor="end">${(f * vTop).toFixed(0)}</text>`).join('');
+      box.innerHTML = `<svg class="mini-svg ime-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Influx management envelope">
+        <polygon points="${X(0)},${Y(0)} ${pts} ${X(geo.sbpLimit)},${Y(0)}" fill="var(--warn, #d9a441)" fill-opacity="0.14"/>
+        <polygon points="${X(0)},${Y(0)} ${half} ${X(0.8 * geo.sbpLimit)},${Y(0)}" fill="var(--ok, #2fbf9b)" fill-opacity="0.16"/>
+        <polyline points="${pts}" fill="none" stroke="var(--warn, #d9a441)" stroke-width="2"/>
+        <line x1="${L}" y1="${Y(0)}" x2="${W - Rr}" y2="${Y(0)}" stroke="var(--grid, #33495a)"/><line x1="${L}" y1="${T}" x2="${L}" y2="${Y(0)}" stroke="var(--grid, #33495a)"/>
+        ${ticks}<text x="${W / 2}" y="${H - 3}" fill="var(--muted)" font-size="10" text-anchor="middle">SBP to stop influx (${uLabel('press')})</text>
+        <text x="10" y="${T + 4}" fill="var(--muted)" font-size="10">bbl</text>
+        <circle cx="${X(Math.min(cur.sbp, geo.sbpLimit))}" cy="${Y(cur.V)}" r="6" fill="${zc}" stroke="var(--chart-bg, #0b131b)" stroke-width="2"><title>Now: ${cur.V.toFixed(1)} bbl at ${fmtU('press', cur.sbp)}</title></circle>
+      </svg>
+      <div class="ime-legend"><span class="sw g"></span>Manage with MPD <span class="sw a"></span>Caution: plan the response <span class="sw r"></span>Outside: shut in / well control</div>
+      <p class="note"><b>Now:</b> ${cur.V.toFixed(1)} bbl at ${fmtU('press', cur.sbp)} · zone <b style="color:${zc}">${cur.zone.toUpperCase()}</b> · max influx at this SBP ${cur.vmax !== undefined ? cur.vmax.toFixed(1) : '—'} bbl · shoe ${fmt('press', geo.shoeFrac)} ${uLabel('press')} fracture.</p>`;
+    });
+    g = this.grp(p, 'Model calibration (Kalman filter)');
+    this.readouts(g, [
+      ['Annular friction multiplier', () => (o().fricMult ?? 1).toFixed(3)], ['String friction multiplier', () => (o().fricMultStr ?? 1).toFixed(3)],
+      ['BHP with calibrated friction', () => (isFinite(o().bhpKalman) ? fmtU('press', o().bhpKalman) : '—')], ['BHP uncertainty (±2σ)', () => (isFinite(o().bhpSigma) ? '± ' + fmtU('press', 2 * o().bhpSigma) : 'needs PWD')],
+    ]);
+    g.appendChild(h('p', { class: 'note' }, 'Estimates how much the real friction differs from the model: from PWD for the annulus, from standpipe pressure for the string. Values far from 1 point to hole cleaning, rheology or data issues.'));
+    g = this.grp(p, 'Early detection (CUSUM)');
+    this.readouts(g, [
+      ['Δflow baseline', () => (isFinite(o().dqBase) ? fmtU('flow', o().dqBase) : 'learning…')],
+      ['Influx statistic', () => `${(o().cusumUp ?? 0).toFixed(1)} / ${o().cusumH ?? 6}`], ['Loss statistic', () => `${(o().cusumDn ?? 0).toFixed(1)} / ${o().cusumH ?? 6}`],
+    ]);
+    g.appendChild(h('p', { class: 'note' }, 'Accumulates small, persistent shifts of flow-out minus flow-in away from its learned baseline: warns earlier than a fixed 15 gpm threshold. Paused while pump rate changes (connections, ramps).'));
+    g = this.grp(p, 'Downhole mud density (PVT)');
+    const pvt = () => (s().well.mud.pvt ||= { on: true, cp: 1 / 145000, ct: 2.8e-4 }), th = () => (s().well.thermal ||= { surfT: 80, grad: 1.5, mudInT: 100, circFactor: 0.7 });
+    this.seg(g, [{ v: true, label: 'PVT on' }, { v: false, label: 'Off (constant density)' }], () => pvt().on, (v) => { pvt().on = v; }, 'PVT');
+    this.ctl(g, { label: 'Compressibility', unit: '1e-6/psi', min: 1, max: 15, step: 0.1, dec: 1, get: () => pvt().cp * 1e6, set: (v) => { pvt().cp = v / 1e6; } });
+    this.ctl(g, { label: 'Thermal expansion', unit: '1e-4/°F', min: 0.5, max: 6, step: 0.1, dec: 1, get: () => pvt().ct * 1e4, set: (v) => { pvt().ct = v / 1e4; } });
+    this.ctl(g, { label: 'Geothermal gradient', unit: '°F/100ft', min: 0.5, max: 3, step: 0.05, dec: 2, get: () => th().grad, set: (v) => { th().grad = v; } });
+    this.ctl(g, { label: 'Mud inlet temperature', unit: '°F', min: 40, max: 200, step: 1, get: () => th().mudInT, set: (v) => { th().mudInT = v; } });
+    this.readouts(g, [['Temperature @TD', () => `${(s().profile?.[s().profile.length - 1]?.T ?? NaN).toFixed(0)} °F`], ['Mud density @TD', () => `${fmt('dens', s().profile?.[s().profile.length - 1]?.dens ?? NaN)} ${uLabel('dens')}`]]);
+    g.appendChild(h('p', { class: 'note' }, 'Density downhole = surface density × exp(compressibility × pressure − expansion × (temperature − inlet temperature)). Defaults are typical: enter the mud laboratory PVT data.'));
   }
 
   conFaults() {

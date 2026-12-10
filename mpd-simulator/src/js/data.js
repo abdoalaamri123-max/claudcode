@@ -81,7 +81,18 @@ export function defaultWell() {
       water: 14.3,
       solids: 27.6,
       beta: 145000, // psi bulk modulus
+      // PVT: compressibility from the bulk modulus; thermal expansion is a
+      // typical oil-base value. Replace both with the mud's lab PVT data.
+      pvt: { on: true, cp: 1 / 145000, ct: 2.8e-4 },
     },
+    // temperatures for the PVT correction (°F, °F/100 ft): set from offset
+    // well logs. circFactor pulls the circulating annulus toward inlet temperature.
+    thermal: { surfT: 80, grad: 1.5, mudInT: 100, circFactor: 0.7 },
+    // Influx Management Envelope limits (API RP 92M operations matrix)
+    // vLimit: largest influx the MPD procedure / MGS is planned to handle (bbl)
+    ime: { sbpLimit: 1200, gasGrad: 0.1, vLimit: 20 },
+    // gas rise model (drift flux): C0 distribution parameter, sigma N/m
+    gasModel: { c0: 1.2, sigma: 0.06 },
     // TVD (ft) vs EMW (ppg). SAMPLE pore/fracture profile: replace with the
     // well's PPFG. Kept slightly inside the reported mud weight.
     ppfg: [

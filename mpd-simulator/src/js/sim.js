@@ -6,6 +6,7 @@
 import { computeSurvey, surveyAt, holeAt, stringLayout, pipeAt, nodeDepths, annularVolume, stringVolume, ppfgAt, deepestShoe, CAP } from './well.js';
 import { frictionGradient, bitPressureDrop, motorPressureDrop, cuttingsTransport, surgeEquivalentFlow } from './hydraulics.js';
 import { Column, FLUIDS } from './fluids.js';
+import { defaultPvt, defaultThermal, annulusT, pvtDensity, gasSlip, FrictionKF, Cusum, imeZone } from './physics.js';
 import { PSI_PER_FT_PER_PPG as G } from './units.js';
 
 const PATM = 14.7;
@@ -39,6 +40,9 @@ export class Simulator {
     this.faults = { pumpTrip: false, bpFail: false, chokePlug: 0, chokeWash: 0, chokeStuck: false, rcdLeak: 0, coriolisFail: false, kickExcess: 0, lossDrop: 0, pwdFail: false };
     this.pit = { vol: 620, ref: 620, tripTank: 40, gasOut: 0, gasRate: 0 };
     this.cuttings = { ca: 0 };
+    // advanced estimation: Kalman friction multipliers, CUSUM detectors
+    this.kfAnn = new FrictionKF({ r: 30 * 30 }); this.kfStr = new FrictionKF({ r: 60 * 60 });
+    this.cusum = new Cusum({ k: 0.5, h: 6, sigma0: 6 }); this.advAccum = 0; this.cusumHold = 0;
     this.proc = null;
     this.events = [];
     this.alarms = {};
@@ -103,11 +107,15 @@ export class Simulator {
     const rpm = this.drill.rpm;
     const cutDens = this.cuttings.ca * (21.7 - mud.mw);
     let P = this.sbp, afp = 0, hydro = 0;
-    const prof = [{ md: 0, tvd: 0, P, dens: mud.mw, ecd: mud.mw }];
+    const pvt = mud.pvt || defaultPvt(mud), th = w.thermal || defaultThermal();
+    const circ = q > 50;
+    const prof = [{ md: 0, tvd: 0, P, dens: mud.mw, ecd: mud.mw, T: annulusT(0, th, circ) }];
     let regimeAtBit = 'static', vAnnBit = 0, minRt = 1;
     for (const s of iv) {
       // annulus entry is at the bottom: Column volume coordinate runs bottom-up
-      const densAnn = this.ann.avgDensity(s.vFromBot0, s.vFromBot1, mud.mw) + (s.p ? cutDens : 0);
+      // downhole density: surface density corrected for pressure and temperature (PVT)
+      const T = annulusT((s.tvdTop + s.tvdBot) / 2, th, circ);
+      const densAnn = pvtDensity(this.ann.avgDensity(s.vFromBot0, s.vFromBot1, mud.mw), P, T, pvt, th) + (s.p ? cutDens : 0);
       const qAnn = s.p ? q + this.qInflux : this.qInflux * 0.5;
       const qSurge = s.p ? surgeEquivalentFlow(vp, s.h.d, s.od, s.p.id, this.trip.closedEnd || !!this.stringOverride) : 0;
       const fr = frictionGradient(qAnn + qSurge, s.h.d, s.od, mud, { rpm: s.p ? rpm : 0 });
@@ -122,7 +130,7 @@ export class Simulator {
       }
       const tvd = s.tvdBot;
       const pf = ppfgAt(w, tvd);
-      prof.push({ md: s.bot, tvd, P, dens: densAnn, ecd: tvd > 1 ? P / (G * tvd) : densAnn, pore: pf.pore + (s.bot >= w.reservoir.kickZoneTop ? this.faults.kickExcess : 0), frac: pf.frac - this.faults.lossDrop, kind: s.h.kind, hole: s.h.d, od: s.od, regime: fr.regime });
+      prof.push({ md: s.bot, tvd, P, dens: densAnn, ecd: tvd > 1 ? P / (G * tvd) : densAnn, pore: pf.pore + (s.bot >= w.reservoir.kickZoneTop ? this.faults.kickExcess : 0), frac: pf.frac - this.faults.lossDrop, kind: s.h.kind, hole: s.h.d, od: s.od, regime: fr.regime, T });
     }
     prof[0].pore = ppfgAt(w, 0).pore; prof[0].frac = ppfgAt(w, 0).frac;
     this.profile = prof;
@@ -156,7 +164,8 @@ export class Simulator {
       for (let k = 0; k < steps; k++) {
         const a = s.top + k * segLen, b = a + segLen;
         const vol = ((s.id * s.id) / CAP) * segLen;
-        const dens = this.pipe.avgDensity(vPos, Math.min(pipeTotal, vPos + vol), mud.mw);
+        const tvdM = this.tvd((a + b) / 2);
+        const dens = pvtDensity(this.pipe.avgDensity(vPos, Math.min(pipeTotal, vPos + vol), mud.mw), (this.out.spp || 0) + G * mud.mw * tvdM, annulusT(tvdM, th, circ), pvt, th);
         vPos += vol;
         pipeHydro += G * dens * (this.tvd(b) - this.tvd(a));
         if (s.id > 0) pipeFric += frictionGradient(q, s.id, 0, mud).grad * segLen;
@@ -364,6 +373,7 @@ export class Simulator {
     });
 
     if (!settling) {
+      this.advanced(dt, { pwd: o.pwd, spp: o.spp, dq: o.deltaFlow, pit: o.pitGain, qIn: P.q });
       this.checkAlarms(dt);
       this.histAccum += dt;
       if (this.histAccum >= 1) {
@@ -466,6 +476,7 @@ export class Simulator {
       sppMeas: isFinite(m.spp) ? m.spp : NaN, sppModel: o.spp, spp: isFinite(m.spp) ? m.spp : o.spp, mwIn: this.suction.dens, mwOut: m.mwOut, gasPct: m.gas,
     });
 
+    if (settled) this.advanced(dt, { pwd: pwdOk ? m.pwd : NaN, spp: o.sppMeas, dq, pit: pitGain, qIn: P.q }, bias);
     // alarms (advisory)
     const lim = opt.limits || { dq: 15, pit: 5, pitRate: 1, pwdDev: 150 };
     this.setAlarm('underbalance', o.marginPore < 0, 'crit', 'Kick risk: estimated BHP below pore pressure');
@@ -489,9 +500,65 @@ export class Simulator {
     }
   }
 
+  // Advanced estimation at 1 Hz: Kalman friction multipliers (PWD -> annulus,
+  // SPP -> string), CUSUM on Δflow, BHP uncertainty and the IME zone.
+  advanced(dt, m, bias = 0) {
+    this.advAccum += dt;
+    if (this.advAccum < 1) return;
+    const step = this.advAccum; this.advAccum = 0;
+    const o = this.out;
+    const base = o.pBit - o.afp;
+    if (Number.isFinite(m.pwd)) this.kfAnn.update(m.pwd, base + bias * 0, o.afp, step);
+    if (Number.isFinite(m.spp) && o.pipeFric > 5) this.kfStr.update(m.spp, o.spp - o.pipeFric, o.pipeFric, step);
+    const th = this.kfAnn.theta;
+    o.fricMult = th; o.fricMultStr = this.kfStr.theta;
+    o.bhpKalman = o.bhp - (o.bhpModel !== undefined ? o.bhp - o.bhpModel : 0) + (th - 1) * o.afp;
+    o.bhpSigma = this.kfAnn.n ? this.kfAnn.sigmaPsi(o.afp) : NaN;
+    // CUSUM runs only with a steady pump rate (max-min < 15 gpm over 60 s);
+    // after each change it first learns the Δflow baseline for 30 s (drilling
+    // new hole, steel displacement and meter offsets give a steady Δflow that
+    // is not an influx), then watches the deviation from that baseline.
+    const qh = (this.qHist ||= []);
+    qh.push(m.qIn); if (qh.length > 60) qh.shift();
+    const steady = m.qIn >= 100 && qh.length >= 60 && Math.max(...qh) - Math.min(...qh) < 15;
+    if (!steady || !Number.isFinite(m.dq)) { this.cusum.reset(); this.dqBase = undefined; this.warm = 0; this.cusumHold = 1; }
+    else if ((this.warm = (this.warm || 0) + 1) <= 30) { this.cusumHold = 1; this.dqBase = this.dqBase === undefined ? m.dq : this.dqBase + (m.dq - this.dqBase) / this.warm; }
+    else {
+      this.cusumHold = 0;
+      this.cusum.update(m.dq - this.dqBase);
+      if (!this.cusum.up && !this.cusum.dn) this.dqBase += (m.dq - this.dqBase) * Math.min(1, step / 900);
+    }
+    o.dqBase = this.dqBase;
+    o.cusumUp = this.cusum.sp; o.cusumDn = this.cusum.sn; o.cusumH = this.cusum.h;
+    this.setAlarm('cusumInflux', this.cusum.up, 'warn', 'Early influx trend: flow-out minus flow-in has shifted up (CUSUM)');
+    this.setAlarm('cusumLoss', this.cusum.dn, 'warn', 'Early loss trend: flow-out minus flow-in has shifted down (CUSUM)');
+    // Influx Management Envelope position
+    const g = this.imeGeometry();
+    if (g) {
+      const V = Math.max(0, Number.isFinite(m.pit) ? m.pit : 0, o.gasInHole || 0);
+      const z = imeZone(V, o.sbp ?? this.sbp, g);
+      o.ime = { ...z, V, sbp: o.sbp ?? this.sbp };
+      this.setAlarm('imeRed', z.zone === 'red' && V > 0.5, 'crit', 'Outside the Influx Management Envelope: follow the well-control (shut-in) procedure');
+    }
+  }
+
+  // geometry for the IME at the current hole state
+  imeGeometry() {
+    const w = this.well, o = this.out, iv = this.iv;
+    if (!iv || !iv.length || !(o.tdTvd > 100)) return null;
+    const capAtMd = (md) => { for (const s of iv) if (md >= s.top && md <= s.bot) return s.cap; return iv[iv.length - 1].cap; };
+    const ime = w.ime || {};
+    return {
+      tvd: o.tdTvd, shoeTvd: Math.max(1, o.shoeTvd || 1), mw: w.mud.mw, shoeFrac: o.shoeFrac || 1e9,
+      sbpLimit: ime.sbpLimit ?? 1200, gasGrad: ime.gasGrad ?? 0.1, vLimit: ime.vLimit ?? 20,
+      capBot: capAtMd(Math.max(0, this.bitMD - 5)), capShoe: capAtMd(Math.max(1, o.shoeMD || 1)), capTop: capAtMd(5),
+    };
+  }
+
   // leave live mode: settle the model at the current state
   endLive() {
     this.live = false; this.liveInit = false; this.liveReady = 0; this.pwdBias = undefined; this.dqF = undefined; this.pitHist = []; this.pit.refLive = undefined;
+    this.kfAnn = new FrictionKF({ r: 30 * 30 }); this.kfStr = new FrictionKF({ r: 60 * 60 }); this.cusum.reset(); this.qHist = []; this.warm = 0; this.dqBase = undefined;
     this.ctl.mode = 'CBHP'; this.ctl.bhpSp = Math.round(this.out.bhp); this.trip.dir = 0;
     for (const k of ['stale', 'missing', 'pwdDev', 'sbpDev']) this.setAlarm(k, false, 'info', k);
   }
@@ -517,7 +584,9 @@ export class Simulator {
         s.md = md;
         // slip: swap liquid above the gas to below it (OBM solubility ignored)
         const inc = this.surveyAt(md).inc * Math.PI / 180;
-        const slip = 0.42 * Math.max(0.15, Math.cos(inc)); // ft/s
+        // drift flux: (C0-1)·v_mix + Harmathy rise velocity (see physics.js)
+        const vMix = ((this.pump.q + this.qInflux) / 42 / 60) / Math.max(0.005, capAt(mid)); // ft/s
+        const slip = gasSlip(vMix, this.well.mud.mw, inc, this.well.gasModel);
         const dv = slip * dt * capAt(mid);
         const above = segs[i + 1];
         if (above && !FLUIDS[above.f]?.gas && dv > 0) {

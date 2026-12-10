@@ -231,7 +231,8 @@ class App {
 function migrate(w) {
   const d = defaultWell();
   const out = { ...d, ...w };
-  for (const k of ['mud', 'pumps', 'choke', 'reservoir', 'source']) out[k] = { ...d[k], ...(w[k] || {}) };
+  for (const k of ['mud', 'pumps', 'choke', 'reservoir', 'source', 'thermal', 'ime', 'gasModel']) out[k] = { ...d[k], ...(w[k] || {}) };
+  if (!w.mud?.pvt) out.mud.pvt = { ...d.mud.pvt, cp: out.mud.beta ? 1 / out.mud.beta : d.mud.pvt.cp };
   return out;
 }
 

@@ -16,7 +16,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci || npm install
       - run: npm run build
-      - run: node test/engine.mjs && node test/engine2.mjs
+      - run: node test/engine.mjs && node test/engine2.mjs && node test/engine3.mjs
       - run: (cd bridge && npm install --omit=optional)
       - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: mkdir -p test/shots && node test/smoke.mjs test/shots && node test/live.mjs test/shots && node test/auth.mjs test/shots && node test/tablet.mjs test/shots && node test/bridge.mjs && node test/remote.mjs && node test/update.mjs test/shots && node test/security.mjs && node test/approvals.mjs test/shots
