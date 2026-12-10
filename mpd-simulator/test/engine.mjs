@@ -1,0 +1,10 @@
+import { Simulator } from '../src/js/sim.js';
+import { defaultWell } from '../src/js/data.js';
+const sim = new Simulator(defaultWell());
+const r = (x) => Math.round(x);
+const show = (label) => { const o = sim.out; console.log(label.padEnd(22), `t=${r(sim.t)} md=${r(sim.bitMD)} BHP=${r(o.bhp)} sp=${r(sim.ctl.bhpSp)} SBP=${r(o.sbp)} SPP=${r(o.spp)} ECD=${o.ecdBit.toFixed(2)} Q=${r(o.qIn)} BP=${r(o.qBp)} out=${r(o.flowOut)} ch=${o.choke.toFixed(1)} pit=${o.pitGain.toFixed(2)} inf=${o.qInflux.toFixed(1)} loss=${o.qLoss.toFixed(1)} gas=${o.gasInHole.toFixed(2)} AFP=${r(o.afp)} reg=${o.regime}`); };
+const run = (s) => { for (let i = 0; i < s * 10; i++) sim.step(0.1); };
+show('init'); run(60); show('drill 60s');
+sim.startConnection(); run(30); show('conn 30s'); run(60); show('conn 90s'); run(120); show('conn done');
+sim.faults.kickExcess = 1.2; run(30); show('kick 30s'); run(120); show('kick 150s'); run(300); show('kick 450s');
+console.log(sim.events.slice(-8).map(e=>`${r(e.t)} ${e.level} ${e.msg}`).join('\n'));

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="scada">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUMAID ALAAMRI MPD Simulator</title>
+<meta name="claude:search" content="An interactive managed pressure drilling (MPD) training simulator and control-room HMI with a live 3D rig and wellbore twin, 2D wellbore, P&amp;ID, survey and BHA views. Operators drive pumps, choke and backpressure, drill, trip, run casing, cement, test the shoe and kill kicks while strip charts and a depth operating window update. Looks like a dark SCADA drilling control screen.">
+<!--MPD_PRESET-->
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="boot" class="boot"><div class="boot-card"><div class="boot-logo">HUMAID ALAAMRI</div><div>MPD Simulator &amp; Control HMI is loading…</div><div class="boot-err" id="boot-err"></div></div></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs>
+      <rect x="2" y="2" width="60" height="60" rx="12" fill="var(--panel-2)" stroke="url(#lg1)" stroke-width="2.5"/>
+      <path d="M32 9 L21 48 M32 9 L43 48 M24 37 L40 37 M26.5 28 L37.5 28 M29 19 L35 19 M24 37 L37.5 28 M26.5 28 L35 19 M40 37 L26.5 28 M37.5 28 L29 19" stroke="url(#lg1)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <rect x="15" y="48" width="34" height="5" rx="1.5" fill="url(#lg1)"/>
+      <path d="M32 53 L32 60" stroke="var(--accent)" stroke-width="2.4"/>
+    </svg>
+    <div class="brand-text">
+      <div class="brand-name">HUMAID ALAAMRI</div>
+      <div class="brand-sub">MPD Simulator &amp; Control HMI</div>
+    </div>
+    <svg class="signature" viewBox="0 0 170 40" aria-label="Signature: Humaid Alaamri"><text x="4" y="29">Humaid Alaamri</text><path d="M6 34 C 50 38, 110 30, 164 33" /></svg>
+  </div>
+  <div class="well-badge" title="Click to rename the well">
+    <span class="muted">WELL</span>
+    <input id="well-name" value="HUMAID 1" spellcheck="false" aria-label="Well name">
+  </div>
+  <div class="clock">
+    <div id="clock-date">—</div>
+    <div id="clock-time">—</div>
+  </div>
+  <div class="simtime"><span class="muted">SIM</span> <span id="sim-time">00:00:00</span></div>
+  <div class="btn-group" role="group" aria-label="Run control">
+    <button id="btn-run" class="btn primary" title="Pause / resume (Space)">❚❚ Pause</button>
+    <button class="btn speed" data-speed="1">1×</button>
+    <button class="btn speed" data-speed="2">2×</button>
+    <button class="btn speed" data-speed="5">5×</button>
+    <button class="btn speed" data-speed="10">10×</button>
+    <button class="btn speed" data-speed="30">30×</button>
+  </div>
+  <div class="menus">
+    <button class="btn" data-modal="m-well">Well setup</button>
+    <button class="btn" data-modal="m-units">Units</button>
+    <button class="btn" data-modal="m-theme">Theme</button>
+    <button class="btn" id="btn-layout">Layout ▾</button>
+    <button class="btn" id="btn-snap" title="Save a PNG snapshot of the dashboard">Snapshot</button>
+    <button class="btn" id="btn-rec" title="Record the dashboard to a WebM video">● Rec</button>
+    <button class="btn" data-modal="m-share">Share / Export</button>
+    <button class="btn" id="btn-mute" title="Alarm sound on/off">🔔</button>
+    <button class="btn" data-modal="m-help">Help</button>
+  </div>
+  <div id="layout-menu" class="dropdown" hidden>
+    <button data-layout="balanced">Balanced</button>
+    <button data-layout="charts">Charts focus</button>
+    <button data-layout="twin">3D twin focus</button>
+    <button data-layout="console">Console focus</button>
+    <hr>
+    <button id="btn-reset-layout">Reset panel positions</button>
+  </div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Key readings"></section>
+<div id="alarm-banner" class="alarm-banner" hidden></div>
+
+<main class="workspace" id="workspace" data-layout="balanced">
+  <div class="col" data-col="0">
+    <section class="panel" id="p-visual" data-title="Well & rig views">
+      <header class="ph"><span class="grip">⋮⋮</span><h2>Well &amp; rig views</h2>
+        <nav class="tabs" id="vis-tabs">
+          <button data-vis="3d" class="on">3D twin</button><button data-vis="well">2D well</button><button data-vis="pid">P&amp;ID</button><button data-vis="survey">Survey</button><button data-vis="bha">BHA</button>
+        </nav>
+        <div class="pbtns"><button class="pmin" title="Minimise">–</button><button class="pmax" title="Maximise">⤢</button></div>
+      </header>
+      <div class="pb vis-body">
+        <div class="vis-pane on" data-pane="3d">
+          <div class="twin-wrap" id="twin-wrap">
+            <canvas id="twin-canvas"></canvas>
+            <div class="twin-hud" id="twin-hud"></div>
+            <div class="twin-pan">
+              <button data-pan="up" title="Move up">▲</button>
+              <div><button data-pan="left" title="Move left">◀</button><button data-pan="right" title="Move right">▶</button></div>
+              <button data-pan="down" title="Move down">▼</button>
+            </div>
+            <div class="twin-depth"><input type="range" id="twin-depth" min="0" max="1000" value="0" orient="vertical" aria-label="Scroll along the well"><span>TOP → TD</span></div>
+            <div class="twin-fallback" id="twin-fallback" hidden>3D view needs WebGL. Use the 2D well and P&amp;ID tabs.</div>
+          </div>
+          <div class="twin-controls">
+            <span class="muted">Camera</span>
+            <button data-cam="rig">Rig</button><button data-cam="bop">RCD &amp; BOP</button><button data-cam="manifold">Choke manifold</button><button data-cam="well">Full well</button><button data-cam="bit">Bit / BHA</button>
+            <label class="chk"><input type="checkbox" id="twin-rotate"> Auto-orbit</label>
+            <label class="chk"><input type="checkbox" id="twin-xray" checked> X-ray casing</label>
+            <label class="chk"><input type="checkbox" id="twin-labels" checked> Labels</label>
+            <label class="inline">Deviation ×<input type="range" id="twin-exag" min="1" max="60" value="20"><span id="twin-exag-v">20</span></label>
+            <label class="inline">Width ×<input type="range" id="twin-rad" min="1" max="40" value="12"><span id="twin-rad-v">12</span></label>
+          </div>
+        </div>
+        <div class="vis-pane" data-pane="well"><canvas id="well-canvas" class="fill"></canvas></div>
+        <div class="vis-pane" data-pane="pid"><canvas id="pid-canvas" class="fill"></canvas></div>
+        <div class="vis-pane" data-pane="survey"><canvas id="survey-canvas" class="fill"></canvas></div>
+        <div class="vis-pane" data-pane="bha"><canvas id="bha-canvas" class="fill"></canvas></div>
+        <div class="tip" id="vis-tip" hidden></div>
+      </div>
+    </section>
+    <section class="panel" id="p-log" data-title="Events & alarms">
+      <header class="ph"><span class="grip">⋮⋮</span><h2>Events &amp; alarms</h2>
+        <nav class="tabs" id="log-filter"><button data-lv="all" class="on">All</button><button data-lv="crit">Critical</button><button data-lv="warn">Warnings</button></nav>
+        <div class="pbtns"><button class="pmin">–</button><button class="pmax">⤢</button></div>
+      </header>
+      <div class="pb"><ol class="log" id="log"></ol></div>
+    </section>
+  </div>
+
+  <div class="col" data-col="1">
+    <section class="panel" id="p-track1" data-title="Track 1: pressures">
+      <header class="ph"><span class="grip">⋮⋮</span><h2>Track 1 · Pressures</h2><div class="legend" id="lg-track1"></div>
+        <select class="win-sel" data-chart="track1" aria-label="Time window"><option value="120">2 min</option><option value="300" selected>5 min</option><option value="900">15 min</option><option value="3600">60 min</option></select>
+        <div class="pbtns"><button class="pmin">–</button><button class="pmax">⤢</button></div></header>
+      <div class="pb chart-body h-track1"><canvas id="c-track1" class="fill"></canvas><div class="ctip" hidden></div></div>
+    </section>
+    <section class="panel" id="p-track2" data-title="Track 2: flows">
+      <header class="ph"><span class="grip">⋮⋮</span><h2>Track 2 · Flows</h2><div class="legend" id="lg-track2"></div>
+        <select class="win-sel" data-chart="track2" aria-label="Time window"><option value="120">2 min</option><option value="300" selected>5 min</option><option value="900">15 min</option><option value="3600">60 min</option></select>
+        <div class="pbtns"><button class="pmin">–</button><button class="pmax">⤢</button></div></header>
+      <div class="pb chart-body h-track2"><canvas id="c-track2" class="fill"></canvas><div class="ctip" hidden></div></div>
+    </section>
+    <section class="panel" id="p-track3" data-title="Track 3: surface backpressure">
+      <header class="ph"><span class="grip">⋮⋮</span><h2>Track 3 · Surface backpressure</h2><div class="legend" id="lg-track3"></div>
+        <select class="win-sel" data-chart="track3" aria-label="Time window"><option value="120">2 min</option><option value="300" selected>5 min</option><option value="900">15 min</option><option value="3600">60 min</option></select>
+        <div class="pbtns"><button class="pmin">–</button><button class="pmax">⤢</button></div></header>
+      <div class="pb chart-body h-track3"><canvas id="c-track3" class="fill"></canvas><div class="ctip" hidden></div></div>
+    </section>
+    <section class="panel" id="p-track4" data-title="Track 4: choke & pit">
+      <header class="ph"><span class="grip">⋮⋮</span><h2>Track 4 · Choke &amp; pit</h2><div class="legend" id="lg-track4"></div>
+        <select class="win-sel" data-chart="track4" aria-label="Time window"><option value="120">2 min</option><option value="300" selected>5 min</option><option value="900">15 min</option><option value="3600">60 min</option></select>
+        <div class="pbtns"><button class="pmin">–</button><button class="pmax">⤢</button></div></header>
+      <div class="pb chart-body h-track4 two"><div class="sub"><canvas id="c-choke" class="fill"></canvas><div class="ctip" hidden></div></div><div class="sub"><canvas id="c-pit" class="fill"></canvas><div class="ctip" hidden></div></div></div>
+    </section>
+    <section class="panel" id="p-window" data-title="Operating window">
+      <header class="ph"><span class="grip">⋮⋮</span><h2>Downhole operating window</h2><div class="legend" id="lg-window"></div>
+        <div class="pbtns"><button class="pmin">–</button><button class="pmax">⤢</button></div></header>
+      <div class="pb chart-body h-window"><canvas id="c-window" class="fill"></canvas><div class="ctip" hidden></div></div>
+    </section>
+  </div>
+
+  <div class="col" data-col="2">
+    <section class="panel" id="p-console" data-title="Driller & MPD console">
+      <header class="ph"><span class="grip">⋮⋮</span><h2>Driller &amp; MPD console</h2>
+        <div class="pbtns"><button class="pmin">–</button><button class="pmax">⤢</button></div></header>
+      <div class="pb">
+        <nav class="tabs wrap" id="con-tabs">
+          <button data-con="mpd" class="on">MPD</button><button data-con="drill">Drilling</button><button data-con="trip">Trip &amp; casing</button><button data-con="cement">Cement</button><button data-con="kill">Well control</button><button data-con="tests">FIT · LOT · Fingerprint</button><button data-con="faults">Scenarios</button><button data-con="plan">Next plan</button>
+        </nav>
+        <div class="con-pane on" data-pane="mpd" id="con-mpd"></div>
+        <div class="con-pane" data-pane="drill" id="con-drill"></div>
+        <div class="con-pane" data-pane="trip" id="con-trip"></div>
+        <div class="con-pane" data-pane="cement" id="con-cement"></div>
+        <div class="con-pane" data-pane="kill" id="con-kill"></div>
+        <div class="con-pane" data-pane="tests" id="con-tests"></div>
+        <div class="con-pane" data-pane="faults" id="con-faults"></div>
+        <div class="con-pane" data-pane="plan" id="con-plan"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <span>HUMAID ALAAMRI · MPD Simulator &amp; Control HMI · <span id="foot-well">HUMAID 1</span></span>
+  <span class="muted">Training simulator. Simplified physics: not for operational decisions.</span>
+</footer>
+
+<!-- Modals -->
+<div class="modal" id="m-well" hidden><div class="mbox wide">
+  <header><h3>Well setup · <span class="wname">HUMAID 1</span></h3><button class="mclose" aria-label="Close">✕</button></header>
+  <nav class="tabs" id="ws-tabs"><button data-ws="general" class="on">General</button><button data-ws="survey">Survey</button><button data-ws="bha">BHA</button><button data-ws="mud">Mud</button><button data-ws="hole">Casing &amp; hole</button><button data-ws="ppfg">PPFG</button></nav>
+  <div class="mbody scrolly" id="ws-body"></div>
+  <footer><div class="scroll-btns"><button class="btn" id="ws-top">↑ Top</button><button class="btn" id="ws-bottom">↓ Bottom</button></div><span class="muted" id="ws-note"></span><button class="btn" id="ws-defaults">Restore HUMAID 1 defaults</button><button class="btn primary" id="ws-apply">Apply &amp; restart</button></footer>
+</div></div>
+
+<div class="modal" id="m-units" hidden><div class="mbox">
+  <header><h3>Units</h3><button class="mclose" aria-label="Close">✕</button></header>
+  <div class="mbody" id="units-body"></div>
+</div></div>
+
+<div class="modal" id="m-theme" hidden><div class="mbox">
+  <header><h3>Theme &amp; colours</h3><button class="mclose" aria-label="Close">✕</button></header>
+  <div class="mbody" id="theme-body"></div>
+</div></div>
+
+<div class="modal" id="m-share" hidden><div class="mbox">
+  <header><h3>Share, send &amp; export</h3><button class="mclose" aria-label="Close">✕</button></header>
+  <div class="mbody" id="share-body"></div>
+</div></div>
+
+<div class="modal" id="m-help" hidden><div class="mbox wide">
+  <header><h3>About this simulator</h3><button class="mclose" aria-label="Close">✕</button></header>
+  <div class="mbody scrolly" id="help-body"></div>
+</div></div>
+
+<div class="toast" id="toast" hidden></div>
+<div class="tip" id="twin-tip" hidden></div>
+<script>/*__JS__*/</script>
+</body>
+</html>
