@@ -51,7 +51,8 @@ if (r.mode !== 'sim' || !(r.bhp > 4000)) fail('return to simulator failed');
 const imp = async (file, target) => {
   await menuClick(pg, '[data-modal="m-import"]');
   await pg.setInputFiles('#imp-file', resolve('test/fixtures/' + file));
-  await pg.waitForTimeout(600);
+  await pg.waitForFunction((t) => document.querySelector('#imp-target').value === t, target, { timeout: 8000 }).catch(() => {});
+  await pg.waitForTimeout(300);
   const tg = await pg.$eval('#imp-target', (s) => s.value);
   if (tg !== target) fail(`${file}: guessed target ${tg}, expected ${target}`);
   await pg.screenshot({ path: `${out}/14_import_${file.replace('.', '_')}.png` });
