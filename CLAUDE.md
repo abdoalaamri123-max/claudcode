@@ -20,6 +20,7 @@
 | الرسوم البيانية والجداول | `scientific-visualization`، `seaborn`، `table-checker`، `figure-checker`، `graphical-abstract` |
 | كتابة المخطوطة | `academic-writing-skills`، `paper-writing`، `scientific-writing`، `paper-argument-reconstructor` |
 | التدقيق اللغوي | `manuscript-copyeditor`، `paper-polisher` |
+| الأسلوب البشري وإزالة الأنماط الآلية | `academic-humanizer` ثم `humanizer` |
 | المراجع والاستشهادات | `citation-auditor`، `citation-management`، `pyzotero` |
 | إرشادات كتابة التقارير | `guideline-select`، ثم `*-check` المناسبة |
 | اختيار المجلة | `journal-finder`، `journal-selector`، `journal-scope-review` |

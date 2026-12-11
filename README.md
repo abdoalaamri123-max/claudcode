@@ -158,4 +158,6 @@ claude mcp add scopus -e SCOPUS_API_KEY=مفتاحك -- uvx scopus-mcp
 | `academic-writing-skills` | كتابة ومراجعة مرتبطة بالأدلة، تمنع المبالغة في الادعاءات وتحفظ مصطلحات الباحث | [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills) (MIT) |
 | `paper-review` | تحكيم بأسلوب المحكّم والمشرف الصارم، مع وحدة للقياس النفسي وSEM | المصدر نفسه (MIT) |
 | خادم `scopus` (MCP) في `.mcp.json` | البحث في Scopus، الملخصات، ملفات المؤلفين، الأوراق المستشهِدة. المفتاح لا يُحفظ في المستودع | [qwe4559999/scopus-mcp](https://github.com/qwe4559999/scopus-mcp) (MIT)، مثبّت على الإصدار `03211b6` |
+| `academic-humanizer` | تحسين وضوح النص الأكاديمي المكتوب بمساعدة الذكاء الاصطناعي وصوت الباحث، مع حفظ الأرقام والمراجع | [AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) (MIT) `4055cde` |
+| `humanizer` | إزالة أنماط الكتابة الآلية (مستندة إلى دليل ويكيبيديا Signs of AI writing) | [blader/humanizer](https://github.com/blader/humanizer) (MIT) `a32f244` |
 | النماذج الأربعة في `.claude/agents/` | `research-writer`، `neutral-reviewer`، `senior-professor`، `red-team-critic` | — |
