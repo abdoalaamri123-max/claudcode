@@ -16,7 +16,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci || npm install
       - run: npm run build
-      - run: node test/engine.mjs && node test/engine2.mjs && node test/engine3.mjs
+      - run: node test/engine.mjs && node test/engine2.mjs && node test/engine3.mjs && node test/reference.mjs
       - run: (cd bridge && npm install --omit=optional && npm install --no-save node-opcua@2)
       - run: node test/dq.mjs && node test/integration.mjs
       - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium

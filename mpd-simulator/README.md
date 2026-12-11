@@ -128,6 +128,7 @@ node test/live.mjs test/shots         # live mode, demo, replay, xlsx/csv/las im
 (cd bridge && npm install) && node test/bridge.mjs   # WITS0 + Modbus + CSV → bridge → HMI → PLC write
 node test/dq.mjs && node test/integration.mjs           # data quality; WITSML + OPC UA (OPC UA needs node-opcua)
 node test/training.mjs && node test/report.mjs          # scored exercises; shift report and references page
+node test/reference.mjs                                 # engine vs closed-form cases (Hagen-Poiseuille, slot flow, Blasius, bit nozzles, Harmathy, static well)
 cd desktop && npm install && npm run dist            # desktop installer for this OS
 ```
 
