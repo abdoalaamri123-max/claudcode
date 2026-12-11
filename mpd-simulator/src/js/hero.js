@@ -110,9 +110,12 @@ export class Hero {
     r.querySelector('.m-frac').className = 'm-frac ' + (mf < 0 ? 'crit' : mf < 50 ? 'warn' : '');
     set('.c-mode', s.ctl.mode);
     const ime = o.ime; const ce = r.querySelector('.c-ime');
-    set('.c-ime', ime?.zone ? `IME ${ime.zone} · ${(+ime.vmax).toFixed(1)} bbl` : 'IME —'); ce.dataset.z = ime?.zone || '';
+    const imeH = ime?.zone ? `<span>IME</span> <span>${esc(ime.zone)}</span> <b>${(+ime.vmax).toFixed(1)} bbl</b>` : '<span>IME</span> —';
+    if (ce.dataset.h !== imeH) { ce.dataset.h = imeH; ce.innerHTML = imeH; } ce.dataset.z = ime?.zone || '';
     const un = am ? am.unacked().length : 0, act = am ? am.list().filter((a) => a.active).length : 0;
-    const ca = r.querySelector('.c-al'); set('.c-al', act ? `${act} active alarm${act > 1 ? 's' : ''}${un ? ` · ${un} unack` : ''}` : 'No active alarms'); ca.dataset.on = act ? (p1.length ? 'p1' : 'on') : '';
+    const ca = r.querySelector('.c-al');
+    const alH = act ? `<b>${act}</b> <span>${act > 1 ? 'active alarms' : 'active alarm'}</span>${un ? ` · <b>${un}</b> <span>unacknowledged</span>` : ''}` : '<span>No active alarms</span>';
+    if (ca.dataset.h !== alH) { ca.dataset.h = alH; ca.innerHTML = alH; } ca.dataset.on = act ? (p1.length ? 'p1' : 'on') : '';
   }
 }
 export { esc };

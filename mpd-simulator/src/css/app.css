@@ -307,9 +307,9 @@ td.good { color: #2ee67a; } td.bad { color: var(--crit); }
 @keyframes bootpulse { 50% { transform: scale(1.04); filter: drop-shadow(0 0 14px #5fe3ff55); } }
 
 /* ---------- sign-in ---------- */
-.login { position: fixed; inset: 0; z-index: 120; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(380px, 1fr); background: #070d13; color: #e6f1f7; transition: opacity .35s ease; overflow: auto; }
+.login { position: fixed; inset: 0; z-index: 120; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(380px, 1fr); background: #0b0e11; color: #e6eaee; transition: opacity .35s ease; overflow: auto; }
 .login.out { opacity: 0; }
-.login-art { position: relative; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 18px; padding: clamp(24px, 3.4vw, 48px); background: radial-gradient(120% 90% at 20% 0%, #10314a 0%, #081521 55%, #050b11 100%); border-right: 1px solid #16303f; min-height: 0; }
+.login-art { position: relative; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 18px; padding: clamp(24px, 3.4vw, 48px); background: radial-gradient(120% 90% at 18% 0%, #1b2a36 0%, #10161c 55%, #0a0d10 100%); border-right: 1px solid #222a32; min-height: 0; }
 .login-brand { display: flex; align-items: center; gap: 14px; }
 .lb-mark { width: 56px; height: 56px; flex: none; }
 .lb-name { font-weight: 800; letter-spacing: .02em; font-size: 20px; }
@@ -583,7 +583,8 @@ body { font: 13.5px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple
 .cmdk-foot { margin: 0; padding: 8px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .hero[data-state="crit"] .hero-state .dot { animation: none; } .mtrig .ic:last-child { transition: none; } }
 
-.hero-bhp .big, .hero-margins b, .lane-depth, .hero .chip, .lane-fig { direction: ltr; unicode-bidi: isolate; }
+.hero-bhp .big, .hero-margins b, .lane-depth, .hero .chip b, .lane-fig { direction: ltr; unicode-bidi: isolate; }
+.hero .chip b { font-weight: 600; }
 [dir="rtl"] .hero-margins b, [dir="rtl"] .hero-bhp .big { text-align: right; }
 @media (max-width: 900px) { .hero-sum { border-top: 0; padding-top: 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; } }
 
@@ -592,3 +593,42 @@ body { font: 13.5px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple
 .ph .grip:hover { opacity: 1; color: var(--accent); }
 .pbtns button { display: inline-grid; place-items: center; }
 .pbtns .ic { width: 15px; height: 15px; }
+
+/* menu separators and role check */
+.msep { padding: 8px 10px 2px; color: var(--muted); font-size: 11.5px; border-top: 1px solid var(--line); margin-top: 4px; }
+.msep:empty { padding: 0; margin: 4px 0; }
+.mi.on { color: var(--accent); }
+.mi.on::after { content: "\2713"; margin-inline-start: auto; }
+.wall-exit { display: inline-flex; align-items: center; }
+
+/* control-room wall */
+body.wall { font-size: 15px; }
+body.wall .topbar .menus, body.wall .topbar .btn-group, body.wall .topbar .menu-btn, body.wall .signature, body.wall .mode-wrap .live-pill { display: none !important; }
+body.wall .hero { margin: 12px 16px 0; padding: 18px 20px 14px; grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); }
+body.wall .lane-fig { height: 120px; }
+body.wall .hero-lane { grid-template-columns: 190px minmax(0, 1fr); }
+body.wall .lane-name b { font-size: 17px; }
+body.wall .lane-fig text { font-size: 14px; }
+body.wall .lane-fig text.nv { font-size: 20px; }
+body.wall .hero-state { font-size: 22px; }
+body.wall .hero-bhp .big { font-size: clamp(48px, 5vw, 76px); }
+body.wall .hero-margins b { font-size: 20px; }
+body.wall .kpi .v { font-size: 24px; }
+body.wall .kpis { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+body.wall .workspace { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) !important; grid-auto-flow: dense; }
+body.wall .workspace .col { display: contents; }
+body.wall #p-visual, body.wall #p-console, body.wall #p-window, body.wall #p-track3, body.wall #p-track4 { display: none; }
+body.wall #p-track1, body.wall #p-track2 { grid-column: 1; }
+body.wall #p-log { grid-column: 2; grid-row: 1 / span 2; }
+body.wall .ph .grip, body.wall .pbtns { display: none; }
+
+.boot { background: radial-gradient(90% 70% at 50% 35%, #18222b 0%, var(--bg) 70%); }
+.boot-mark { width: 84px; height: 84px; margin: 0 auto 14px; }
+.boot-mark svg { width: 100%; height: 100%; }
+.boot-card > div:nth-child(3) { font-size: 13px; }
+.boot-card::after { content: ""; display: block; width: 160px; height: 3px; margin: 16px auto 0; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--accent), transparent) 0 0 / 60% 100% no-repeat, var(--line); animation: bootbar 1.2s linear infinite; }
+@keyframes bootbar { from { background-position: -100% 0, 0 0; } to { background-position: 250% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .boot-card::after { animation: none; } }
+.hero-lanes { gap: 12px; }
+body.wall .hero-lanes { gap: 20px; }
+body.wall .kpis { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }

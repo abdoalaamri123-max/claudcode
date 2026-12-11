@@ -97,6 +97,14 @@ CSV historian export (tail)            ┘
 - كشف الركلة والفقد من Δflow المرشّح ومن اتجاه حجم الحوض، وتنبيهات نافذة الضغط، وجودة البيانات (قنوات متأخرة أو مفقودة).
 - مسجّل لكل ثانية يُصدَّر بصيغة CSV.
 
+## الواجهة / Interface (2.0)
+
+- **نافذة الضغط أولاً:** أعلى الشاشة مساران حيّان، عند عمق البئر وعند حذاء التغليف. يبيّن كل منهما منطقة الركلة ونافذة التشغيل ومنطقة الفقد بالوزن المكافئ، ومؤشر ECD مع أثر آخر 90 ثانية، ووزن الطين الساكن وهدف ضغط القاع. وبجانبهما حالة البئر بجملة وضغط القاع والهوامش.
+- **سمة غرفة التحكم (ISA-101):** رماديات في الوضع الطبيعي، واللون فقط لما هو غير طبيعي. السمات الأخرى في View ← Theme.
+- **لوحة الأوامر:** Ctrl+K أو ⌘K، ثم اكتب اسم أي أمر.
+- **جدار غرفة التحكم:** View ← Control-room wall أو المفتاح W. شاشة كاملة بخط كبير للنافذة والقراءات ومساري الضغط والتدفق والإنذارات.
+- **الأدوار:** View ← Role: مشرف MPD، أو الحفّار، أو المتدرّب. يرتّب كل دور اللوحات ويفتح لوحة التحكم المناسبة.
+
 ## التدريب والتقارير / Training & reports
 
 - **تمارين تدريبية بالدرجات** (Console ← Scenarios): ركلة أثناء الحفر، ووصلة مع ثبات ضغط القاع، وفقد عند الحذاء، وانسداد الخانق. يقيس كل تمرين زمن الاستجابة بعد بدء الحدث (حركات المشغّل فقط، لا حركات المتحكم الآلي)، وحجم التدفق الدخيل أو الطين المفقود، والزمن خارج نافذة الضغط، ثم يعطي درجة من 100 وتقديراً (A إلى F). الدرجات أداة تعلّم بعتبات معلنة، وليست تقييم كفاءة وفق أي معيار. النتائج تُحفظ وتُصدَّر CSV.
@@ -128,6 +136,7 @@ node test/live.mjs test/shots         # live mode, demo, replay, xlsx/csv/las im
 (cd bridge && npm install) && node test/bridge.mjs   # WITS0 + Modbus + CSV → bridge → HMI → PLC write
 node test/dq.mjs && node test/integration.mjs           # data quality; WITSML + OPC UA (OPC UA needs node-opcua)
 node test/training.mjs && node test/report.mjs          # scored exercises; shift report and references page
+node test/design.mjs                                    # pressure-window hero, command palette, wall, roles, Arabic, phone
 node test/reference.mjs                                 # engine vs closed-form cases (Hagen-Poiseuille, slot flow, Blasius, bit nozzles, Harmathy, static well)
 cd desktop && npm install && npm run dist            # desktop installer for this OS
 ```

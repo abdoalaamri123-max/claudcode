@@ -644,6 +644,10 @@ export class UI {
       if (!e.target.closest('#menus, #btn-menu') || e.target.closest('#menus .mi:not(#btn-layout), #btn-mute, #btn-lang, #btn-account')) $('#menus').classList.toggle('open', false);
     });
     $('#btn-cmd').addEventListener('click', () => this.openCmd());
+    $('#btn-wall').addEventListener('click', () => this.setWall(true));
+    $('#btn-wall-exit').addEventListener('click', () => this.setWall(false));
+    $$('[data-role]').forEach((b) => b.addEventListener('click', () => this.setRole(b.dataset.role)));
+    this.markRole(store.get('role', ''));
     $('#btn-layout').addEventListener('click', (e) => { e.stopPropagation(); $('#layout-menu').hidden = !$('#layout-menu').hidden; });
     document.addEventListener('click', (e) => { if (!e.target.closest('#layout-menu')) $('#layout-menu').hidden = true; });
     $$('#layout-menu [data-layout]').forEach((b) => b.addEventListener('click', () => { $('#workspace').dataset.layout = b.dataset.layout; store.set('layoutPreset', b.dataset.layout); }));
@@ -659,8 +663,31 @@ export class UI {
       if (e.key === 'Escape') { $$('.modal').forEach((m) => (m.hidden = true)); $$('.panel.max').forEach((p) => p.classList.remove('max')); }
       if (e.code === 'Space' && !e.target.closest('input, textarea, select, button')) { e.preventDefault(); this.app.togglePause(); }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.openCmd(); }
+      if (e.key.toLowerCase() === 'w' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input, textarea, select, [contenteditable]') && $('#cmdk').hidden) this.setWall(!document.body.classList.contains('wall'));
+      if (e.key === 'Escape' && document.body.classList.contains('wall')) this.setWall(false);
     });
   }
+  // control-room wall: pressure window, readings, pressure and flow tracks and
+  // the alarm log, large enough to read across the room
+  setWall(on) {
+    document.body.classList.toggle('wall', on);
+    $('#btn-wall-exit').hidden = !on;
+    try {
+      if (on && document.fullscreenEnabled && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    } catch (e) { /* fullscreen not allowed here */ }
+    if (on) this.toast('Control-room wall. Press W or Esc to leave.');
+  }
+  // role layouts: arrange panels and the console for the person at the screen
+  setRole(r) {
+    const R = { supervisor: ['balanced', 'mpd'], driller: ['twin', 'drill'], trainee: ['console', 'faults'] }[r];
+    if (!R) return;
+    $('#workspace').dataset.layout = R[0]; store.set('layoutPreset', R[0]);
+    $(`[data-con="${R[1]}"]`)?.click();
+    store.set('role', r); this.markRole(r);
+    this.toast({ supervisor: 'Layout for the MPD supervisor: pressures and MPD console.', driller: 'Layout for the driller: rig view and drilling console.', trainee: 'Layout for training: scored exercises and scenarios.' }[r]);
+  }
+  markRole(r) { $$('[data-role]').forEach((b) => { b.classList.toggle('on', b.dataset.role === r); b.setAttribute('aria-checked', String(b.dataset.role === r)); }); }
   markMute() { const b = $('#btn-mute'); b.classList.toggle('muted', !!this.muted); b.setAttribute('aria-pressed', String(!!this.muted)); b.title = this.muted ? 'Alarm sound off' : 'Alarm sound on'; }
 
   // ------------- command palette (Ctrl/Cmd + K) -------------

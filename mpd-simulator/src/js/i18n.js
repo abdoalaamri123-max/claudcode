@@ -6,6 +6,23 @@
 // FIT, LOT...) are kept as they are.
 
 const AR = {
+  'green': 'أخضر',
+  'amber': 'كهرماني',
+  'red': 'أحمر',
+  'active alarm': 'إنذار نشط',
+  'active alarms': 'إنذارات نشطة',
+  'unacknowledged': 'غير مُقرّ',
+  'Control-room wall': 'جدار غرفة التحكم',
+  'Role': 'الدور',
+  'MPD supervisor': 'مشرف MPD',
+  'Driller': 'الحفّار',
+  'Trainee': 'المتدرّب',
+  'Exit wall': 'الخروج من الجدار',
+  'Full-screen display for the MPD control-room wall (W)': 'عرض بملء الشاشة لجدار غرفة تحكم MPD (W)',
+  'Control-room wall. Press W or Esc to leave.': 'جدار غرفة التحكم. اضغط W أو Esc للخروج.',
+  'Layout for the MPD supervisor: pressures and MPD console.': 'تخطيط مشرف MPD: الضغوط ولوحة MPD.',
+  'Layout for the driller: rig view and drilling console.': 'تخطيط الحفّار: عرض الحفارة ولوحة الحفر.',
+  'Layout for training: scored exercises and scenarios.': 'تخطيط التدريب: التمارين بالدرجات والسيناريوهات.',
   'Well': 'البئر',
   'View': 'العرض',
   'Report': 'التقارير',
