@@ -11,6 +11,7 @@ import { LiveHub } from './live.js';
 import { library } from './hub.js';
 import { signIn, mountAccount } from './login.js';
 import { initLang, setLang, getLang } from './i18n.js';
+import { Trainer } from './training.js';
 
 // Capture the untouched document first: it is the template for the
 // "send to someone" operator file.
@@ -35,6 +36,7 @@ class App {
     this.sim = new Simulator(well);
     this.mode = 'sim';
     this.hub = new LiveHub();
+    this.trainer = new Trainer();
     this.hub.bblPerStk = well.pumps.bblPerStk;
     if (!Object.keys(library.all()).length) library.put(well);
     if (preset?.state) this.applyState(preset.state);
@@ -167,6 +169,7 @@ class App {
   togglePause() { this.running = !this.running; this.ui.tickClock(); }
 
   restart(well) {
+    this.trainer?.abort(this.sim);
     this.sim = new Simulator(well);
     this.ui.rebindSim();
     this.ui.buildConsole();
@@ -208,6 +211,7 @@ class App {
       let simDt = realDt * this.speed;
       let n = 0;
       while (simDt > 1e-6 && n < 80) { const d = Math.min(0.1, simDt); this.sim.step(d); simDt -= d; n++; }
+      const tr = this.trainer.tick(this.sim); if (tr) this.ui.onTrainingDone(tr);
     }
     const a = this.acc;
     a.chart += realDt; a.dom += realDt; a.clock += realDt;

@@ -3,6 +3,8 @@
 
 import { imeEnvelope } from './physics.js';
 import { P_NAME } from './alarms.js';
+import { EXERCISES, EX } from './training.js';
+import { refsHtml, reportHtml } from './report.js';
 import { units, setUnit, setPreset, toU, fromU, uLabel, fmt, fmtU, UNIT_DEFS, PSI_PER_FT_PER_PPG as G } from './units.js';
 import { FLUIDS } from './fluids.js';
 import { defaultWell, PHASE_PLAN } from './data.js';
@@ -514,6 +516,7 @@ export class UI {
 
   conFaults() {
     const s = () => this.sim, p = $('#con-faults');
+    this.conTraining(p);
     let g = this.grp(p, 'Scenarios');
     const b = this.btns(g);
     const sc = (label, fn, cls) => this.btn(b, label, () => { fn(); s().log('warn', `Scenario: ${label}.`); }, cls);
@@ -538,6 +541,46 @@ export class UI {
     this.ctl(g, { label: 'Kick zone excess', kind: 'dens', min: 0, max: 3, step: 0.05, get: () => s().faults.kickExcess, set: (v) => { s().faults.kickExcess = v; } });
     this.ctl(g, { label: 'Frac reduction', kind: 'dens', min: 0, max: 3, step: 0.05, get: () => s().faults.lossDrop, set: (v) => { s().faults.lossDrop = v; } });
     g.appendChild(h('p', { class: 'note' }, 'Density sliders are increments: the kick zone adds to pore pressure below the kick-zone top (Well setup > General); frac reduction lowers the fracture gradient everywhere in open hole.'));
+  }
+
+  conTraining(p) {
+    const tr = this.app.trainer, g = this.grp(p, 'Training exercises (scored)');
+    this.trSel ||= EXERCISES[0].id;
+    const sel = h('select', { 'aria-label': 'Exercise' }, EXERCISES.map((e) => `<option value="${e.id}">${esc(e.title)}</option>`).join(''));
+    sel.value = this.trSel; g.appendChild(sel);
+    const brief = h('p', { class: 'note' }); g.appendChild(brief);
+    const st = h('p', { class: 'note tr-status' }); g.appendChild(st);
+    const out = h('div', { class: 'tr-result' }); g.appendChild(out);
+    const show = () => { const e = EX[this.trSel]; brief.textContent = `${e.brief} Duration ${Math.round(e.duration / 60)} min of simulated time.`; };
+    sel.onchange = () => { this.trSel = sel.value; show(); }; show();
+    const b = this.btns(g);
+    this.btn(b, 'Start exercise', () => { if (this.app.mode === 'live') return this.toast('Training runs in simulator mode only.'); tr.start(this.sim, this.trSel, this.app.session?.email || ''); out.innerHTML = ''; this.toast('Exercise started. The clock runs in simulated time.'); }, 'primary');
+    this.btn(b, 'Finish and score now', () => { const r = tr.finish(this.sim); if (r) this.onTrainingDone(r); });
+    this.btn(b, 'Stop without score', () => tr.abort(this.sim));
+    this.btn(b, 'Export results (.csv)', () => {
+      if (!tr.history.length) return this.toast('No results yet.');
+      const rows = ['date,exercise,trainee,well,score,grade,details', ...tr.history.map((r) => [r.at, r.title, r.who, r.well, r.score, r.grade, r.items.map((i) => `${i.name}: ${i.value} ${i.unit} (${i.points}/${i.max})`).join(' | ')].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))];
+      this.download('mpd_training_results.csv', new Blob([rows.join('\n')], { type: 'text/csv' }));
+    });
+    this.trOut = out;
+    if (tr.last) this.onTrainingDone(tr.last, true);
+    this.refreshers.push(() => {
+      const r = tr.run;
+      if (!r) { st.textContent = tr.history.length ? `Results stored: ${tr.history.length}.` : 'No exercise running.'; return; }
+      const e = EX[r.id], el = this.sim.t - r.t0;
+      st.textContent = `Running: ${e.title} · ${Math.floor(el / 60)}:${String(Math.floor(el % 60)).padStart(2, '0')} of ${Math.round(e.duration / 60)} min · ${r.onsetT === null ? 'waiting for the event' : r.actT === null ? 'event started: respond' : 'response recorded'}`;
+    });
+  }
+  onTrainingDone(r, quiet) {
+    if (!quiet) this.toast(`${r.title}: ${r.score}/100 (${r.grade})`);
+    if (!this.trOut) return;
+    this.trOut.innerHTML = `<table class="t"><thead><tr><th>${esc(r.title)}</th><th class="n">Result</th><th class="n">Points</th></tr></thead><tbody>${r.items.map((i) => `<tr><td>${esc(i.name)}</td><td class="n">${esc(i.value)} ${esc(i.unit)}</td><td class="n">${i.points}/${i.max}</td></tr>`).join('')}<tr><th>Total</th><td></td><th class="n">${r.score}/100 · ${r.grade}</th></tr></tbody></table>`;
+  }
+  openReport() {
+    const html = reportHtml(this.app, this.app.session?.email || '');
+    this.reportDoc = html;
+    $('#rep-frame').srcdoc = html;
+    $('#m-report').hidden = false;
   }
 
   conPlan() {
@@ -596,6 +639,9 @@ export class UI {
     $('#btn-reset-layout').addEventListener('click', () => { store.set('panels', null); location.hash = ''; this.resetPanels(); });
     $('#btn-mute').addEventListener('click', () => { this.muted = !this.muted; store.set('muted', this.muted); $('#btn-mute').textContent = this.muted ? '🔕' : '🔔'; });
     $('#btn-snap').addEventListener('click', () => this.snapshot());
+    $('#btn-report').addEventListener('click', () => this.openReport());
+    $('#rep-print').addEventListener('click', () => { try { $('#rep-frame').contentWindow.print(); } catch (e) { this.toast('Download the HTML and print it from the browser.'); } });
+    $('#rep-dl').addEventListener('click', () => this.download(`${this.sim.well.name.replace(/\s+/g, '_')}_shift_report_${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}.html`, new Blob([this.reportDoc || ''], { type: 'text/html' })));
     $('#btn-rec').addEventListener('click', () => this.toggleRecord());
     $$('#log-filter button').forEach((b) => b.addEventListener('click', () => { $$('#log-filter button').forEach((x) => x.classList.toggle('on', x === b)); this.logFilter = b.dataset.lv; this.renderLog(); }));
     document.addEventListener('keydown', (e) => {
@@ -696,6 +742,7 @@ export class UI {
   openModal(id) {
     if (id === 'm-well') { this.draft = structuredClone(this.sim.well); this.wsTab ||= 'general'; this.renderWell(); }
     if (id === 'm-share') this.renderShare();
+    if (id === 'm-refs') $('#refs-body').innerHTML = refsHtml();
     if (id === 'm-live') this.hub.renderLive();
     if (id === 'm-wells') this.hub.renderWells();
     if (id === 'm-import') this.hub.renderImport();

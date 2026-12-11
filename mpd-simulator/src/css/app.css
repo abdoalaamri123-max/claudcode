@@ -456,3 +456,9 @@ td.dq.dq-bad { color: var(--crit); font-weight: 600; }
 .dq-ev { list-style: none; margin: 4px 0; padding: 0; font-size: 12px; }
 .dq-ev li { padding: 2px 0; border-bottom: 1px solid var(--line); }
 .dq-ev time { color: var(--muted); margin-inline-end: 6px; }
+/* references and training */
+ol.refs, ul.refs { padding-inline-start: 22px; margin: 4px 0 12px; }
+.refs li { margin: 6px 0; line-height: 1.45; }
+.refs a { color: var(--accent, #5fe3ff); word-break: break-all; }
+.tr-status { font-weight: 600; }
+.tr-result table { margin-top: 6px; }

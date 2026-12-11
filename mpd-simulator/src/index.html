@@ -82,7 +82,9 @@
     <button class="btn" id="btn-rec" title="Record the dashboard to a WebM video">● Rec</button>
     <button class="btn" data-modal="m-share">Share / Export</button>
     <button class="btn" id="btn-mute" title="Alarm sound on/off">🔔</button>
+    <button class="btn" id="btn-report" title="Printable shift report">Shift report</button>
     <button class="btn" data-modal="m-help">Help</button>
+    <button class="btn" data-modal="m-refs" title="Sources behind the models and their limits">References</button>
     <button class="btn lang-btn" id="btn-lang" title="Language" aria-label="Language">عربي</button>
     <button class="btn acct-btn" id="btn-account" title="Account"><span class="av">··</span></button>
   </div>
@@ -234,6 +236,17 @@
 <div class="modal" id="m-help" hidden><div class="mbox wide">
   <header><h3>About this simulator</h3><button class="mclose" aria-label="Close">✕</button></header>
   <div class="mbody scrolly" id="help-body"></div>
+</div></div>
+
+<div class="modal" id="m-refs" hidden><div class="mbox wide">
+  <header><h3>References &amp; model limits</h3><button class="mclose" aria-label="Close">✕</button></header>
+  <div class="mbody scrolly" id="refs-body"></div>
+</div></div>
+
+<div class="modal" id="m-report" hidden><div class="mbox wide">
+  <header><h3>Shift report</h3><button class="mclose" aria-label="Close">✕</button></header>
+  <div class="mbody"><div class="btns"><button class="btn primary" id="rep-print">Print / save as PDF</button><button class="btn" id="rep-dl">Download HTML</button></div>
+  <iframe id="rep-frame" title="Shift report" sandbox="allow-modals allow-same-origin" style="width:100%;height:68vh;border:1px solid var(--line);border-radius:6px;background:#fff"></iframe></div>
 </div></div>
 
 <div class="modal" id="m-live" hidden><div class="mbox wide">

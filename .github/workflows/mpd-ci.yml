@@ -20,7 +20,7 @@ jobs:
       - run: (cd bridge && npm install --omit=optional && npm install --no-save node-opcua@2)
       - run: node test/dq.mjs && node test/integration.mjs
       - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
-      - run: mkdir -p test/shots && node test/smoke.mjs test/shots && node test/live.mjs test/shots && node test/auth.mjs test/shots && node test/tablet.mjs test/shots && node test/bridge.mjs && node test/remote.mjs && node test/update.mjs test/shots && node test/security.mjs && node test/approvals.mjs test/shots && node test/alarms.mjs test/shots && node test/i18n.mjs
+      - run: mkdir -p test/shots && node test/smoke.mjs test/shots && node test/live.mjs test/shots && node test/auth.mjs test/shots && node test/tablet.mjs test/shots && node test/bridge.mjs && node test/remote.mjs && node test/update.mjs test/shots && node test/security.mjs && node test/approvals.mjs test/shots && node test/alarms.mjs test/shots && node test/i18n.mjs && node test/training.mjs && node test/report.mjs test/shots
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: test-screenshots, path: mpd-simulator/test/shots }

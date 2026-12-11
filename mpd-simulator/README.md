@@ -97,6 +97,12 @@ CSV historian export (tail)            ┘
 - كشف الركلة والفقد من Δflow المرشّح ومن اتجاه حجم الحوض، وتنبيهات نافذة الضغط، وجودة البيانات (قنوات متأخرة أو مفقودة).
 - مسجّل لكل ثانية يُصدَّر بصيغة CSV.
 
+## التدريب والتقارير / Training & reports
+
+- **تمارين تدريبية بالدرجات** (Console ← Scenarios): ركلة أثناء الحفر، ووصلة مع ثبات ضغط القاع، وفقد عند الحذاء، وانسداد الخانق. يقيس كل تمرين زمن الاستجابة بعد بدء الحدث (حركات المشغّل فقط، لا حركات المتحكم الآلي)، وحجم التدفق الدخيل أو الطين المفقود، والزمن خارج نافذة الضغط، ثم يعطي درجة من 100 وتقديراً (A إلى F). الدرجات أداة تعلّم بعتبات معلنة، وليست تقييم كفاءة وفق أي معيار. النتائج تُحفظ وتُصدَّر CSV.
+- **تقرير الوردية** (Shift report): حالة البئر والضغوط، وغلاف إدارة التدفق الدخيل، وجودة البيانات الحية، ومؤشرات الإنذارات وسجلها، والأحداث، ونتائج التدريب، وخانات التسليم والتوقيع. يُطبع أو يُحفظ PDF أو يُنزَّل HTML.
+- **المراجع وحدود النموذج** (References): 14 ورقة علمية تحقّقت من كل DOI فيها عبر Crossref، إضافة إلى API RP 92M وAPI RP 13D وANSI/ISA-18.2-2016، وقائمة صريحة بحدود النموذج.
+
 ## البيانات / Data import
 
 الملفات المدعومة: Excel `.xlsx`، وCSV/TSV/TXT، وLAS 2.0، وJSON (جلسة أو بئر أو مشروع)، أو جدول يُلصق من Excel. تتعرّف الواجهة على الأعمدة والوحدات من العناوين، وتعرض معاينة قبل الاعتماد.
@@ -121,6 +127,7 @@ node test/tablet.mjs test/shots       # iPad / Android layouts with touch
 node test/live.mjs test/shots         # live mode, demo, replay, xlsx/csv/las import, library
 (cd bridge && npm install) && node test/bridge.mjs   # WITS0 + Modbus + CSV → bridge → HMI → PLC write
 node test/dq.mjs && node test/integration.mjs           # data quality; WITSML + OPC UA (OPC UA needs node-opcua)
+node test/training.mjs && node test/report.mjs          # scored exercises; shift report and references page
 cd desktop && npm install && npm run dist            # desktop installer for this OS
 ```
 
