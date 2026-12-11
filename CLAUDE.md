@@ -16,7 +16,7 @@
 | قراءة ورقة وتلخيصها | `read-paper-to-notes` |
 | تصميم الدراسة وحجم العينة | `experimental-design`، `statistical-power` |
 | استبانات ومقاييس (الصدق، الثبات، EFA، CFA، SEM) | `questionnaire-analysis` |
-| تحليل إحصائي عام | `statistical-consultant`، `statistical-analysis`، `statistical-rigor-helper`، `statsmodels`، `pymc` |
+| تحليل إحصائي عام (Python + R: lavaan، semTools، psych، mirt) | `statistical-consultant`، `statistical-analysis`، `statistical-rigor-helper`، `statsmodels`، `pymc` |
 | الرسوم البيانية والجداول | `scientific-visualization`، `seaborn`، `table-checker`، `figure-checker`، `graphical-abstract` |
 | كتابة المخطوطة | `academic-writing-skills`، `paper-writing`، `scientific-writing`، `paper-argument-reconstructor` |
 | التدقيق اللغوي | `manuscript-copyeditor`، `paper-polisher` |
