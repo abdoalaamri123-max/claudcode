@@ -5,6 +5,8 @@ import { imeEnvelope } from './physics.js';
 import { P_NAME } from './alarms.js';
 import { EXERCISES, EX } from './training.js';
 import { refsHtml, reportHtml } from './report.js';
+import { Hero } from './hero.js';
+const ICON = (k) => `<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>`;
 import { units, setUnit, setPreset, toU, fromU, uLabel, fmt, fmtU, UNIT_DEFS, PSI_PER_FT_PER_PPG as G } from './units.js';
 import { FLUIDS } from './fluids.js';
 import { defaultWell, PHASE_PLAN } from './data.js';
@@ -103,6 +105,7 @@ export class UI {
   init() {
     refreshChartColors();
     this.applySavedPrefs();
+    this.hero = new Hero(this.app, $('#hero'));
     this.buildKpis();
     this.buildConsole();
     this.bindTop();
@@ -130,11 +133,11 @@ export class UI {
 
   applySavedPrefs() {
     const u = store.get('units', null); if (u) Object.assign(units, u);
-    const th = store.get('theme', 'scada'); document.documentElement.dataset.theme = th;
+    const th = store.get('theme', 'controlroom'); document.documentElement.dataset.theme = th;
     const fc = store.get('font', null); if (fc) document.documentElement.style.setProperty('--ink', fc);
     const lay = store.get('layoutPreset', 'balanced'); $('#workspace').dataset.layout = lay;
     this.muted = store.get('muted', false);
-    $('#btn-mute').textContent = this.muted ? '🔕' : '🔔';
+    this.markMute();
   }
 
   // ------------- KPI strip -------------
@@ -173,6 +176,7 @@ export class UI {
   }
 
   updateKpis() {
+    try { this.hero?.draw(); } catch (e) { /* hero waits for data */ }
     for (const k of this.kpis) {
       try {
         k.vEl.textContent = k.v(); k.uEl.textContent = k.u(); k.sEl.textContent = k.s();
@@ -632,12 +636,19 @@ export class UI {
     wn.addEventListener('change', () => { const v = wn.value.trim() || 'HUMAID 1'; this.sim.well.name = v; document.title = `${v} · HUMAID ALAAMRI MPD Simulator`; $('#foot-well').textContent = v; $$('.wname').forEach((e) => (e.textContent = v)); this.sim.log('info', `Well renamed to ${v}.`); });
     wn.addEventListener('keydown', (e) => { if (e.key === 'Enter') wn.blur(); });
     $('#btn-menu').addEventListener('click', (e) => { e.stopPropagation(); const m = $('#menus'); m.classList.toggle('open'); $('#btn-menu').setAttribute('aria-expanded', m.classList.contains('open')); });
-    document.addEventListener('click', (e) => { if (!e.target.closest('#menus, #btn-menu') || e.target.closest('#menus .btn:not(#btn-layout)')) $('#menus').classList.toggle('open', false); });
+    const closeGroups = (except) => $$('.mgroup').forEach((g) => { if (g !== except) { g.classList.remove('open'); g.querySelector('.mtrig').setAttribute('aria-expanded', 'false'); } });
+    $$('.mgroup .mtrig').forEach((t) => t.addEventListener('click', (e) => { e.stopPropagation(); const g = t.parentElement; closeGroups(g); g.classList.toggle('open'); t.setAttribute('aria-expanded', g.classList.contains('open')); }));
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.mgroup .mtrig')) return;
+      closeGroups();
+      if (!e.target.closest('#menus, #btn-menu') || e.target.closest('#menus .mi:not(#btn-layout), #btn-mute, #btn-lang, #btn-account')) $('#menus').classList.toggle('open', false);
+    });
+    $('#btn-cmd').addEventListener('click', () => this.openCmd());
     $('#btn-layout').addEventListener('click', (e) => { e.stopPropagation(); $('#layout-menu').hidden = !$('#layout-menu').hidden; });
     document.addEventListener('click', (e) => { if (!e.target.closest('#layout-menu')) $('#layout-menu').hidden = true; });
     $$('#layout-menu [data-layout]').forEach((b) => b.addEventListener('click', () => { $('#workspace').dataset.layout = b.dataset.layout; store.set('layoutPreset', b.dataset.layout); }));
     $('#btn-reset-layout').addEventListener('click', () => { store.set('panels', null); location.hash = ''; this.resetPanels(); });
-    $('#btn-mute').addEventListener('click', () => { this.muted = !this.muted; store.set('muted', this.muted); $('#btn-mute').textContent = this.muted ? '🔕' : '🔔'; });
+    $('#btn-mute').addEventListener('click', () => { this.muted = !this.muted; store.set('muted', this.muted); this.markMute(); });
     $('#btn-snap').addEventListener('click', () => this.snapshot());
     $('#btn-report').addEventListener('click', () => this.openReport());
     $('#rep-print').addEventListener('click', () => { try { $('#rep-frame').contentWindow.print(); } catch (e) { this.toast('Download the HTML and print it from the browser.'); } });
@@ -647,7 +658,48 @@ export class UI {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { $$('.modal').forEach((m) => (m.hidden = true)); $$('.panel.max').forEach((p) => p.classList.remove('max')); }
       if (e.code === 'Space' && !e.target.closest('input, textarea, select, button')) { e.preventDefault(); this.app.togglePause(); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.openCmd(); }
     });
+  }
+  markMute() { const b = $('#btn-mute'); b.classList.toggle('muted', !!this.muted); b.setAttribute('aria-pressed', String(!!this.muted)); b.title = this.muted ? 'Alarm sound off' : 'Alarm sound on'; }
+
+  // ------------- command palette (Ctrl/Cmd + K) -------------
+  cmdItems() {
+    const seen = new Set(), out = [];
+    const add = (el, group) => {
+      const label = (el.querySelector('span')?.textContent || el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!label || seen.has(group + label)) return; seen.add(group + label); out.push({ el, label, group });
+    };
+    $$('#menus .mi').forEach((b) => add(b, b.closest('.mgroup').querySelector('.mtrig span').textContent));
+    $$('[data-con]').forEach((b) => add(b, 'Console'));
+    $$('#vis-tabs [data-vis]').forEach((b) => add(b, 'Views'));
+    $$('#con-faults button').forEach((b) => add(b, 'Scenarios'));
+    $$('#mode-switch button').forEach((b) => add(b, 'Mode'));
+    $$('.btn.speed').forEach((b) => add(b, 'Speed'));
+    ['#btn-run', '#btn-lang', '#btn-mute', '#btn-ack', '#btn-alsum'].forEach((id) => { const b = $(id); if (b && b.offsetParent !== null || id === '#btn-lang') b && add(b, 'Actions'); });
+    return out;
+  }
+  openCmd() {
+    const box = $('#cmdk'), q = $('#cmdk-q'), list = $('#cmdk-list');
+    const items = this.cmdItems(); let sel = 0, shown = [];
+    const render = () => {
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      shown = items.filter((i) => words.every((w) => (i.label + ' ' + i.group).toLowerCase().includes(w))).slice(0, 12);
+      sel = Math.min(sel, Math.max(0, shown.length - 1));
+      list.innerHTML = shown.length ? shown.map((i, k) => `<li role="option" aria-selected="${k === sel}" data-k="${k}"><span>${esc(i.label)}</span><small>${esc(i.group)}</small></li>`).join('') : '<li class="none">No matching command</li>';
+    };
+    const run = (i) => { if (!i) return; close(); const g = i.el.closest('.mgroup'); if (g) g.classList.remove('open'); i.el.click(); };
+    const close = () => { box.hidden = true; q.onkeydown = q.oninput = null; };
+    q.oninput = () => { sel = 0; render(); };
+    q.onkeydown = (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(shown.length - 1, sel + 1); render(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); render(); }
+      else if (e.key === 'Enter') { e.preventDefault(); run(shown[sel]); }
+      else if (e.key === 'Escape') close();
+    };
+    list.onclick = (e) => { const li = e.target.closest('[data-k]'); if (li) run(shown[+li.dataset.k]); };
+    box.onclick = (e) => { if (e.target === box) close(); };
+    q.value = ''; render(); box.hidden = false; q.focus();
   }
   markSpeed() { $$('.btn.speed').forEach((b) => b.classList.toggle('on', +b.dataset.speed === this.app.speed)); }
 
@@ -658,8 +710,9 @@ export class UI {
     $('#clock-time').textContent = `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
     const t = Math.floor(this.sim.t);
     $('#sim-time').textContent = `${p2(Math.floor(t / 3600))}:${p2(Math.floor((t % 3600) / 60))}:${p2(t % 60)}`;
-    $('#btn-run').textContent = this.app.running ? '❚❚ Pause' : '▶ Run';
-    $('#btn-run').classList.toggle('primary', this.app.running);
+    const run = $('#btn-run');
+    if (run.dataset.st !== String(this.app.running)) { run.dataset.st = String(this.app.running); run.innerHTML = this.app.running ? `${ICON('pause')}<span>Pause</span>` : `${ICON('play')}<span>Run</span>`; }
+    run.classList.toggle('primary', this.app.running);
   }
 
   // ------------- panels -------------
@@ -854,7 +907,7 @@ export class UI {
 
   buildTheme() {
     const b = $('#theme-body'); b.innerHTML = '';
-    const themes = [['scada', 'SCADA dark', ['#0a0f15', '#22c3e6', '#338ced', '#e76624']], ['navy', 'Deepwater navy', ['#06101f', '#4fc1c6', '#3b4fd8', '#e76624']], ['slate', 'Slate', ['#15181d', '#7cc4ff', '#338ced', '#e76624']], ['amber', 'Night amber', ['#0d0a05', '#ffb000', '#338ced', '#e76624']], ['emerald', 'Emerald', ['#06110d', '#2ee6a6', '#338ced', '#e76624']], ['cyber', 'Cyber', ['#0b0716', '#ff4fd8', '#338ced', '#e76624']], ['daylight', 'Daylight', ['#e9edf2', '#0b6fb8', '#257de0', '#f47230']], ['contrast', 'High contrast', ['#000', '#ffff00', '#338ced', '#e76624']]];
+    const themes = [['controlroom', 'Control room (ISA-101)', ['#0c0f12', '#6cc6f0', '#4f9cf0', '#ec7a3a']], ['scada', 'SCADA dark', ['#0a0f15', '#22c3e6', '#338ced', '#e76624']], ['navy', 'Deepwater navy', ['#06101f', '#4fc1c6', '#3b4fd8', '#e76624']], ['slate', 'Slate', ['#15181d', '#7cc4ff', '#338ced', '#e76624']], ['amber', 'Night amber', ['#0d0a05', '#ffb000', '#338ced', '#e76624']], ['emerald', 'Emerald', ['#06110d', '#2ee6a6', '#338ced', '#e76624']], ['cyber', 'Cyber', ['#0b0716', '#ff4fd8', '#338ced', '#e76624']], ['daylight', 'Daylight', ['#e9edf2', '#0b6fb8', '#257de0', '#f47230']], ['contrast', 'High contrast', ['#000', '#ffff00', '#338ced', '#e76624']]];
     const g = h('div', { class: 'theme-grid' });
     const cur = document.documentElement.dataset.theme;
     for (const [k, l, c] of themes) {
@@ -973,10 +1026,10 @@ export class UI {
       const rec = new MediaRecorder(stream, { mimeType: mime });
       const chunks = [];
       rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
-      rec.onstop = () => { this.rec = null; btn.classList.remove('rec-on'); btn.textContent = '● Rec'; clearInterval(this.recTimer); this.download(`${this.sim.well.name.replace(/\s+/g, '_')}_recording.webm`, new Blob(chunks, { type: 'video/webm' })); };
+      rec.onstop = () => { this.rec = null; btn.classList.remove('rec-on'); btn.querySelector('span').textContent = 'Record video'; clearInterval(this.recTimer); this.download(`${this.sim.well.name.replace(/\s+/g, '_')}_recording.webm`, new Blob(chunks, { type: 'video/webm' })); };
       rec.start(500); this.rec = rec;
       this.recTimer = setInterval(() => this.composite(1600, 900), 1000 / 24);
-      btn.classList.add('rec-on'); btn.textContent = '■ Stop';
+      btn.classList.add('rec-on'); btn.querySelector('span').textContent = 'Stop recording';
       this.toast('Recording the dashboard. Press Stop to save the video.');
     } catch (e) { this.toast('Recording is not available in this browser or viewer.'); }
   }

@@ -1,6 +1,7 @@
 // A copy of the app that is NOT served by the bridge (Android app, tablet)
 // signs in to the bridge over the network and receives live data.
 import { createRequire } from 'node:module';
+import { menuClick } from './menu.mjs';
 import { resolve } from 'node:path';
 import { startBridge, hashPassword } from '../bridge/server.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -23,7 +24,7 @@ console.log('before bridge sign-in:', st.join(' | '));
 if (st[0] === 'live' && (await pg.evaluate(() => app.hub.msgCount)) > 0) fail('bridge sent data without a session');
 await pg.evaluate(() => app.setMode('sim'));
 // sign in through the Data hub form
-await pg.click('#btn-menu'); await pg.click('[data-modal="m-live"]'); await pg.waitForTimeout(300);
+await menuClick(pg, '[data-modal="m-live"]'); await pg.waitForTimeout(300);
 await pg.fill('#br-email', 'op@test.local'); await pg.fill('#br-pass', 'wrong-pass-1');
 await pg.click('text=Sign in to bridge'); await pg.waitForTimeout(800);
 await pg.fill('#br-email', 'op@test.local'); await pg.fill('#br-pass', 'Op-pass-12345');

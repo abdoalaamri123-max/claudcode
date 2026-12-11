@@ -1,5 +1,6 @@
 // Training panel, shift report and References page in the running app.
 import { createRequire } from 'node:module';
+import { menuClick } from './menu.mjs';
 import { resolve } from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const out = process.argv[2] || 'test/shots';
@@ -23,13 +24,13 @@ await pg.click('text=Finish and score now');
 const res = await pg.evaluate(() => app.trainer.last);
 ok(res && res.score > 0 && /Total/.test(await pg.locator('.tr-result').innerText()), `result table shown (${res?.score}/100 ${res?.grade})`);
 await pg.locator('#con-faults').screenshot({ path: `${out}/90_training.png` });
-await pg.click('#btn-report');
+await menuClick(pg, '#btn-report');
 const fr = pg.frameLocator('#rep-frame');
 ok(/Shift report/.test(await fr.locator('h1').innerText()), 'shift report rendered');
 ok(await fr.locator('text=Training results').count() === 1 && await fr.locator('text=Handover and sign-off').count() === 1, 'report has training results and sign-off');
 await pg.screenshot({ path: `${out}/91_report.png` });
 await pg.click('#m-report .mclose');
-await pg.click('[data-modal="m-refs"]');
+await menuClick(pg, '[data-modal="m-refs"]');
 const n = await pg.locator('#refs-body a[href^="https://doi.org/"]').count();
 ok(n === 14, `references page lists 14 DOIs (${n})`);
 await pg.locator('#m-refs .mbox').screenshot({ path: `${out}/92_refs.png` });

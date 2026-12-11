@@ -1,4 +1,5 @@
 // Live-mode and import test: demo source, replay of a time log, file imports
+import { menuClick } from './menu.mjs';
 // (CSV, XLSX, LAS) and the well library. Fails on any page error.
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -18,7 +19,7 @@ const fail = (m) => { errs.push(m); };
 const out1 = () => pg.evaluate(() => { const o = app.sim.out; return { mode: app.mode, st: app.hub.status, bhp: o.bhp, sbp: o.sbp, rec: o.sbpRec, qIn: o.qIn, qOut: o.flowOut, dq: o.deltaFlow, pit: o.pitGain, pwd: o.pwdMeas, bias: o.pwdBias, alarms: Object.keys(app.sim.alarms), hist: app.sim.history.length, rows: app.hub.rec.length, well: app.sim.well.name }; });
 
 // 1. demo live source
-await pg.click('[data-modal="m-live"]');
+await menuClick(pg, '[data-modal="m-live"]');
 await pg.waitForTimeout(200);
 await pg.click('#live-body .seg button:nth-child(1)');
 await pg.click('text=Connect & switch to LIVE');
@@ -48,7 +49,7 @@ if (r.mode !== 'sim' || !(r.bhp > 4000)) fail('return to simulator failed');
 
 // 3. imports
 const imp = async (file, target) => {
-  await pg.click('[data-modal="m-import"]');
+  await menuClick(pg, '[data-modal="m-import"]');
   await pg.setInputFiles('#imp-file', resolve('test/fixtures/' + file));
   await pg.waitForTimeout(600);
   const tg = await pg.$eval('#imp-target', (s) => s.value);
@@ -71,7 +72,7 @@ console.log('xlsx ppfg', JSON.stringify(w));
 if (w.n !== 14 || Math.abs(w.r.tvd - 1500) > 0.01) fail('XLSX PPFG import wrong');
 
 // 4. replay a time log (flow out rises at t=150 s -> influx alarm)
-await pg.click('[data-modal="m-import"]');
+await menuClick(pg, '[data-modal="m-import"]');
 await pg.setInputFiles('#imp-file', resolve('test/fixtures/timelog.csv'));
 await pg.waitForTimeout(500);
 await pg.fill('#imp-map input[type=number]', '30');
@@ -82,7 +83,7 @@ if (r.mode !== 'live' || !r.alarms.includes('influx')) fail('replay did not driv
 
 // 5. library
 await pg.click('#mode-switch [data-mode="sim"]');
-await pg.click('[data-modal="m-wells"]'); await pg.waitForTimeout(300);
+await menuClick(pg, '[data-modal="m-wells"]'); await pg.waitForTimeout(300);
 await pg.screenshot({ path: `${out}/15_wells.png` });
 const nW = await pg.$$eval('#wells-body tbody tr', (t) => t.length);
 console.log('library rows', nW);
