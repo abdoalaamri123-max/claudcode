@@ -11,19 +11,19 @@
 | المهمة | المهارات |
 |---|---|
 | فكرة أو موضوع أو فجوة بحثية | `research-gap-finder`، `idea-novelty-auditor`، `hypothesis-generation` |
-| البحث عن أوراق (Scopus، WoS، Scholar، arXiv) | `thesis-retrieval`، `paper-search-pro`، `paper-lookup`، `gs-search`، `gs-cited-by`، `s2-trace-citations` |
+| البحث عن أوراق (Scopus، WoS، Scholar، arXiv) | خادم `scopus` (MCP، يحتاج مفتاح Elsevier)، `thesis-retrieval`، `paper-search-pro`، `paper-lookup`، `gs-search`، `gs-cited-by`، `s2-trace-citations` |
 | مراجعة الأدبيات أو مراجعة منهجية أو تحليل بعدي | `literature-review`، `problem-driven-literature-review`، `systematic-review`، `meta-analysis-systematic-review` |
 | قراءة ورقة وتلخيصها | `read-paper-to-notes` |
 | تصميم الدراسة وحجم العينة | `experimental-design`، `statistical-power` |
 | استبانات ومقاييس (الصدق، الثبات، EFA، CFA، SEM) | `questionnaire-analysis` |
 | تحليل إحصائي عام | `statistical-consultant`، `statistical-analysis`، `statistical-rigor-helper`، `statsmodels`، `pymc` |
 | الرسوم البيانية والجداول | `scientific-visualization`، `seaborn`، `table-checker`، `figure-checker`، `graphical-abstract` |
-| كتابة المخطوطة | `paper-writing`، `scientific-writing`، `paper-argument-reconstructor` |
+| كتابة المخطوطة | `academic-writing-skills`، `paper-writing`، `scientific-writing`، `paper-argument-reconstructor` |
 | التدقيق اللغوي | `manuscript-copyeditor`، `paper-polisher` |
 | المراجع والاستشهادات | `citation-auditor`، `citation-management`، `pyzotero` |
 | إرشادات كتابة التقارير | `guideline-select`، ثم `*-check` المناسبة |
 | اختيار المجلة | `journal-finder`، `journal-selector`، `journal-scope-review` |
-| فحص المخطوطة قبل الإرسال | `submission-screener`، `review-simulator`، `peer-review-check`، `paper-redteam` |
+| فحص المخطوطة قبل الإرسال | `paper-review`، `submission-screener`، `review-simulator`، `peer-review-check`، `paper-redteam` |
 | تجهيز الإرسال | `cover-letter-writer`، `journal-reformatter`، `journal-submission-checklist`، `authorship-credit`، `reviewer-recommender` |
 | الرد على المحكّمين | `revision-responder`، `reviewer-response-rebuttal`، `write-response-letter` |
 | بعد القبول | `proof-checker`، `research-disseminator`، `post-publication-corrector` |

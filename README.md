@@ -149,3 +149,13 @@ claude mcp add scopus -e SCOPUS_API_KEY=مفتاحك -- uvx scopus-mcp
 
 ## تنبيه مهم
 هذه المهارات تساعد في التخطيط والتحليل والصياغة والتدقيق، لكنها لا تغني عن جهد الباحث وأمانته العلمية: تحقّق من كل مرجع ورقم، واتّبع سياسة المجلة في الإفصاح عن استخدام الذكاء الاصطناعي.
+
+---
+
+## إضافات مشروع البحث
+| العنصر | الوصف | المصدر |
+|---|---|---|
+| `academic-writing-skills` | كتابة ومراجعة مرتبطة بالأدلة، تمنع المبالغة في الادعاءات وتحفظ مصطلحات الباحث | [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills) (MIT) |
+| `paper-review` | تحكيم بأسلوب المحكّم والمشرف الصارم، مع وحدة للقياس النفسي وSEM | المصدر نفسه (MIT) |
+| خادم `scopus` (MCP) في `.mcp.json` | البحث في Scopus، الملخصات، ملفات المؤلفين، الأوراق المستشهِدة. المفتاح لا يُحفظ في المستودع | [qwe4559999/scopus-mcp](https://github.com/qwe4559999/scopus-mcp) (MIT)، مثبّت على الإصدار `03211b6` |
+| النماذج الأربعة في `.claude/agents/` | `research-writer`، `neutral-reviewer`، `senior-professor`، `red-team-critic` | — |
