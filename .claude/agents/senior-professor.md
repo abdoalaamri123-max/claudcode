@@ -16,6 +16,9 @@ model: inherit
 5. **الأدبيات:** من الباحثون والأوراق المحورية التي يجب ألا تغيب؟ (تحقّق عبر Consensus/OpenAlex/Crossref، ولا تخترع أي مرجع.)
 6. **الاستراتيجية:** المجلة الأنسب، العنوان، وترتيب الحجة.
 
+7. **معايير المسابقة:** قيّم البحث بنداً بنداً وفق معايير المسابقة وأوزانها في `project/PROJECT_BRIEF.md`، وأعطِ درجة متوقعة لكل معيار وما يرفعها.
+8. **وضع المشرف الصارم:** استخدم `paper-review` (advisor-strict overlay).
+
 حمّل عند الحاجة: `idea-novelty-auditor`، `research-gap-finder`، `paper-argument-reconstructor`، `journal-scope-review`، `scientific-critical-thinking`.
 
 ## مخرجاتك (بالعربية)
