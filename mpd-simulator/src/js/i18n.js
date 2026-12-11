@@ -104,7 +104,7 @@ const AR = {
   'If ignored:': 'إذا أُهمل:',
   'Simulator, live advisory HMI and rig data bridge for MPD operations on HUMAID 1.': 'محاكٍ وواجهة إرشادية حيّة وجسر بيانات الحفارة لعمليات MPD على HUMAID 1.',
   'Offline copy: the password is checked on this computer.': 'نسخة دون اتصال: تُتحقق كلمة المرور على هذا الجهاز.',
-  'HUMAID ALAAMRI MPD · v1.3.0 · Advisory system: decisions stay with the MPD supervisor.': 'HUMAID ALAAMRI MPD · v1.3.0 · نظام إرشادي: القرار يبقى لمشرف MPD.',
+  'HUMAID ALAAMRI MPD · v2.0.0 · Advisory system: decisions stay with the MPD supervisor.': 'HUMAID ALAAMRI MPD · v2.0.0 · نظام إرشادي: القرار يبقى لمشرف MPD.',
   'HUMAID 1 · 12" section · pore and fracture gradients are sample values': 'HUMAID 1 · قسم 12" · تدرجات المسام والتشقق قيم نموذجية',
   'Kick risk': 'خطر ركلة',
   'Losses': 'فقد',

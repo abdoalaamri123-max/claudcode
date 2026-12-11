@@ -1,6 +1,6 @@
 {
   "name": "humaid-mpd-mobile",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "private": true,
   "description": "HUMAID ALAAMRI MPD Android app (Capacitor wrapper around dist/web)",
   "type": "module",
