@@ -1,0 +1,99 @@
+{
+  "version": "0.2",
+  "date": "2026-12-12",
+  "definition_ar": "الوعي الرقمي العام هو مستوى إدراك الفرد وفهمه لطبيعة البيئة الرقمية وما تنطوي عليه من مخاطر، بما يشمل الوعي بمصداقية المعلومات الرقمية، والخصوصية والأمن، والهوية والبصمة الرقمية، والأبعاد الأخلاقية والاجتماعية والقانونية للتفاعل مع التقنيات الرقمية.",
+  "operational_ar": "درجات الطالب في المجالات الأربعة لمقياس الوعي الرقمي المُدرَك، على سلم خماسي من (1) لا أعيه إطلاقًا إلى (5) أعيه تمامًا. تُحسب درجة كل مجال بمتوسط بنوده، وكلما ارتفعت دلّت على وعي أعلى. ولا تُستعمل درجة كلية إلا إذا دعمها نموذج عاملي مناسب.",
+  "instruction_general_ar": "عزيزي الطالب، عزيزتي الطالبة: تتضمن الصفحات الآتية عبارات عن البيئة الرقمية. لا توجد إجابات صحيحة وأخرى خاطئة. يُرجى تحديد مدى وعيك بمضمون كل عبارة قبل قراءتها هنا، أي إلى أي حد كنت تعرف هذا الأمر وتدركه، لا إلى أي حد توافق عليه.",
+  "instruction_general_en": "The following pages contain statements about the digital environment. There are no right or wrong answers. Please indicate how aware you were of the content of each statement before reading it here, that is, how far you already knew and understood it, not how far you agree with it.",
+  "scale_ar": ["لا أعيه إطلاقًا", "أعيه قليلًا", "أعيه إلى حدٍّ ما", "أعيه كثيرًا", "أعيه تمامًا"],
+  "scale_en": ["Not at all aware", "Slightly aware", "Moderately aware", "Very aware", "Completely aware"],
+  "domains": [
+    {
+      "code": "AMCA",
+      "name_ar": "المجال الأول: الوعي بخوارزميات المحتوى الرقمي",
+      "name_en": "Domain 1: Algorithmic media content awareness",
+      "source": "Zarouali, Boerman & de Vreese (2021), Telematics and Informatics, 62, 101607. CC BY 4.0. البنود مترجمة دون تغيير مضمونها؛ استُبدلت [المنصة] و[المحتوى] بصيغة عامة.",
+      "instruction_ar": "العبارات الآتية عن الخوارزميات في منصات التواصل الاجتماعي ومواقع الفيديو التي تستخدمها. ويُقصد بـ«المحتوى» المنشورات والمقاطع التي تُعرض عليك فيها.",
+      "instruction_en": "The following statements are about algorithms on the social media and video platforms you use. 'Content' means the posts and videos shown to you there.",
+      "fill": "EEF3FA",
+      "items": [
+        ["FIL1", "انتقاء المحتوى", "تُستخدم الخوارزميات لتقترح عليّ المحتوى في المنصات التي أستخدمها.", "Algorithms are used to recommend content to me on the platforms I use."],
+        ["FIL2", "انتقاء المحتوى", "تُستخدم الخوارزميات لتقديم بعض المحتوى على غيره.", "Algorithms are used to prioritize certain content above others."],
+        ["FIL3", "انتقاء المحتوى", "تُستخدم الخوارزميات لتخصيص بعض المحتوى بما يلائمني في المنصات التي أستخدمها.", "Algorithms are used to tailor certain content to me on the platforms I use."],
+        ["FIL4", "انتقاء المحتوى", "تُستخدم الخوارزميات ليرى غيري في المنصة الواحدة محتوى مختلفًا عمّا أراه.", "Algorithms are used to show someone else on the same platform different content than I get to see."],
+        ["ADM1", "القرار الآلي", "تعرض عليّ الخوارزميات المحتوى في المنصات التي أستخدمها بناءً على قرارات آلية.", "Algorithms are used to show me content on the platforms I use based on automated decisions."],
+        ["ADM2", "القرار الآلي", "تقرّر الخوارزميات أيّ محتوى تعرضه عليّ في المنصات التي أستخدمها دون أن تحتاج إلى تقدير بشري.", "Algorithms do not require human judgments in deciding which content to show me on the platforms I use."],
+        ["ADM3", "القرار الآلي", "تتخذ الخوارزميات قرارات آلية في تحديد المحتوى الذي أراه في المنصات التي أستخدمها.", "Algorithms make automated decisions on what content I get to see on the platforms I use."],
+        ["HAI1", "التفاعل بين المستخدم والخوارزمية", "يتوقف المحتوى الذي تقترحه عليّ الخوارزميات في منصةٍ ما على سلوكي في تلك المنصة.", "The content that algorithms recommend to me on a platform depends on my online behavior on that platform."],
+        ["HAI2", "التفاعل بين المستخدم والخوارزمية", "يتوقف المحتوى الذي تقترحه عليّ الخوارزميات في المنصات التي أستخدمها على بيانات سلوكي على الإنترنت.", "The content that algorithms recommend to me on the platforms I use depends on my online behavioral data."],
+        ["HAI3", "التفاعل بين المستخدم والخوارزمية", "يتوقف المحتوى الذي تقترحه عليّ الخوارزميات في المنصات التي أستخدمها على البيانات التي أتيحها على الإنترنت.", "The content that algorithms recommend to me on the platforms I use depends on the data that I make available online."],
+        ["ETH1", "الاعتبارات الأخلاقية", "لا يتضح دائمًا لماذا تقرّر الخوارزميات أن تعرض عليّ محتوى بعينه في المنصات التي أستخدمها.", "It is not always transparent why algorithms decide to show me certain content on the platforms I use."],
+        ["ETH2", "الاعتبارات الأخلاقية", "قد يتأثر المحتوى الذي تقترحه عليّ الخوارزميات في المنصات التي أستخدمها بتحيزات بشرية كالأحكام المسبقة والصور النمطية.", "The content that algorithms recommend to me on the platforms I use can be subjected to human biases such as prejudices and stereotypes."],
+        ["ETH3", "الاعتبارات الأخلاقية", "تستخدم الخوارزميات بياناتي الشخصية لتقترح عليّ محتوى معيّنًا في المنصات التي أستخدمها، ولهذا عواقب على خصوصيتي على الإنترنت.", "Algorithms use my personal data to recommend certain content on the platforms I use, and this has consequences for my online privacy."]
+      ]
+    },
+    {
+      "code": "CRE",
+      "name_ar": "المجال الثاني: الوعي بمصداقية المعلومات الرقمية",
+      "name_en": "Domain 2: Awareness of the credibility of digital information",
+      "source": "بنود جديدة مستمدة من أمثلة المعرفة في DigComp 2.2، الكفاءة 1.2 (تقييم البيانات والمعلومات والمحتوى الرقمي).",
+      "instruction_ar": "العبارات الآتية (في المجالات الثاني والثالث والرابع) عن البيئة الرقمية عامة: المواقع والتطبيقات، ومنها تطبيقات المراسلة والخدمات الحكومية الرقمية.",
+      "instruction_en": "The following statements (Domains 2–4) are about the digital environment in general: websites and apps, including messaging apps and digital government services.",
+      "fill": "F2F7EE",
+      "items": [
+        ["CRE1", "", "كثيرٌ من المعلومات المنشورة على الإنترنت لا يخضع لأي تحقق قبل نشره.", "Much of the information published online is not checked in any way before it is published."],
+        ["CRE2", "", "انتشار المنشور وكثرة الإعجاب به لا يدلّان على صحته.", "A post being widely shared or liked does not indicate that it is true."],
+        ["CRE3", "", "قد تُنشر صورة أو مقطع حقيقي في غير سياقه الأصلي ليوحي بمعنى مختلف.", "A real image or video may be published out of its original context to suggest a different meaning."],
+        ["CRE4", "", "بعض ما ينشره المؤثرون عن المنتجات والخدمات إعلانٌ مدفوع الأجر وإن لم يُصرَّح بذلك.", "Some of what influencers post about products and services is paid advertising, even when this is not disclosed."],
+        ["CRE5", "", "تصل الرسائل المحوّلة في تطبيقات المراسلة غالبًا دون ما يدلّ على مصدرها الأصلي.", "Forwarded messages in messaging apps often arrive with no indication of their original source."],
+        ["CRE6", "", "تُتداول أحيانًا بيانات وتعاميم منسوبة زورًا إلى جهات رسمية.", "Statements and circulars falsely attributed to official bodies sometimes circulate online."],
+        ["CRE7", "", "تُنسب إلى علماء وشخصيات معروفة أقوالٌ لم تصدر عنهم.", "Quotes that they never said are attributed to scholars and well-known figures."],
+        ["CRE8", "", "ترتيب نتائج البحث على الإنترنت لا يدلّ على صحة المعلومة.", "The ranking of online search results does not indicate whether information is accurate."],
+        ["CRE9", "", "ينتشر المحتوى المثير للانفعال في الغالب أسرع من المحتوى الدقيق.", "Emotionally provocative content usually spreads faster than accurate content."],
+        ["CRE10", "", "يستمر تداول بعض الأخبار القديمة كأنها جديدة.", "Some old news keeps circulating as if it were new."]
+      ]
+    },
+    {
+      "code": "PSF",
+      "name_ar": "المجال الثالث: الوعي بالخصوصية والأمن والبصمة الرقمية",
+      "name_en": "Domain 3: Awareness of privacy, security and digital footprint",
+      "source": "بنود جديدة مستمدة من أمثلة المعرفة في DigComp 2.2، الكفاءات 4.1 (حماية الأجهزة) و4.2 (حماية البيانات الشخصية والخصوصية) و2.6 (إدارة الهوية الرقمية).",
+      "instruction_ar": "",
+      "instruction_en": "",
+      "fill": "FFF8E5",
+      "items": [
+        ["PSF1", "", "تجمع التطبيقات والمواقع بيانات عني، كموقعي الجغرافي، حتى عندما لا أُدخلها بنفسي.", "Apps and websites collect data about me, such as my location, even when I do not enter it myself."],
+        ["PSF2", "", "قد تُشارَك بياناتي الشخصية مع جهات غير الجهة التي جمعتها.", "My personal data may be shared with parties other than the one that collected it."],
+        ["PSF3", "", "توجد شركات تجمع بيانات الأفراد من مصادر متعددة وتبيعها لجهات أخرى.", "There are companies that collect people's data from multiple sources and sell it to others."],
+        ["PSF4", "", "يستطيع شخص آخر الدخول إلى حسابي إذا حصل على رمز التحقق الذي يصل إلى هاتفي.", "Someone else can access my account if they obtain the verification code sent to my phone."],
+        ["PSF5", "", "تصل رسائل ومكالمات تنتحل صفة البنوك أو الجهات الرسمية للحصول على بيانات الدخول أو الأموال.", "Messages and calls impersonating banks or official bodies are used to obtain login details or money."],
+        ["PSF6", "", "من يحصل على بيانات دخولي إلى الخدمات الحكومية الرقمية يستطيع الوصول إلى معلومات رسمية حساسة عني.", "Anyone who obtains my login details for digital government services can access sensitive official information about me."],
+        ["PSF7", "", "قد تحمل الصور التي ألتقطها بهاتفي معلومات غير ظاهرة، كمكان التقاطها ووقته.", "Photos I take with my phone may carry hidden information, such as where and when they were taken."],
+        ["PSF8", "", "ما أنشره على الإنترنت قد يبقى متاحًا حتى بعد حذفه.", "What I post online may remain accessible even after I delete it."],
+        ["PSF9", "", "ما يُتاح عني على الإنترنت قد يؤثر في نظرة جهات الدراسة والعمل إليّ.", "What is available about me online may affect how universities and employers see me."],
+        ["PSF10", "", "يمكن جمع ما أنشره في مواقع مختلفة لتكوين صورة مفصّلة عن حياتي.", "What I post on different sites can be combined to build a detailed picture of my life."]
+      ]
+    },
+    {
+      "code": "ELS",
+      "name_ar": "المجال الرابع: الوعي بالأبعاد الأخلاقية والقانونية والاجتماعية للتفاعل الرقمي",
+      "name_en": "Domain 4: Awareness of the ethical, legal and social dimensions of digital interaction",
+      "source": "بنود جديدة مستمدة من أمثلة المعرفة في DigComp 2.2، الكفاءات 4.2 و3.3 (حقوق النشر والتراخيص) و2.5 (آداب التعامل الرقمي) و4.3 (حماية الصحة والرفاه). البنود ELS1 وELS2 وELS4 تحتاج تحققًا قانونيًا من خبير في لجنة التحكيم.",
+      "instruction_ar": "",
+      "instruction_en": "",
+      "fill": "FBEDED",
+      "items": [
+        ["ELS1", "", "يمنحني القانون حقوقًا تجاه الجهات التي تجمع بياناتي الشخصية وتعالجها.", "The law gives me rights with respect to organizations that collect and process my personal data."],
+        ["ELS2", "", "يحمي القانون الأشخاص من التشهير بهم في البيئة الرقمية.", "The law protects people from being defamed in the digital environment."],
+        ["ELS3", "", "أتحمّل مسؤولية قانونية عمّا أنشره أو أعيد نشره في البيئة الرقمية.", "I am legally responsible for what I post or repost in the digital environment."],
+        ["ELS4", "", "قد يُعرّض تداولُ الشائعات في البيئة الرقمية صاحبَه للمساءلة القانونية.", "Spreading rumours in the digital environment can expose a person to legal accountability."],
+        ["ELS5", "", "إعادة نشر المحتوى الرقمي دون إذن صاحبه قد تخالف حقوق الملكية الفكرية.", "Reposting digital content without its owner's permission may infringe intellectual property rights."],
+        ["ELS6", "", "الموافقة على شروط استخدام التطبيقات قد تمنح الشركات صلاحيات واسعة على بياناتي.", "Agreeing to an app's terms of use may give companies broad rights over my data."],
+        ["ELS7", "", "نشر صور الآخرين أو مقاطعهم في المناسبات الخاصة دون إذنهم يمسّ خصوصيتهم.", "Posting photos or videos of others from private occasions without their permission violates their privacy."],
+        ["ELS8", "", "المشاركة في تداول منشور يسيء إلى شخص ما تزيد الضرر الواقع عليه، وإن لم أكن كاتبه.", "Sharing a post that offends someone adds to the harm done to them, even if I did not write it."],
+        ["ELS9", "", "ما يُعدّ لائقًا في التواصل الرقمي يختلف باختلاف الجمهور والثقافة.", "What counts as appropriate in digital communication varies with the audience and the culture."],
+        ["ELS10", "", "لا تتاح الخدمات الرقمية لجميع فئات المجتمع بالقدر نفسه.", "Digital services are not equally accessible to all groups in society."]
+      ]
+    }
+  ]
+}
