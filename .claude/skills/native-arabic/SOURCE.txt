@@ -1,0 +1,4 @@
+Source: https://github.com/F2had/native-arabic
+Commit: c26de3aaf4d465d6acdcef65e8d78fdc04d23890
+License: MIT
+Installed: 2026-12-12 (reviewed: no network/subprocess code)

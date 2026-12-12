@@ -1,0 +1,4 @@
+Source: https://github.com/ahmeddabak/claude-arabic-writing
+Commit: 7001831e49a510f499a22368966fd14fc271b493
+License: MIT
+Installed: 2026-12-12 (reviewed: no network/subprocess code)

@@ -9,22 +9,22 @@
 
 | البعد | الرقم | النص الأصلي | الترجمة المقترحة |
 |---|---|---|---|
-| **الاستخدام التأملي** (Reflective Use) | R9 | I designed my own prompts for Generative AI so it could give me the output I needed | صمّمتُ أوامري (المطالبات) بنفسي ليقدّم لي الذكاء الاصطناعي التوليدي المخرجات التي أحتاجها |
-| | R10 | I read Generative AI's output critically when the output was generated | قرأتُ مخرجات الذكاء الاصطناعي التوليدي قراءة ناقدة عند ظهورها |
+| **الاستخدام التأملي** (Reflective Use) | R9 | I designed my own prompts for Generative AI so it could give me the output I needed | صغتُ بنفسي أوامري (مطالباتي) للذكاء الاصطناعي التوليدي ليقدّم لي المخرجات التي أحتاجها |
+| | R10 | I read Generative AI's output critically when the output was generated | قرأتُ مخرجات الذكاء الاصطناعي التوليدي قراءةً ناقدة عند ظهورها |
 | | R15 | I revised my prompting questions so Generative AI can give more appropriate outputs | عدّلتُ صياغة أسئلتي (مطالباتي) ليقدّم الذكاء الاصطناعي التوليدي مخرجات أكثر ملاءمة |
-| | R7 | I asked Generative AI to improve my initial draft/solutions for the problem-solving activities | طلبتُ من الذكاء الاصطناعي التوليدي تحسين مسودتي أو حلولي الأولية لأنشطة حل المشكلات |
+| | R7 | I asked Generative AI to improve my initial draft/solutions for the problem-solving activities | طلبتُ من الذكاء الاصطناعي التوليدي أن يحسّن مسودتي أو حلولي الأولية في أنشطة حل المشكلات |
 | **الاستخدام الحذر** (Cautious Use) | R12 | I spotted errors in the Generative AI's output | اكتشفتُ أخطاءً في مخرجات الذكاء الاصطناعي التوليدي |
-| | R13 | I found Generative AI's output is not perfect | وجدتُ أن مخرجات الذكاء الاصطناعي التوليدي ليست كاملة |
+| | R13 | I found Generative AI's output is not perfect | وجدتُ أنّ مخرجات الذكاء الاصطناعي التوليدي ليست كاملة |
 | | R14 | I discarded Generative AI's output | استبعدتُ مخرجات الذكاء الاصطناعي التوليدي |
-| | R16 | I finished a subtask in problem-solving activities with no or limited help from Generative AI | أنجزتُ مهمة فرعية في أنشطة حل المشكلات دون مساعدة من الذكاء الاصطناعي التوليدي أو بمساعدة محدودة منه |
-| **الاستخدام غير المتأمل** (Thoughtless Use) | R1 | I copied the task descriptions or problem statements to Generative AI for help | نسختُ وصف المهمة أو نص المشكلة إلى الذكاء الاصطناعي التوليدي طلباً للمساعدة |
-| | R2 | I copied the Generative AI's output as part of our solution | نسختُ مخرجات الذكاء الاصطناعي التوليدي جزءاً من حلّنا |
-| | R3 | For each activity I did in this class, I spent most of the time interacting with Generative AI | في كل نشاط أدّيته في هذا المقرر، قضيتُ معظم الوقت في التفاعل مع الذكاء الاصطناعي التوليدي |
+| | R16 | I finished a subtask in problem-solving activities with no or limited help from Generative AI | أنجزتُ مهمة فرعية من أنشطة حل المشكلات دون مساعدة من الذكاء الاصطناعي التوليدي أو بمساعدة محدودة منه |
+| **الاستخدام غير المتأمل** (Thoughtless Use) | R1 | I copied the task descriptions or problem statements to Generative AI for help | نسختُ وصف المهمة أو نص المشكلة إلى الذكاء الاصطناعي التوليدي طلبًا للمساعدة |
+| | R2 | I copied the Generative AI's output as part of our solution | نسختُ مخرجات الذكاء الاصطناعي التوليدي وأدرجتُها جزءًا من حلّنا |
+| | R3 | For each activity I did in this class, I spent most of the time interacting with Generative AI | قضيتُ معظم الوقت في التفاعل مع الذكاء الاصطناعي التوليدي في كل نشاط أدّيته في هذا المقرر |
 | | R4 | I adopted Generative AI's output without major changes | اعتمدتُ مخرجات الذكاء الاصطناعي التوليدي دون تغييرات جوهرية |
-| **الاستخدام التعاوني** (Collaborative Use) | R18 | My peer(s) helped me spot error in the Generative AI's output | ساعدني زميلي (زملائي) في اكتشاف الأخطاء في مخرجات الذكاء الاصطناعي التوليدي |
-| | R19 | My peer(s) helped me modify Generative AI's output | ساعدني زميلي (زملائي) في تعديل مخرجات الذكاء الاصطناعي التوليدي |
+| **الاستخدام التعاوني** (Collaborative Use) | R18 | My peer(s) helped me spot error in the Generative AI's output | ساعدني زميلي (زملائي) على اكتشاف الأخطاء في مخرجات الذكاء الاصطناعي التوليدي |
+| | R19 | My peer(s) helped me modify Generative AI's output | ساعدني زميلي (زملائي) على تعديل مخرجات الذكاء الاصطناعي التوليدي |
 | | R21 | I asked my peer(s) questions during the problem-solving activities | طرحتُ أسئلة على زميلي (زملائي) في أثناء أنشطة حل المشكلات |
-| | R22 | My peers answered my questions and supported my understanding | أجاب زملائي عن أسئلتي ودعموا فهمي |
+| | R22 | My peers answered my questions and supported my understanding | أجاب زملائي عن أسئلتي وساعدوني على الفهم |
 
 ## قرارات ترجمة تحتاج تحكيم الخبراء
 | الموضع | الخيار المعتمد | البدائل | السبب |
@@ -42,3 +42,7 @@
 ## بنود تحتاج قرار تكييف (سياق الاستخدام العام لا المهمة الصفية)
 - R2، R3، R7، R16، R21: مرتبطة بـ"أنشطة حل المشكلات" و"المقرر" — تحتاج صياغة عامة مثل "في مهامي الدراسية" إن طُبّق المقياس على الاستخدام اليومي.
 - البعد التعاوني كاملاً: يفترض عملاً جماعياً.
+
+
+## مراجعة 2026-12-12
+روجعت الترجمة بمهارات `arabic-writing` و`native-arabic` و`arabic-writing-skill` (فحص العرنجية: 0 مخالفات). التعديلات: «ساعد على» بدل «في»، وموضع تنوين الفتح، وتقديم الفعل في R3، وصياغة R2 وR9 وR22. النسخة المنسقة: `U1-Hou2025-Scale-Description-AR.docx`.

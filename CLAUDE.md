@@ -29,6 +29,7 @@
 | الرد على المحكّمين | `revision-responder`، `reviewer-response-rebuttal`، `write-response-letter` |
 | بعد القبول | `proof-checker`، `research-disseminator`، `post-publication-corrector` |
 | ترجمة نص بحثي عربي إلى الإنجليزية | `anthropic-skills:arabic-research-translation` |
+| ترجمة من الإنجليزية إلى العربية وتدقيق العربية | `arabic-writing`، `native-arabic`، `arabic-writing-skill` (فيه سكربت فحص العرنجية)، `arabic-side-by-side-translation` للجدول ثنائي اللغة |
 
 ## وضع "الباحث هو الكاتب" (يعمل دائماً في مهام الصياغة)
 المستخدم هو من يصوغ نصوصه. دورك أن تساعده في صياغتها، لا أن تكتبها بدلاً منه.

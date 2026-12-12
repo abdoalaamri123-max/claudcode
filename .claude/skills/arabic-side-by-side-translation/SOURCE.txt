@@ -1,0 +1,4 @@
+Source: https://github.com/haideralsaadi83-design/arabic-side-by-side-translation
+Commit: 7435f12fbd185eec0a584ffcfb6e9db2c7220f20
+License: MIT
+Installed: 2026-12-12 (reviewed: no network/subprocess code)

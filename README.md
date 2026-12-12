@@ -161,3 +161,10 @@ claude mcp add scopus -e SCOPUS_API_KEY=مفتاحك -- uvx scopus-mcp
 | `academic-humanizer` | تحسين وضوح النص الأكاديمي المكتوب بمساعدة الذكاء الاصطناعي وصوت الباحث، مع حفظ الأرقام والمراجع | [AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) (MIT) `4055cde` |
 | `humanizer` | إزالة أنماط الكتابة الآلية (مستندة إلى دليل ويكيبيديا Signs of AI writing) | [blader/humanizer](https://github.com/blader/humanizer) (MIT) `a32f244` |
 | النماذج الأربعة في `.claude/agents/` | `research-writer`، `neutral-reviewer`، `senior-professor`، `red-team-critic` | — |
+
+### مهارات الترجمة إلى العربية (أضيفت 2026-12-12، MIT، روجعت شيفرتها)
+- `arabic-writing` (ahmeddabak/claude-arabic-writing): قواعد الفصحى وتجنّب الترجمة الحرفية.
+- `native-arabic` (F2had/native-arabic): عربية مهنية طبيعية وقائمة فحص ذاتي.
+- `arabic-writing-skill` (specailm5/arabic-writing-skill): نبذ العرنجية مع سكربت `check_calques.py`.
+- `arabic-side-by-side-translation` (haideralsaadi83-design): مستند ثنائي اللغة في عمودين.
+مصدر كل مهارة ورقم الالتزام في `SOURCE.txt` داخل مجلدها.

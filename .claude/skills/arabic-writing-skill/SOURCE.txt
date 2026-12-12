@@ -1,0 +1,4 @@
+Source: https://github.com/specailm5/arabic-writing-skill
+Commit: 587669b1cda3aca064fae89fd9eee04f3e05a571
+License: MIT
+Installed: 2026-12-12 (reviewed: no network/subprocess code)
