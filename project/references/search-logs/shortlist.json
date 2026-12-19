@@ -1,0 +1,842 @@
+[
+ {
+  "blocks": [
+   "A_reliance",
+   "C_competence_outcome"
+  ],
+  "title": "Is it harmful or helpful? Examining the causes and consequences of generative AI usage among university students",
+  "year": 2024,
+  "doi": "https://doi.org/10.1186/s41239-024-00444-7",
+  "venue": "International Journal of Educational Technology in Higher Education",
+  "cites": 1160,
+  "lang": "en",
+  "scopus": "Active 2016-2026",
+  "abs": "While the discussion on generative artificial intelligence, such as ChatGPT, is making waves in academia and the popular press, there is a need for more insight into the use of ChatGPT among students and the potential harmful or beneficial consequences associated with its usage. Using samples from two studies, the current research examined the causes and consequences of ChatGPT usage among university students. Study 1 developed and validated an eight-item scale to measure ChatGPT usage by conducting a survey among university students (N = 165). Study 2 used a three-wave time-lagged design to collect data from university students (N = 494) to further validate the scale and test the study’s hypotheses. Study 2 also examined the effects of academic workload, academic time pressure, sensitivity to rewards, and sensitivity to quality on ChatGPT usage. Study 2 further examined the effects of ChatGPT usage on students’ levels of procrastination, memory loss, and academic performance. Study 1 provided evidence for the validity and reliability of the ChatGPT usage scale. Furthermore, study 2 revealed that when students faced higher academic workload and time pressure, they were more likely to use ChatGPT. In contrast, students who were sensitive to rewards were less likely to use ChatGPT. Not surprisingly, use of ChatGPT was likely to develop tendencies for procrastination and memory loss and dampen the students’ academic performance. Finally, academic workload, time pressure, and sen",
+  "au": "Muhammad Abbas, Farooq Ahmed Jam, Tariq Iqbal Khan"
+ },
+ {
+  "blocks": [
+   "A_reliance"
+  ],
+  "title": "The role of critical thinking on undergraduates' reliance behaviours on generative AI in problem‐solving",
+  "year": 2025,
+  "doi": "https://doi.org/10.1111/bjet.13613",
+  "venue": "British Journal of Educational Technology",
+  "cites": 191,
+  "lang": "en",
+  "scopus": "Active 1970-2026",
+  "abs": "There is a heightened concern over undergraduate students being over‐reliant on Generative AI and using it recklessly. Reliance behaviours describe the frequencies and ways that people use AI tools for tasks such as problem‐solving, influenced by individual factors such as trust and AI literacy. One way to conceptualise reliance is that reliance behaviours are affected by the extent to which learners consciously evaluate the relative performance of AI and humans, suggesting the potential impacts of critical thinking on reliance. This study, thus, empirically investigates the relationship between critical thinking and reliance behaviours. Critical thinking includes disposition and skills. However, limited empirical studies have investigated how critical thinking influences learners' reliance behaviours when solving problems with Generative AI. Hence, the current study conducted path analyses to investigate how critical thinking is associated with reliance behaviours and how it mediates the effect of individual factors on reliance behaviours. We collected 808 survey responses on critical thinking disposition and skills, reliance behaviours (a self‐developed and validated scale, including reflective use, cautious use, thoughtless use, and collaborative use), trust towards AI, and AI literacy from undergraduates after a problem‐solving task with Generative AI. The results indicate that (1) critical thinking is positively associated with the collaborative, reflective, and cautious",
+  "au": "Chenyu Hou, Gaoxia Zhu, Vidya K. Sudarshan"
+ },
+ {
+  "blocks": [
+   "A_reliance"
+  ],
+  "title": "In GenAI we trust: An investigation of university students’ reliance on and resistance to generative AI in language learning",
+  "year": 2025,
+  "doi": "https://doi.org/10.1186/s41239-025-00547-9",
+  "venue": "International Journal of Educational Technology in Higher Education",
+  "cites": 150,
+  "lang": "en",
+  "scopus": "Active 2016-2026",
+  "abs": "Advances in generative artificial intelligence (GenAI) have the potential to transform learning. As research increasingly calls for transforming the human-GenAI relationship from mere tool use to a collaborative partnership, there remains a notable gap in exploring an important factor influencing this relationship: trust in GenAI, being crucial amidst growing concerns about disuse, misuse, and abuse of GenAI in learner-GenAI interaction primarily via language. This study seeks to address the gap by investigating university students’ trust in GenAI, its related factors of reliance and resistance, and boundary conditions in using GenAI for language learning. The research utilized an explanatory sequential mixed-methods design. In Study 1, a proposed conceptual model within the stimulus-organism-response framework was quantitatively tested through structural equation modeling using a survey. Data were collected from 682 university students who used GenAI in language learning. Study 2 further confirmed the results through 40 qualitative interviews and refined the conceptual model by offering a deeper understanding of the relationships. The findings indicate that trust in GenAI is a significant factor in university students’ use of GenAI for language learning, with its influence on behavioral intention to use mediated through reliance and resistance. Moreover, forms of the five factors are identified: trust in GenAI, reliance, resistance, perceived risk, and actual use. Additional",
+  "au": "Feifei Wang, Nuoen Li, Alan Cheung"
+ },
+ {
+  "blocks": [
+   "A_reliance"
+  ],
+  "title": "Measuring undergraduate students' reliance on Generative AI during problem-solving: Scale development and validation",
+  "year": 2025,
+  "doi": "https://doi.org/10.1016/j.compedu.2025.105329",
+  "venue": "Computers & Education",
+  "cites": 139,
+  "lang": "en",
+  "scopus": "Active 1976-2027",
+  "abs": "",
+  "au": "Chenyu Hou, Gaoxia Zhu, Vidya K. Sudarshan"
+ },
+ {
+  "blocks": [
+   "A_reliance"
+  ],
+  "title": "Self-regulation and overreliance on artificial intelligence: Unpacking a paradox through a mixed-methods study in higher education",
+  "year": 2026,
+  "doi": "https://doi.org/10.1016/j.chb.2026.108985",
+  "venue": "Computers in Human Behavior",
+  "cites": 45,
+  "lang": "en",
+  "scopus": "Active 1985-2027",
+  "abs": "The rapid emergence of generative artificial intelligence (AI) in higher education has raised concerns about students’ overreliance on these tools for academic and personal tasks. Although generative AI can enhance productivity and creativity, excessive use may undermine key learning competences. In this context, self-regulation may function as a crucial protective factor. This study examined the relationship between self-regulation and overreliance on generative AI among university students. The sample consisted of 404 undergraduates (M Age = 20.78, SD = 4.12) enrolled in education-related degrees at the University of the Basque Country. Validated self-report scales measured dimensions of self-regulation and AI overreliance, and mediation analyses were combined with qualitative content analysis of open-ended responses. Results showed that goal setting significantly predicted perseverance, decision-making, and learning from mistakes. A paradoxical pattern emerged: goal setting was positively associated with greater AI overreliance, yet its indirect associations through perseverance and learning from mistakes were negative, suggesting an inverse relationship, indicating that stronger regulatory strategies are linked to lower levels of overdependence. These findings suggest that students who set clear goals tend to report higher initial use of AI tools, while perseverance and reflective learning are associated with patterns that counterbalance excessive reliance. Qualitative an",
+  "au": "Héctor Galindo‐Domínguez, Nahia Delgado, Martín Sainz de la Maza"
+ },
+ {
+  "blocks": [
+   "A_reliance"
+  ],
+  "title": "Hooked on help: Student overreliance on ChatGPT in higher education",
+  "year": 2025,
+  "doi": "https://doi.org/10.1177/20438869251397953",
+  "venue": "Journal of Information Technology Teaching Cases",
+  "cites": 16,
+  "lang": "en",
+  "scopus": "Active 2014-2026",
+  "abs": "This case study examines the phenomenon of university students’ dependence on ChatGPT, an AI-based language model widely used for academic tasks. Based on qualitative research involving 40 semi-structured interviews with students aged 18 to 25, the narrative centers on Lina, a composite character representing common experiences and challenges. Initially embraced as a productivity tool, ChatGPT gradually became integral to Lina’s academic routine, enhancing efficiency but eventually fostering cognitive reliance that impaired her critical thinking, creativity, and academic confidence. The case highlights the psychological impact of this dependence, including anxiety during AI unavailability, and the tension between AI-assisted work and authentic student voice, as reflected in faculty feedback. This study underscores the need for higher education institutions to develop policies and pedagogical strategies that balance AI integration with fostering academic integrity, student autonomy, and responsible technology use.",
+  "au": "Zeineb Farhat"
+ },
+ {
+  "blocks": [
+   "A_reliance"
+  ],
+  "title": "Uncovering adoption personas for generative AI in higher education: a clustering-based segmentation approach",
+  "year": 2026,
+  "doi": "https://doi.org/10.1186/s41239-026-00583-z",
+  "venue": "International Journal of Educational Technology in Higher Education",
+  "cites": 10,
+  "lang": "en",
+  "scopus": "Active 2016-2026",
+  "abs": "The growing integration of Generative Artificial Intelligence (GenAI) in higher education has prompted critical questions about how diverse users perceive, interact with and adopt these technologies. This study investigates adoption personas for AI-powered chatbots by applying a person-centered approach to uncover latent user segments, moving beyond traditional variable-centered models. Using a validated dataset comprising 192 observations from multiple disciplines, the research leverages unsupervised machine learning techniques, specifically hierarchical clustering followed by k-means, to identify meaningful user subgroups based on perceptual, experiential, contextual, and demographic indicators. Data preparation involved computing composite scores for each validated construct, followed by standardization to ensure comparability across variables. Cluster validity was assessed using internal validation indices (Silhouette Score, Calinski-Harabasz Index, and Davies-Bouldin Index), with a four-cluster solution emerging as optimal. The resulting personas were labeled based on attitudinal traits and further profiled using demographic and contextual characteristics such as role, tech-savviness, study field, gender, age, and education level. The identified clusters, Cautious Achievers, Skeptical Utilitarians, Disengaged Doubters, and Engaged Enthusiasts, reflect diverse configurations of trust, usefulness, efficiency, ethical comfort, and satisfaction with AI chatbots. These person",
+  "au": "Afef Saihi, Vian Ahmed"
+ },
+ {
+  "blocks": [
+   "A_reliance"
+  ],
+  "title": "Academic AI overreliance scale: development and preliminary psychometric validation in health sciences university students",
+  "year": 2026,
+  "doi": "https://doi.org/10.3389/fdgth.2026.1882677",
+  "venue": "Frontiers in Digital Health",
+  "cites": 8,
+  "lang": "en",
+  "scopus": "Active 2019-2026",
+  "abs": "Introduction: The rapid integration of generative artificial intelligence (AI) into higher education has raised growing concerns regarding its potential impact on academic autonomy, self-regulated learning, and cognitive functioning. However, limited attention has been given to the progressive delegation of academic cognitive and self-regulatory processes to intelligent systems. This study aimed to develop and examine the initial psychometric properties of the Academic AI Overreliance Scale among health sciences university students. Methods: Two independent studies were conducted in Ecuador. In Study 1, an Exploratory Factor Analysis (EFA) was performed with 437 university students to identify the underlying structure of an initial 24-item pool. In Study 2, a Confirmatory Factor Analysis (CFA) was conducted with an independent sample of 437 university students to evaluate the factorial validity, measurement invariance, and internal consistency of the refined 22-item version. Results: Study 1 supported a two-factor solution composed of Emotional-Dysregulated Reliance and Cognitive Reliance. Study 2 confirmed the correlated two-factor model, showing excellent fit indices (CFI = 0.994, TLI = 0.994, RMSEA = 0.066, SRMR = 0.056) and strict invariance across sex groups. Internal consistency was adequate for both Emotional-Dysregulated Reliance (α = 0.94, ω = 0.94) and Cognitive Reliance (α = 0.88, ω = 0.88). Discussion: The findings suggest that Academic AI Overreliance may represe",
+  "au": "Daniel Oleas, Jose A. Rodas, David Alarcon"
+ },
+ {
+  "blocks": [
+   "A_reliance"
+  ],
+  "title": "Problematic reliance on generative AI among university students: an I-PACE-informed PLS-SEM and fsQCA study",
+  "year": 2026,
+  "doi": "https://doi.org/10.3389/fpsyg.2026.1946110",
+  "venue": "Frontiers in Psychology",
+  "cites": 1,
+  "lang": "en",
+  "scopus": "Active 2010-2026",
+  "abs": "Generative AI has become increasingly embedded in university students' academic learning, offering immediate feedback, content generation, and problem-solving support. Alongside these benefits, repeated reliance has raised concerns about problematic dependence on AI-mediated academic support. Drawing on an I-PACE-informed framework, this cross-sectional study examined psychological and academic factors associated with learning-related problematic reliance on generative AI, defined as a non-clinical, self-reported pattern rather than a clinical diagnosis. Data were obtained from a non-probability online sample of 242 university students who had used generative AI for learning-related purposes. Partial least squares structural equation modeling (PLS-SEM) was used to examine associations among positive affect, generative-AI use self-efficacy, need for cognition, perceived usefulness, cognitive absorption, AI-based mood regulation, academic stress, and problematic reliance on generative AI. Fuzzy-set qualitative comparative analysis (fsQCA) was further used to identify configurations associated with high problematic-reliance membership and its set-theoretic complement. The PLS-SEM results showed that perceived usefulness, cognitive absorption, and academic stress were positively associated with problematic reliance on generative AI, whereas positive affect and AI-based mood regulation did not show significant direct associations. The fsQCA results indicated that no single conditi",
+  "au": "Guoqing Liu, Caisang Hou"
+ },
+ {
+  "blocks": [
+   "A_reliance"
+  ],
+  "title": "Latent profiles of instrumental and relational generative AI engagement among university students",
+  "year": 2026,
+  "doi": "https://doi.org/10.1038/s41598-026-64785-1",
+  "venue": "Scientific Reports",
+  "cites": 1,
+  "lang": "en",
+  "scopus": "Active 2011-2026",
+  "abs": "This study examines how university students engage with generative AI (GenAI) across instrumental and relational domains using two independent, domain-specific exploratory surveys of Chinese university students (Study 1: N = 517; Study 2: N = 508). Study 1 assessed instrumental indicators, including agency, delegation/offloading, trust/adoption, and perceived gains, whereas Study 2 assessed relational indicators, including anthropomorphism, emotional safety/control, disclosure/reliance, and displacement/withdrawal. Latent profile analysis identified two profiles in each study. In Study 1, “Augmented Users” showed higher endorsement of agency, trust, gains, and delegation than “Limited Users.” In Study 2, “Attached Users” showed higher endorsement of anthropomorphism, emotional safety, disclosure, and displacement/withdrawal than “Uninvolved Users,” and also reported higher loneliness and slightly lower social satisfaction. Because the two studies used independent samples and different indicators, the findings should be interpreted as separate domain-specific profile analyses rather than a direct test of a unified person-level typology. The study provides exploratory person-centered evidence for differentiating instrumental and relational patterns of GenAI engagement in higher education.",
+  "au": "XiaCheng Song, Lu Sun, Huafeng Qu"
+ },
+ {
+  "blocks": [
+   "I_behaviour"
+  ],
+  "title": "Medical students’ detection of errors in AI-generated anatomical content: associations with cognitive reflection and verification behavior",
+  "year": 2026,
+  "doi": "https://doi.org/10.1186/s12909-026-10808-4",
+  "venue": "BMC Medical Education",
+  "cites": 0,
+  "lang": "en",
+  "scopus": "Active 2001-2026",
+  "abs": "The integration of generative artificial intelligence (AI) systems into medical education carries the risk that persuasive yet inaccurate information may be accepted without critical evaluation. This study aimed to examine the relationships between medical students’ general trust in AI, their subjective appraisal of the reliability of AI-generated outputs, analytical thinking skills, information verification behaviors, and their overall anatomical classification accuracy when evaluating AI-generated anatomical content. This cross-sectional observational study included 82 s-year medical students. Analytical thinking levels were assessed using the Cognitive Reflection Test (CRT), and general reliability perceptions toward AI were evaluated using an 8-item AI Reliability Perception Scale, whose internal consistency was assessed in the present sample. Students were presented with a 10-statement text described as generated by an AI assistant and containing deliberately embedded anatomical errors in 40% of the statements. Without prior information about the presence of errors, students evaluated each statement as true or false. Overall anatomical classification accuracy was scored according to an expert-determined answer key. Self-reported verification and questioning tendencies were assessed using a 3-item rubric based on the lateral reading approach. Data were analyzed using multivariable linear regression to examine associations between the study variables and overall anatomical",
+  "au": "Gamze Taşkın Şenol, Ece Zeliha Büyükuysal, Oya Kalaycıoğlu"
+ },
+ {
+  "blocks": [
+   "A_reliance"
+  ],
+  "title": "Comfort, frequency, and skill impact: Mapping generative AI adoption quality among Japanese university students",
+  "year": 2026,
+  "doi": "https://doi.org/10.29140/jaltcall.2026.104772",
+  "venue": "The JALT CALL Journal",
+  "cites": 0,
+  "lang": "en",
+  "scopus": "Active 2015-2026",
+  "abs": "Generative AI adoption among university students is becoming routine, yet research still asks whether students adopt AI rather than how they experience adoption once use is normalized. This study surveyed 137 Japanese university students in proficiency-stratified Business English courses, examining usage frequency, comfort, and perceived skill impact. A compound item measured comfort: using AI without feeling it was cheating or harming learning. Cross-tabulating these three dimensions produced a comfort-adoption matrix and five mutually exclusive descriptive groups. Over 90% used AI at least several times per week, and 82.5% reported increased use over the previous year. The odds of reporting discomfort were 4.02 times as high among daily-or-more users as among weekly users (Fisher’s exact test, 95% CI [1.08, 14.93], p = .032). Thirteen students (9.5%) combined daily-or-more use with discomfort, and 22 (16.1%) met at least one author-defined indicator of concern: that pattern or self-reported skill reduction at any frequency. Proficiency levels showed no consistent gradient. The matrix shows differences that frequency counts conceal: students with similar usage reported different comfort and perceived skill impact. For CALL educators, the findings support monitoring integrity-related unease and perceived learning harm alongside usage and providing explicit course-level guidance on acceptable AI use.",
+  "au": "Nate Olson"
+ },
+ {
+  "blocks": [
+   "A_reliance"
+  ],
+  "title": "The effects of over-reliance on AI dialogue systems on students' cognitive abilities: a systematic review",
+  "year": 2024,
+  "doi": "https://doi.org/10.1186/s40561-024-00316-7",
+  "venue": "Smart Learning Environments",
+  "cites": 3411,
+  "lang": "en",
+  "scopus": "Active 2020-2026; 2014-2018",
+  "abs": "The growing integration of artificial intelligence (AI) dialogue systems within educational and research settings highlights the importance of learning aids. Despite examination of the ethical concerns associated with these technologies, there is a noticeable gap in investigations on how these ethical issues of AI contribute to students’ over-reliance on AI dialogue systems, and how such over-reliance affects students’ cognitive abilities. Overreliance on AI occurs when users accept AI-generated recommendations without question, leading to errors in task performance in the context of decision-making. This typically arises when individuals struggle to assess the reliability of AI or how much trust to place in its suggestions. This systematic review investigates how students’ over-reliance on AI dialogue systems, particularly those embedded with generative models for academic research and learning, affects their critical cognitive capabilities including decision-making, critical thinking, and analytical reasoning. By using the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines, our systematic review evaluated a body of literature addressing the contributing factors and effects of such over-reliance within educational and research contexts. The comprehensive literature review spanned 14 articles retrieved from four distinguished databases: ProQuest, IEEE Xplore, ScienceDirect, and Web of Science. Our findings indicate that over-reliance stemmi",
+  "au": "Chunpeng Zhai, Santoso Wibowo, Lily D. Li"
+ },
+ {
+  "blocks": [
+   "I_behaviour"
+  ],
+  "title": "Not all cognitive offloading is equal: distinguishing dependent and autonomous offloading to generative AI",
+  "year": 2026,
+  "doi": "https://doi.org/10.3389/fpsyg.2026.1878629",
+  "venue": "Frontiers in Psychology",
+  "cites": 79,
+  "lang": "en",
+  "scopus": "Active 2010-2026",
+  "abs": "Generative AI tools such as ChatGPT now perform core cognitive operations-reasoning, synthesis, evaluation, and creative generation-on users' behalf, raising urgent questions for educational psychology about how AI use relates to cognitive development. Yet research on cognitive offloading has largely treated AI use as a unidimensional phenomenon, obscuring a theoretically consequential distinction: whether AI substitutes for the user's own thinking or scaffolds it. Drawing on the autonomous-dependent help typology and self-determination theory, the present study introduces and examines a distinction between dependent cognitive offloading (delegating core thinking to AI) and autonomous cognitive offloading (using AI as a scaffold while retaining cognitive agency). In a three-wave time-lagged survey study (N = 589 university students and early-career knowledge workers), we tested a dual-pathway model linking the two offloading modes to four perceived downstream cognitive outcomes-autonomous capability, creativity, deep processing, and independent judgment-through cognitive agency transfer and intrinsic motivation. Dependent offloading was positively associated with cognitive agency transfer and negatively associated with intrinsic motivation, which in turn were linked to poorer perceived outcomes. Autonomous offloading was positively associated with intrinsic motivation and more favorable perceived outcomes. Metacognitive monitoring attenuated the link between dependent offload",
+  "au": "Qiuhan Zhu, Xiangnan Li, Yiang Dong"
+ },
+ {
+  "blocks": [
+   "I_behaviour"
+  ],
+  "title": "Students’ Trust in AI and Their Verification Strategies: A Case Study at Camilo José Cela University",
+  "year": 2025,
+  "doi": "https://doi.org/10.3390/educsci15101307",
+  "venue": "Education Sciences",
+  "cites": 64,
+  "lang": "en",
+  "scopus": "Active 2011-2026",
+  "abs": "Trust plays a pivotal role in individuals’ interactions with technological systems, and those incorporating artificial intelligence present significantly greater challenges than traditional systems. The current landscape of higher education is increasingly shaped by the integration of AI assistants into students’ classroom experiences. Their appropriate use is closely tied to the level of trust placed in these tools, as well as the strategies adopted to critically assess the accuracy of AI-generated content. However, scholarly attention to this dimension remains limited. To explore these dynamics, this study applied the POTDAI evaluation framework to a sample of 132 engineering and social sciences students at Camilo José Cela University in Madrid, Spain. The findings reveal a general lack of trust in AI assistants despite their extensive use, common reliance on inadequate verification methods, and a notable skepticism regarding professors’ ability to detect AI-related errors. Additionally, students demonstrated a concerning misperception of the capabilities of different AI models, often favoring less advanced or less appropriate tools. These results underscore the urgent need to establish a reliable verification protocol accessible to both students and faculty, and to further investigate the reasons why students opt for limited tools over the more powerful alternatives made available to them.",
+  "au": "David Martín-Moncunill, Daniel Alonso Martínez"
+ },
+ {
+  "blocks": [
+   "I_behaviour"
+  ],
+  "title": "University students’ overreliance on generative AI feedback in the learning process: the effects of perceived cognitive load, cognitive offloading, and metacognitive monitoring",
+  "year": 2026,
+  "doi": "https://doi.org/10.3389/fpsyg.2026.1998976",
+  "venue": "Frontiers in Psychology",
+  "cites": 6,
+  "lang": "en",
+  "scopus": "Active 2010-2026",
+  "abs": "Generative artificial intelligence (GAI) has introduced an important question in education, when AI provides immediate and reliable feedback, do students use it as a learning support tool or gradually rely on it as a substitute for their own cognitive efforts? Drawing on Cognitive Load Theory, Cognitive Offloading Theory, and Metacognitive Monitoring Theory, this study develops a theoretical model to explain the formation process of undergraduate students' overreliance on GAI feedback. Specifically, this study examines the relationships among perceived cognitive load, cognitive offloading, and overreliance on GAI feedback, while further exploring how metacognitive monitoring levels shape this process. A questionnaire survey was conducted among 600 undergraduate students, and structural equation modeling was performed using AMOS 31.0. The results showed that perceived cognitive load significantly and positively predicted cognitive offloading, which further contributed to students' overreliance on GAI feedback. Meanwhile, perceived cognitive load also directly predicted overreliance on GAI feedback. Bootstrap analysis further confirmed that cognitive offloading mediated the relationship between perceived cognitive load and overreliance on GAI feedback. In addition, this study established separate structural equation models for students with different levels of metacognitive monitoring and found distinct patterns in the formation of GAI feedback overreliance. Specifically, stude",
+  "au": "Yuanyuan Guo, Peng Dong"
+ },
+ {
+  "blocks": [
+   "G_oman",
+   "I_behaviour"
+  ],
+  "title": "From Blind Trust to Critical Inquiry: Epistemic Beliefs and Student Engagement with ChatGPT in Higher Education",
+  "year": 2026,
+  "doi": "https://doi.org/10.17576/jkukm-2026-38(1)-01",
+  "venue": "Jurnal Kejuruteraan",
+  "cites": 30,
+  "lang": "en",
+  "scopus": "Active 2021-2026",
+  "abs": "Generative AI tools like ChatGPT are rapidly reshaping how students access and engage with knowledge. While these technologies can support learning, their influence depends heavily on students’ epistemic beliefs—their views about the nature, source, and justification of knowledge. Research has shown that epistemic orientations shape whether learners critically interrogate or passively accept information, yet little is known about how this plays out in AI-mediated contexts, particularly in higher education settings outside the West. This study addresses that gap by examining how undergraduate students in Oman engage with ChatGPT through the lens of Hofer and Pintrich’s (1997) epistemic belief framework. Using a qualitative interpretive approach, semi-structured interviews were conducted with thirteen undergraduate students from diverse disciplines to explore how their epistemic beliefs influenced their interactions with ChatGPT. The thematic analysis revealed four engagement patterns: Naïve Believers, Over-Reliant Users, Strategic Skeptics, and Critical Evaluators. These patterns reflect not only individual beliefs but also cultural norms, educational experiences, and workload pressures. The findings advance AI–epistemic beliefs scholarship by showing how cultural context and academic conditions shape trust, verification, and reasoning with AI outputs. The study argues for embedding AI literacy into curricula through strategies such as argumentation-based learning, claim–evide",
+  "au": "Irfan Ahmed Rind, Jahanghir Bhatti, Kalaivani Chellappan"
+ },
+ {
+  "blocks": [
+   "H_awareness"
+  ],
+  "title": "Development and validation of a scale for dependence on artificial intelligence in university students",
+  "year": 2024,
+  "doi": "https://doi.org/10.3389/feduc.2024.1323898",
+  "venue": "Frontiers in Education",
+  "cites": 310,
+  "lang": "en",
+  "scopus": "Active 2016-2026",
+  "abs": "Background Artificial Intelligence (AI) has permeated various aspects of daily life, including education, specifically within higher education settings. These AI technologies have transformed pedagogy and learning, enabling a more personalized approach. However, ethical and practical concerns have also emerged, including the potential decline in cognitive skills and student motivation due to excessive reliance on AI. Objective To develop and validate a Scale for Dependence on Artificial Intelligence (DIA). Methods An Exploratory Factor Analysis (EFA) was used to identify the underlying structure of the DIA scale, followed by a Confirmatory Factor Analysis (CFA) to assess and confirm this structure. In addition, the scale’s invariance based on participants’ gender was evaluated. Results A total of 528 university students aged between 18 and 37 years (M = 20.31, SD = 3.8) participated. The EFA revealed a unifactorial structure for the scale, which was subsequently confirmed by the CFA. Invariance analyses showed that the scale is applicable and consistent for both men and women. Conclusion The DAI scale emerges as a robust and reliable tool for measuring university students’ dependence on AI. Its gender invariance makes it applicable in diverse population studies. In the age of digitalization, it is essential to understand the dynamics between humans and AI to navigate wisely and ensure a beneficial coexistence.",
+  "au": "Wilter C. Morales-García, Liset Z. Sairitupa-Sanchez, Sandra B. Morales-García"
+ },
+ {
+  "title": "When Greater Frequency Is Not Better: Patterns of Generative AI Use in Higher Education",
+  "year": 2026,
+  "doi": "https://doi.org/10.31992/0869-3617-2026-35-6-127-148",
+  "venue": "Высшее образование в России",
+  "cites": 1,
+  "scopus": "Active 2018-2026",
+  "abs": "The article examines the relationship between the use of generative artificial intelligence in learning and several AI-related characteristics of students at Russian universities. The study is based on the assumption that the frequency of AI use should not be treated as a direct indicator of AI literacy or competence in working with generative systems. Four characteristics are considered separately: functional reliance on AI in decision-making, anthropomorphization of AI, ethical sensitivity to its use, and prompting skill assessed through a performance-based task. The empirical analysis draws on data from 1,647 thirdand fourth-year undergraduate students from 10 Russian universities, representing STEM, humanities, and social science fields. The results show that the overall frequency of generative AI use is positively associated with functional reliance on AI and anthropomorphization, but is not significantly related to ethical sensitivity or prompting skill after adjustment for multiple comparisons. The use of AI for preparing course papers and project work is associated with both functional reliance on AI and anthropomorphization. More instrumental scenarios, including programming and searching for learning materials, are associated with lower levels of anthropomorphization. Ethical sensitivity is more strongly related to field of study: students in the humanities and social sciences demonstrate higher levels of ethical concern than students in STEM fields. No robust predictors of prompting skill were identified in the final model. The findings suggest that the frequency of generative AI use cannot serve as a sufficient indicator of students’ AI literacy. The article argues for a more differentiated approach to teaching, assessment, and institutional regulation of AI use in higher education.",
+  "au": "Ksenia Tarasova, Талов Даниил Павлович, Иванова Алина Евгеньевна"
+ },
+ {
+  "title": "The GenAI divide among university students: A call for action",
+  "year": 2025,
+  "doi": "https://doi.org/10.1016/j.iheduc.2025.101036",
+  "venue": "The Internet and Higher Education",
+  "cites": 130,
+  "scopus": "Active 1998-2027",
+  "abs": "The rapid pace of technological change with generative artificial intelligence is accelerating much faster than our capacity to understand and regulate it. Higher education institutions have been firmly focused on the impacts of this innovation on academic integrity while grappling with unknown longer-term impacts on students' academic study and future work. This mixed method study aims to capture student perspectives on their self-reported understanding of GenAI and intentions to use GenAI for their academic study during the critical diffusion stage and policy vacuum. Through a survey with 194 university students, the study explored student's understanding, knowledge, experience and intended use of GenAI tools to support their academic study. The paper presents three distinct student profiles established through cluster analysis of measures of digital and AI literacy, which are then explored in-depth through presentation of qualitative items. Notably, the cluster profiles demonstrate variation across the profiles of novice, cautious and enthusiastic users and patterns related to their knowledge of ChatGPT and intended uses. The paper draws on digital divide empirical literature and explores the potential to repeat digital divides among groups of students based on their access, capabilities, and capacity to leverage these for educational advantage. We propose that building upon a vast existing body of educational research about digital literacy inequalities offers rich insights into the current problems facing education institutions, specifically, what role do universities play in supporting students to understand and harness GenAI, now and in their futures.",
+  "au": "Karley Beckman, Tiffani Apps, Sarah Katherine Howard"
+ },
+ {
+  "title": "The illusion of cognitive independence in the age of generative AI: unpacking GenAI literacy and learner profiles",
+  "year": 2026,
+  "doi": "https://doi.org/10.3389/feduc.2026.1861548",
+  "venue": "Frontiers in Education",
+  "cites": 2,
+  "scopus": "Active 2016-2026",
+  "abs": "Introduction With the growing integration of generative artificial intelligence (GenAI) into higher education, research attention must shift from the frequency of tool use to how these tools are used by learners. This study examines how GenAI literacy is related to learners' patterns of GenAI use and cognitive engagement during GenAI interactions. Methods Drawing on questionnaire data from a large, diverse international sample of academic learners (N = 848), hierarchical multiple regression analyses were conducted to examine the relationships between dimensions of GenAI literacy and actual usage behaviors. Cluster analysis was then used to identify learner profiles based on patterns of GenAI use, literacy, monitoring, and reliance. Results The findings indicate a dual role for critical-ethical awareness, a dimension of GenAI literacy that is associated with both monitoring GenAI outputs and using GenAI as a cognitive shortcut. Cluster analysis identified three learner profiles: Engaged and Literate users, who integrate monitoring and reliance; Uncritical Reliant users, who show high reliance but limited monitoring; and Skeptical Minimal users, who have low GenAI use but high reliance when they do engage. These patterns point to an “illusion of cognitive independence,” in which learners report high levels of independent thinking while engaging in cognitive offloading by relying on GenAI outputs without sufficient monitoring, particularly among Uncritical Reliant users. Discussion Collectively, these findings suggest that GenAI literacy does not necessarily reduce reliance on GenAI but instead shapes how learners combine monitoring with reliance. Conceptually, this positions GenAI literacy as a regulatory mechanism of human–AI interaction, extending self-regulated learning to contexts in which cognitive processes are distributed between learners and systems. These results highlight the importance of developing GenAI literacy as a practice of reflective and regulated use rather than focusing solely on increasing technology adoption.",
+  "au": "Meital Amzalag, Rina Zviel-Girshin, Dizza Beimel"
+ },
+ {
+  "title": "Knowing Is Not Enough",
+  "year": 2017,
+  "doi": "https://doi.org/10.1080/09672559.2017.1286365",
+  "venue": "International Journal of Philosophical Studies",
+  "cites": 2,
+  "scopus": "Active 1993-2026",
+  "abs": "I consider the rule of assertion according to which knowledge is sufficient for epistemically proper assertion. I examine a counterexample to this rule recently proposed by Jennifer Lackey. I present three responses to this counterexample. The first two, I argue, highlight some flaws in the counterexample. But the third response fails. The lessons I draw from examining these three responses allow me to propose two counterexamples to the sufficiency rule that are similar to Lackey’s but avoid its problems.",
+  "au": "Martin Montminy"
+ },
+ {
+  "title": "From awareness to action: exploring the parallel mediating roles of ethical cognition and critical evaluation in responsible AI use among university students",
+  "year": 2026,
+  "doi": "https://doi.org/10.1080/10494820.2026.2641760",
+  "venue": "Interactive Learning Environments",
+  "cites": 1,
+  "scopus": "Active 2004-2026; 1992-1994; 1990",
+  "abs": "Despite the widespread adoption of generative artificial intelligence (GenAI) among university students, a persistent gap remains between awareness of AI capabilities and risks and the actual practice of responsible use. This study examined potential cognitive mechanisms underlying this gap using a parallel partial mediation model, with AI awareness as the predictor, ethical cognition and critical evaluation as mediators, and responsible AI use as the outcome. Cross-sectional survey data from 459 Chinese undergraduates at a public university were analysed using covariance-based structural equation modeling. Results indicate that AI awareness was positively associated with responsible AI use both directly and indirectly through two pathways. Ethical cognition and critical evaluation partially mediated this relationship, jointly accounting for 37.1% of the total effect. Critical evaluation showed a stronger indirect effect and was the strongest predictor of responsible AI use in the model. The model explained 43.3% of the variance in responsible AI use. These findings suggest that, alongside ethical reasoning, analytical competence may play a key role in translating AI awareness into responsible practice.",
+  "au": "Puyan Jin"
+ },
+ {
+  "title": "AI Literacy and Scenario-based Ethical Judgment About Generative AI Among Undergraduate Students",
+  "year": 2026,
+  "doi": "https://doi.org/10.1007/s10805-026-09757-w",
+  "venue": "Journal of Academic Ethics",
+  "cites": 14,
+  "scopus": "Active 2005-2026; 2003",
+  "abs": "Generative artificial intelligence (GenAI) is increasingly embedded in higher education, shaping how students learn and obtain knowledge. Although AI education is expanding, limited empirical research has examined how undergraduate students exercise ethical judgment about using GenAI in academic situations, particularly in relation to their AI literacy. This study examined undergraduate students’ ethical judgment regarding GenAI use in educational contexts and its relationship to AI literacy and student demographics. A cross-sectional survey was conducted with a convenience sample (n = 531) recruited through two psychology courses at one public Midwestern university. The survey included demographics, six GenAI ethical scenarios, and the Generative AI Literacy Assessment Test (GLAT). Participants generally demonstrated high agreement when classifying the six predesignated scenarios, distinguishing GenAI use that supported learning from use that substituted AI-generated content for original academic work. 57.6% of students correctly classified all six scenarios, indicating a pronounced ceiling effect, with uncertainty greatest when AI-generated content was minimally modified before submission. AI literacy demonstrated a small positive association with classification accuracy, Spearman’s ρ = 0.234, p < .001, and emerged as a significant predictor across the six scenarios. In the adjusted binomial model, each additional correct response on the objective AI literacy measure was associated with a 13.9% increase in the modeled odds of correctly classifying an ethical scenario. By focusing on applied ethical judgment in academic scenarios, this study highlights the need to prospectively evaluate how AI literacy instruction and ethics education may support undergraduate students’ preparation for future professional practice.",
+  "au": "Janet Marie Reed, Richard E. Ferdig, Tracy M. Dodson"
+ },
+ {
+  "title": "Artificial Intelligence Literacy and the Responsible Use of Generative AI Among University Students in Peru: The Mediating Role of Self-Regulated Learning and the Moderating Effect of Technostress",
+  "year": 2026,
+  "doi": "https://doi.org/10.3390/ejihpe16090143",
+  "venue": "European Journal of Investigation in Health Psychology and Education",
+  "cites": 8,
+  "scopus": "Active 2011-2026",
+  "abs": "University students' adoption of generative artificial intelligence has become nearly universal, yet institutional guidance has not kept pace, leaving responsible use dependent on students' own self-regulation. Drawing on social cognitive theory, this study examined whether self-regulated learning accounts for the association between AI literacy and self-reported responsible use of generative AI, and how technostress relates to that association. A cross-sectional survey of 820 Peruvian undergraduates from public and private universities was analyzed using covariance-based structural equation modeling; a two-stage moderated mediation model with latent interactions was estimated using latent moderated structural equations. Measurement invariance held across gender and university type, and the available diagnostics did not indicate a dominant common-method factor. AI literacy predicted self-regulated learning (β = 0.626) and responsible use (β = 0.243), and self-regulated learning predicted responsible use (β = 0.445). The indirect effect was significant, β = 0.278, 95% CI [0.226, 0.337], accounting for 53.4% of the total effect. Technostress showed no significant moderation of the first stage or the direct path, but the second-stage path was significantly weaker at higher levels of technostress (b2 = -0.211, p < 0.001): the conditional indirect effect was 0.344 at low and 0.111 at high technostress and was not statistically distinguishable from zero above the estimated region-of-significance boundary of +1.40 SD. Technostress was not associated with weaker self-regulation, but with a weaker association between self-regulation and its behavioural expression. Because the design is cross-sectional, all estimates are reported as associations.",
+  "au": "Sandra Lizzette León Luyo, Heyner Yuliano Márquez Yauri, Christian David Corrales Otazú"
+ },
+ {
+  "blocks": [
+   "C_competence_outcome"
+  ],
+  "title": "Critical thinking in generative AI use: Development and validation of the GAICU scale for university students",
+  "year": 2026,
+  "doi": "https://doi.org/10.1016/j.tsc.2026.102394",
+  "venue": "Thinking Skills and Creativity",
+  "cites": 0,
+  "lang": "en",
+  "scopus": "Active 2006-2027",
+  "abs": "",
+  "au": "Moyan Li, Li Guo"
+ },
+ {
+  "blocks": [
+   "C_competence_outcome"
+  ],
+  "title": "Moral reasoning and responsible academic use of generative AI among Peruvian university students",
+  "year": 2026,
+  "doi": "https://doi.org/10.3389/feduc.2026.1907151",
+  "venue": "Frontiers in Education",
+  "cites": 0,
+  "lang": "en",
+  "scopus": "Active 2016-2026",
+  "abs": "Background The rapid expansion of artificial intelligence tools in higher education demands understanding whether students' moral development is associated with more responsible AI use. Moral development, conceptualized through Kohlberg's stage theory, provides a theoretically grounded framework for examining this relationship, yet few empirical studies have tested it in a Latin American university context. Methods A quantitative, cross-sectional, correlational design was used with a quota sample of 5,487 Peruvian university students recruited through institutional channels. Moral development was assessed using the Defining Issues Test-2 (DIT-2) and responsible AI use was measured with the EURIA-ES, a 24-item self-report scale with evidence of reliability and factorial structure comprising four dimensions: transparency, academic honesty, critical algorithmic awareness, and responsibility in content dissemination. Results Most participants fell in the middle descriptive N2 band (61.4%; N2 mean = 32.14), using descriptive cut points rather than validated Kohlbergian stage diagnoses. EURIA-ES scores were moderate (M = 72.34 out of 120), with academic honesty scoring highest and critical algorithmic awareness lowest. The N2 index showed an important standardized association with EURIA-ES scores (beta = .31). The final model accounted for 23.5% of the variance (R2 = .235), and entering N2 increased explained variance by 9.2 percentage points beyond the sociodemographic block (ΔR2 ",
+  "au": "Robinson Bernardino Almanza Cabe, Angela Aurora Mamani Calizaya, Florencia Beatriz Herrera Córdova"
+ },
+ {
+  "blocks": [
+   "B_digital_literacy_to_AI"
+  ],
+  "title": "Exploring students’ AI literacy and its effects on their AI output quality, self-efficacy, and academic performance",
+  "year": 2025,
+  "doi": "https://doi.org/10.1186/s40561-025-00384-3",
+  "venue": "Smart Learning Environments",
+  "cites": 316,
+  "lang": "en",
+  "scopus": "Active 2020-2026; 2014-2018",
+  "abs": "Artificial intelligence (AI) technologies are advancing swiftly, both in terms of quantity and quality. Students must possess a solid understanding, abilities, and skills to successfully employ them. Therefore, the purpose of this quantitative study is to examine students’ AI literacy, including AI technological understanding, its practical application, critical appraisal, and its effects on students’ AI output quality, self-efficacy, and academic performance. Moreover, this research examines the effects of students’ AI self-efficacy and output quality on their academic achievement. An online survey was used to gather responses from 286 Austrian university students. Structural equation modeling was performed to test the research model. The findings indicate that AI technical understanding and the practical application significantly and positively influenced AI self-efficacy, while AI practical application had a significant and positive influence on both, AI self-efficacy and AI output quality. AI critical appraisal significantly and negatively impacted AI self-efficacy and AI output quality, whereas AI technical understanding, critical appraisal, practical application, self-efficacy, and output quality had an insignificant effect on students’ academic performance. The findings of this study may deepen the understanding of students’ AI literacy, contribute to the literature in this relatively new academic field, and help clarify the contradictory findings on the effects of AI-",
+  "au": "Senad Bećirović, Edda Polz, Isabella Tinkel"
+ },
+ {
+  "blocks": [
+   "B_digital_literacy_to_AI",
+   "C_competence_outcome"
+  ],
+  "title": "AI advocates and cautious critics: How AI attitudes, AI interest, use of AI, and AI literacy build university students' AI self-efficacy",
+  "year": 2024,
+  "doi": "https://doi.org/10.1016/j.caeai.2024.100340",
+  "venue": "Computers and Education: Artificial Intelligence",
+  "cites": 309,
+  "lang": "en",
+  "scopus": "Active 2020-2026",
+  "abs": "This study investigates how cognitive, affective, and behavioral variables related to artificial intelligence (AI) build AI self-efficacy among university students. Based on these variables, we identify three meaningful student groups, which can guide educational initiatives. We recruited 1465 undergraduate and graduate students from the United States, the United Kingdom, and Germany and measured their AI self-efficacy, AI literacy, interest in AI, attitudes towards AI, and AI use. Using a path model, we examine the correlations and paths among these variables. Results reveal that AI usage and positive AI attitudes significantly predict interest in AI, which in turn and together with AI literacy, enhance AI self-efficacy. Moreover, using Gaussian Mixture Models, we identify three groups of students: 'AI Advocates,' 'Cautious Critics,' and 'Pragmatic Observers,' each exhibiting unique patterns of AI-related cognitive, affective, and behavioral traits. Our findings demonstrate the necessity of educational strategies that not only focus on AI literacy but also aim to foster students' AI attitudes, usage, and interest to effectively promote AI self-efficacy. Furthermore, we argue that educators who aim to design inclusive AI educational programs should take into account the distinct needs of different student groups identified in this study.",
+  "au": "Arne Bewersdorff, Marie Hornberger, Claudia Nerdel"
+ },
+ {
+  "blocks": [
+   "B_digital_literacy_to_AI"
+  ],
+  "title": "Improving students' openness to artificial intelligence through risk awareness and digital literacy: Evidence form a developing country",
+  "year": 2024,
+  "doi": "https://doi.org/10.1016/j.ssaho.2024.101168",
+  "venue": "Social Sciences & Humanities Open",
+  "cites": 58,
+  "lang": "en",
+  "scopus": "Active 2019-2026",
+  "abs": "The integration of technology, particularly artificial intelligence (AI) in learning process has the potential to enhance learning efficiency by offering diverse perspectives and quick information access. However, this reliance on AI can lead to overdependence, thereby diminishing the overall learning experience . This study aims to explore student acceptance and risk factors for learning using AI through the Technology Acceptance Model (TAM). This cross-sectional study surveyed 218 accounting students using a structured questionnaire. The internal consistency of latent constructs was verified through Cronbach's alpha, followed by exploratory factor analysis to ensure the unidimensionality of these constructs. The theoretical framework was tested using Partial Least Squares - Structural Equation Modeling (PLS-SEM). The result suggests that students with higher self-confidence demonstrate greater enthusiasm for learning AI, while digital literacy significantly influences the perceived ease of use. While accessibility is not prioritized, functionality and information accuracy are deemed more critical. The research model posits that perceived usefulness, perceived ease of use, self-efficacy, digital literacy, and perceived risk impact student acceptance of AI. Perceived usefulness and self-efficacy positively influence student acceptance, while perceived risk has a negative impact. Furthermore, it emphasizes the importance of increasing basic technological literacy among student",
+  "au": "Ayatulloh Michael Musyaffi, Maulana Amirul Adha, Hasan Mukhibad"
+ },
+ {
+  "blocks": [
+   "B_digital_literacy_to_AI"
+  ],
+  "title": "What shapes students’ AI literacy? Investigating digital competence, student background, and GenAI use in higher education",
+  "year": 2025,
+  "doi": "https://doi.org/10.1007/s10639-025-13832-x",
+  "venue": "Education and Information Technologies",
+  "cites": 41,
+  "lang": "en",
+  "scopus": "Active 2005-2027; 1996-2002",
+  "abs": "",
+  "au": "Aizhan Shomotova, Areej ElSayary, Salwa Habib Husain"
+ },
+ {
+  "blocks": [
+   "B_digital_literacy_to_AI"
+  ],
+  "title": "Privacy awareness in generative AI: the case of ChatGPT",
+  "year": 2025,
+  "doi": "https://doi.org/10.1108/itse-01-2025-0009",
+  "venue": "Interactive Technology and Smart Education",
+  "cites": 16,
+  "lang": "en",
+  "scopus": "Active 2004-2026",
+  "abs": "Purpose Generative AI, like ChatGPT, uses large language models that process human language and learn from patterns identified in large data sets. Despite the great benefits offered by ChatGPT, its privacy risks cannot be ignored. The aim of this study is twofold. First, empirically examine awareness of the different dimensions of ChatGPT’s privacy policy, namely, data collection, data usage, data disclosure and privacy-enhancing features. Second, investigate the impact of users’ awareness of the dimensions of ChatGPT’s privacy policy on their continuous usage intention directly or indirectly through the mediating role of privacy risks and privacy concerns. Design/methodology/approach Data were collected from university students through an online questionnaire and analysed using both SPSS 24.0 and AMOS 29.0. Findings The results of analysing 300 responses from ChatGPT users show that while users are aware of the various data practices associated with ChatGPT, the dimensions of the privacy policy have varying effects on continuous usage intention. Originality/value Although the current literature highlighted the privacy challenges of ChatGPT, existing studies are mainly descriptive and lack empirical investigation of privacy. This research addressed this gap in the literature and empirically examined the impact of the awareness of the dimensions of OpenAI’s privacy policy on users’ continuous intention to use ChatGPT directly or indirectly through the mediating role of privacy",
+  "au": "Laila Dahabiyeh, Nashrawan Taha, Mujahed Thneibat"
+ },
+ {
+  "blocks": [
+   "B_digital_literacy_to_AI"
+  ],
+  "title": "Digital Literacy as a Predictor of AI Literacy: A Gender Paradox and a Knowledge–Belief Gap",
+  "year": 2026,
+  "doi": "https://doi.org/10.17275/per.26.86.13.6",
+  "venue": "Participatory Educational Research",
+  "cites": 0,
+  "lang": "en",
+  "scopus": "Active 2019-2026",
+  "abs": "This study investigates the relationship between university students’ digital literacy and artificial intelligence (AI) literacy. Participants were 770 undergraduate students (227 male, 543 female; Mage = 21.27, SD = 2.75) recruited through online convenience and snowball sampling, with recruitment centered at Karamanoğlu Mehmetbey University (Karaman, Türkiye), representing more than 120 academic programs. Data were collected with the Turkish forms of Ng’s (2012) Digital Literacy Scale (α = .931) and Wang et al.’s (2022) AI Literacy Scale (α = .803). Three findings stand out. First, digital literacy and AI literacy were strongly and positively related (r = .596, p < .001). A three-step hierarchical regression analysis identified digital literacy as the only significant predictor of AI literacy (β = .599, p < .001), explaining 35.5% of the variance (R² = .355, F(1, 768) = 422.57, p < .001); adding gender and age (ΔR² = .002) and internet use frequency (ΔR² = .000) did not significantly improve the model. Second, a small gender difference favoring men emerged in digital literacy (Cohen’s d = 0.201) but not in AI literacy (d = 0.031), a pattern we describe as a gender paradox. Third, although 85.1% of participants believed in AI’s future impact, only 22.7% rated their own AI knowledge as sufficient—a knowledge–belief gap. Self-rated AI knowledge, but not belief, differed significantly by gender (χ² = 11.05, p = .004; Cramér’s V = .120). Implications for digital and AI literacy ",
+  "au": "Mehmet Cabir Akkoyunlu, Oğuz Onat, Yasemin Bertiz"
+ },
+ {
+  "blocks": [
+   "B_digital_literacy_to_AI"
+  ],
+  "title": "A Multidimensional Analysis of AI Literacy Determinants: External Resources, Digital Skills, and Psychological Profile Among University Students",
+  "year": 2026,
+  "doi": "https://doi.org/10.3390/bs16081448",
+  "venue": "Behavioral Sciences",
+  "cites": 0,
+  "lang": "en",
+  "scopus": "Active 2011-2026",
+  "abs": "External resources, digital competence, and psychological characteristics have each been linked to Artificial Intelligence (AI) literacy, but almost always in isolation, so the unique contribution of any one domain remains unknown. Grounded in social cognitive theory, this study models all three domains jointly. Data were collected from 303 undergraduates at a liberal arts university in Hong Kong and analysed using hierarchical multiple regression. Perceived resources and perceived teacher support explained 29% of the variance in AI literacy; prior digital competence added a further 3%; and personal innovativeness, technology anxiety, and growth mindset in technology added a further 6%, with all three being significant in the final model (total R2 = 0.39). The external predictors remained significant throughout but attenuated substantially, indicating that institutional provision is necessary but not sufficient. Technology anxiety, which correlated negatively with AI literacy at the zero-order level, emerged as a positive predictor once other determinants were controlled. Analyses of the five AI literacy subdimensions localised this effect to critical evaluation and ethical competence and found no association with the three performance-oriented dimensions, suggesting that anxiety operates through heightened vigilance rather than enhanced operational skill. These findings, which no single-domain design could have produced, indicate that fostering AI literacy requires attention",
+  "au": "Tak Sang Chow, Ken To, Bess Yin‐Hung Lam"
+ },
+ {
+  "blocks": [
+   "D_intensity"
+  ],
+  "title": "College students’ literacy, ChatGPT activities, educational outcomes, and trust from a digital divide perspective",
+  "year": 2024,
+  "doi": "https://doi.org/10.1177/14614448241301741",
+  "venue": "New Media & Society",
+  "cites": 91,
+  "lang": "en",
+  "scopus": "Active 1999-2026",
+  "abs": "This study investigates the association of socioeconomic status (SES) and digital and AI literacy with types of Chat GPT use by college students, with subsequent implications for academic self-efficacy and creativity, conditioned by trust. Analyses of a survey of U.S. college students (N = 947) show that SES has a greater association with AI literacy than with general digital literacy. Two dimensions of Chat GPT activities emerge: academic support and displacement. Structural equation modeling reveals that AI literacy is positively associated with both activity dimensions, while digital literacy is unexpectedly a negative contributor. Further, academic support is strongly linked to positive outcomes whereas academic displacement is negatively associated. Attitudinal trust in Chat GPT moderates the overall relationships. Our findings suggest that conventional digital inequality persists and evolves with generative AI, traditional digital literacy becomes insufficient in the age of AI, and trust in this new and opaque digital technology influences these relationships.",
+  "au": "Xinyi Zhang, Ronald E. Rice, Laurent H. Wang"
+ },
+ {
+  "title": "Modeling ChatGPT Adoption Among Undergraduates: An Integrated UTAUT2 and Digital Competence Framework",
+  "year": 2025,
+  "doi": "https://doi.org/10.1177/21582440251343340",
+  "venue": "SAGE Open",
+  "cites": 44,
+  "scopus": "Active 2011-2026",
+  "abs": "While Generative Artificial Intelligence (GenAI) technologies like ChatGPT are revolutionizing education by offering unique interaction opportunities and prompting legislative shifts toward AI literacy, there remains a significant gap in understanding the factors that influence their acceptance and effective use in educational settings. In particular, the impact of students’ digital competencies and motivational factors on their acceptance and utilization of GenAI tools is not well understood. This study investigates how these variables influence undergraduate students’ acceptance and use of ChatGPT as an informal learning tool, aiming to advance understanding of GenAI adoption in higher education. By integrating the Digital Competence Framework (DigComp) with the Unified Theory of Acceptance and Use of Technology 2 (UTAUT2), this research provides a comprehensive analysis of factors affecting students’ intention to use and actual use of ChatGPT. Data were collected from 544 undergraduate students using adapted UTAUT2 scales and digital competence measures aligned with DigComp. Confirmatory Factor Analysis (n = 140) validated the adapted UTAUT2, and Structural Equation Modeling (n = 404) explored relationships between variables. The findings reveal that habit, hedonic motivation, performance expectancy, and facilitating conditions significantly predict students’ intention to use ChatGPT, while behavioral intention, problem-solving skills, and ethical considerations positively influence actual use. Notably, the study highlights the critical role of problem-solving and ethical awareness—in the adoption of GenAI tools. These results suggest that existing digital competence frameworks may need updating to include GenAI-specific competencies such as prompt-writing skills, managing ongoing dialogs with GenAI tools, and critically evaluating AI-generated content.",
+  "au": "Sonay Caner"
+ },
+ {
+  "blocks": [
+   "H_awareness"
+  ],
+  "title": "Impact of digital media literacy on attitude toward generative AI acceptance in higher education",
+  "year": 2025,
+  "doi": "https://doi.org/10.3389/feduc.2025.1563148",
+  "venue": "Frontiers in Education",
+  "cites": 53,
+  "lang": "en",
+  "scopus": "Active 2016-2026",
+  "abs": "The rapid implementation of generative artificial intelligence (AI) in higher education has emphasized the necessity to comprehend the factors that impact its acceptance among students. This study examines the influence of digital media literacy on attitudes toward generative AI acceptance in higher education. Utilizing a cross-sectional survey design, a quantitative research methodology was implemented. The research sample included 451 undergraduate students from Kazan Federal University. The assessment of digital media literacy encompassed five sub-dimensions: Device Access, Content Access, Technical Understanding, Critical Understanding, and Create. The acceptance of generative AI was assessed using a scale modified from prior studies. The study employed structural equation modeling to analyze the connections between the sub-dimensions of digital media literacy and attitudes toward accepting generative AI. The results indicated that Content Access and Create had a noteworthy positive influence on attitudes toward accepting generative AI, whereas Technical Understanding had a considerable negative effect. The implementation of Device Access yielded a modest yet noteworthy positive effect, while the introduction of Critical Understanding did not result in a substantial impact. This study contributes to the expanding body of literature on digital media literacy and its influence on the acceptability of technology in higher education. The results underscore the significance of",
+  "au": "Olga Victorovna Sergeeva, Alfiya Rafisovna Masalimova, Marina Rostislavovna ZHELTUKHINA"
+ },
+ {
+  "blocks": [
+   "H_awareness"
+  ],
+  "title": "Learning in and about a filtered universe: young people’s awareness and control of algorithms in social media",
+  "year": 2023,
+  "doi": "https://doi.org/10.1080/17439884.2023.2253730",
+  "venue": "Learning Media and Technology",
+  "cites": 71,
+  "lang": "en",
+  "scopus": "Active 2005-2026",
+  "abs": "Whereas ‘Web 2.0 technology’ has pushed the learning agenda towards connectivity and boundary crossing, in the current ‘new new media ontology’ the fear that algorithms might block our avenues to knowledge and connections prevails. In response to this, media scholars have argued that knowledge based on the algorithmic experiences of users is key to reformulating the agenda of critical media education. In this study of the algorithmic experiences of secondary education students in the Netherlands, we want to contribute to building such knowledge, making use of the concepts of algorithmic imagination, power and critical evaluation. Results show students build situational, practical-experiential knowledge of algorithmic workings that is closely in line with the features of the interface of the social media platforms they use. Implications for media literacy include providing students with system-level awareness and agency, including insights into the societal-political consequences of algorithmic workings.",
+  "au": "Tjitske de Groot, Mariëtte de Haan, Maartje van Dijken"
+ },
+ {
+  "blocks": [
+   "H_awareness",
+   "I_behaviour"
+  ],
+  "title": "GLAT: The generative AI literacy assessment test",
+  "year": 2025,
+  "doi": "https://doi.org/10.1016/j.caeai.2025.100436",
+  "venue": "Computers and Education: Artificial Intelligence",
+  "cites": 240,
+  "lang": "en",
+  "scopus": "Active 2020-2026",
+  "abs": "The rapid integration of generative artificial intelligence (GenAI) technology into education requires precise measurement of GenAI literacy to ensure that learners and educators possess the skills to engage with and critically evaluate this transformative technology effectively. Existing instruments often rely on self-reports, which may be biased. In this study, we present the GenAI Literacy Assessment Test (GLAT), a 20-item multiple-choice instrument developed following established procedures in psychological and educational measurement. Structural validity and reliability were confirmed with responses from 355 higher education students using classical test theory and item response theory, resulting in a reliable 2-parameter logistic (2PL) model (Cronbach's alpha = 0.80; omega total = 0.81) with a robust factor structure (RMSEA = 0.03; CFI = 0.97). Critically, GLAT scores were found to be significant predictors of learners' performance in GenAI-supported tasks, outperforming self-reported measures such as perceived ChatGPT proficiency and demonstrating external validity. These results suggest that GLAT offers a reliable and valid method for assessing GenAI literacy, with the potential to inform educational practices and policy decisions that aim to enhance learners' and educators' GenAI literacy, ultimately equipping them to navigate an AI-enhanced future.",
+  "au": "Yueqiao Jin, Roberto Martínez‐Maldonado, Dragan Gašević"
+ },
+ {
+  "blocks": [
+   "C_competence_outcome"
+  ],
+  "title": "Exploring generative AI literacy in higher education: student adoption, interaction, evaluation and ethical perceptions",
+  "year": 2024,
+  "doi": "https://doi.org/10.1108/ils-10-2023-0160",
+  "venue": "Information and Learning Sciences",
+  "cites": 239,
+  "lang": "en",
+  "scopus": "Active 2017-2026",
+  "abs": "Purpose Current knowledge and research on students’ utilization and interaction with generative artificial intelligence (AI) tools in their academic work is limited. This study aims to investigate students’ engagement with these tools. Design/methodology/approach This research used survey-based research to investigate generative AI literacy (utilization, interaction, evaluation of output and ethics) among students enrolled in a four-year public university in the southeastern USA. This article focuses on the respondents who have used generative AI (218; 47.2%). Findings Most respondents used generative AI to generate ideas for papers, projects or assignments, and they also used AI to assist with their original ideas. Despite their use of AI assistance, most students were critical of generative AI output, and this mindset was reflected in their reported interactions with ChatGPT. Respondents expressed a need for explicit guidance from course syllabi and university policies regarding generative AI’s ethical and appropriate use. Originality/value Literature related to generative AI use in higher education specific to ChatGPT is predominantly from educators’ viewpoints. This study provides empirical evidence about how university students report using generative AI in the context of generative AI literacy.",
+  "au": "Kong Chen, April Tallant, Ian Selig"
+ },
+ {
+  "blocks": [
+   "G_oman"
+  ],
+  "title": "Role of AI characteristics, AI literacy, and institutional policy in shaping generative AI use and learning outcomes among higher education students",
+  "year": 2026,
+  "doi": "https://doi.org/10.1080/10494820.2026.2628249",
+  "venue": "Interactive Learning Environments",
+  "cites": 10,
+  "lang": "en",
+  "scopus": "Active 2004-2026; 1992-1994; 1990",
+  "abs": "This study develops and empirically tests a comprehensive model explaining generative AI (GenAI) use among higher education students by integrating AI characteristics (perceived animacy, intelligence, and anthropomorphism) and user characteristics (self-efficacy, personal innovativeness, and AI literacy). It further examines the moderating role of institutional policy on the relationships between GenAI use, learning performance, and satisfaction. Survey data were collected from 509 university students in Oman and analyzed using a hybrid PLS-SEM and artificial neural network (ANN) approach. The results show that perceived intelligence, AI literacy, self-efficacy, and perceived anthropomorphism significantly influence GenAI use, with perceived intelligence emerging as the strongest predictor, while perceived animacy and personal innovativeness are not significant. GenAI use has a positive effect on learning performance and satisfaction. Moderation analysis reveals a significant negative interaction, indicating that stronger institutional policy increases overall learning performance and satisfaction but reduces the marginal impact of GenAI use on these outcomes. ANN results corroborate the SEM findings and further highlight perceived intelligence and AI literacy as the most influential predictors. The study advances understanding of GenAI adoption by combining sociotechnical and institutional perspectives and offers practical implications for universities and policymakers seeki",
+  "au": "Ali Tarhini, Mohammed Abdullah Al-Sharafi, Hidaya Al Lawati"
+ },
+ {
+  "blocks": [
+   "G_oman"
+  ],
+  "title": "Education in AI ERA: The extent of higher education students' use of ChatGPT in Oman",
+  "year": 2025,
+  "doi": "https://doi.org/10.53894/ijirss.v8i4.8384",
+  "venue": "International Journal of Innovative Research and Scientific Studies",
+  "cites": 1,
+  "lang": "en",
+  "scopus": "Inactive 2018-2024",
+  "abs": "This study examined ChatGPT usage among students in the Sultanate of Oman, their views, purposes, and perceived advantages and disadvantages. The study applied a survey to undergraduate students at Oman College of Management and Technology (OCMT) during the summer semester 2023-2024. 124 participants were selected through convenience sampling. The results showed that the most used AI application by students was ChatGPT at a rate of 65%, and the most common learning purpose for using ChatGPT was searching for information to understand curriculum topics, at a rate of 100%. Moreover, students consider ChatGPT as an intelligent virtual assistant to provide instant answers to questions, aid research, and assist with homework assignments with its vast knowledge and natural language processing capabilities. Further, results revealed that as students increasingly engage with ChatGPT, several concerns emerge regarding its potential unethical use, excessive dependency, and impact on writing and thinking capabilities. An overreliance on ChatGPT for academic tasks could impede critical thinking and creativity, as students may become overly dependent on AI for solutions. The insights gained from this study hold significant implications for the responsible and effective integration of ChatGPT in higher education environments, considering its perceived benefits and ethical concerns.",
+  "au": "Sarah Attia, Elsayed Salah Elsawy, Lamiaa Adel Shaheen"
+ },
+ {
+  "blocks": [
+   "G_oman"
+  ],
+  "title": "Exploring the Impact of Generative AI on Student Learning and Academic Performance in Oman",
+  "year": 2026,
+  "doi": "https://doi.org/10.38124/ijisrt/26oct1673",
+  "venue": "International Journal of Innovative Science and Research Technology (IJISRT)",
+  "cites": 0,
+  "lang": "en",
+  "scopus": "-",
+  "abs": "The rapid integration of Generative Artificial Intelligence (GenAI) in higher education is transforming traditional learning environments, leading to new patterns of student engagement and varied academic outcomes. The usage of AI by Sultanate of Oman students in the academic year 2026 is thoroughly investigated in this paper. It examines the association between prominent AI products like ChatGPT, Copilot, Gemini, Grammarly, and Notion AI and demographic and academic parameters like age, gender, and education level (Diploma, Advanced Diploma, and B.Tech). The study also assesses how daily AI usage affects student satisfaction and academic achievement.",
+  "au": "Gnana Rajesh D, Kamali Raja, Anitha Baskaran"
+ },
+ {
+  "blocks": [
+   "G_oman"
+  ],
+  "title": "Perceptions of Generative AI Tools in Higher Education: Insights from Students and Academics at Sultan Qaboos University",
+  "year": 2025,
+  "doi": "https://doi.org/10.3390/educsci15040501",
+  "venue": "Education Sciences",
+  "cites": 103,
+  "lang": "en",
+  "scopus": "Active 2011-2026",
+  "abs": "This study investigates the perceptions of generative artificial intelligence (GenAI) tools, such as ChatGPT, among students and academics at Sultan Qaboos University (SQU) within the context of higher education in Oman. Using the Technology Acceptance Model (TAM), it explores five key dimensions: actual use (AU), ease of use (EU), perceived usefulness (PU), perceived challenges (PC), and intention to use (IU). Data collected from 555 students and 168 academics provide valuable insights into the opportunities and challenges associated with the adoption of GenAI tools, based on the results of a t-test. The findings reveal notable differences between students and academics regarding their perceptions of GenAI tools across all TAM variables. Students report frequent use of GenAI for academic support, including personalized learning, brainstorming, and completing assignments, while academics highlight its role in developing learning materials, assessments, lesson plans, and customizing learning content. Both groups recognize its potential to enhance efficiency and innovation in academic practices. However, concerns arise regarding over-reliance on GenAI, diminished critical thinking and creativity, and academic integrity risks. Academics consistently express greater concerns about these challenges than students, particularly regarding plagiarism, academic misconduct, and the potential for over-reliance on GenAI. Despite these challenges, the majority of students and academics ind",
+  "au": "Alsaeed Saad Alshamy, Aisha Salim Ali Al-Harthi, Shubair Abdulla"
+ },
+ {
+  "blocks": [
+   "E_gulf_arab"
+  ],
+  "title": "Multinational validation of the Arabic version of the Artificial Intelligence Literacy Scale (AILS) in university students",
+  "year": 2024,
+  "doi": "https://doi.org/10.1080/23311908.2024.2395637",
+  "venue": "Cogent Psychology",
+  "cites": 37,
+  "lang": "en",
+  "scopus": "Active 2014-2026",
+  "abs": "Background No Arabic validated scale is available to date to measure AI literacy. The current study aimed to evaluate the psychometric properties of a first Arabic translation of the Artificial Intelligence Literacy Scale (AILS) among university students from four Arab countries (i.e. Lebanon, Saudi Arabia, Morocco and Palestine). Methods Online cross-sectional data collection took place in July 2023 among university students (N = 1849, mean age of 21.37 ± 3.84 years, 74.3% females). Results The Arabic version replicated the original four-factor structure of the AILS. Internal consistency reliability coefficients were excellent (Cronbach α = .92). Moreover, scalar, metric and configural invariance was supported across sex and country. Finally, concurrent validity was established through significant negative correlations of the AILS scores with levels of fear of autonomous robots and artificial intelligence. Conclusion Making an Arabic version of the AILS available can guide course designs and development at the higher education system, to include AI in both curricula and assessment settings.",
+  "au": "Eva Hobeika, Rabih Riad Hallit, Diana N. Malaeb"
+ },
+ {
+  "blocks": [
+   "G_oman"
+  ],
+  "title": "Students’ Perspectives of AI and Academic Integrity in Higher Education Institutions in Oman",
+  "year": 2026,
+  "doi": "https://doi.org/10.14569/ijacsa.2026.0170357",
+  "venue": "International Journal of Advanced Computer Science and Applications",
+  "cites": 3,
+  "lang": "en",
+  "scopus": "Active 2017-2026",
+  "abs": "The rapid adoption of generative artificial intelligence (AI) in higher education offers significant learning benefits while raising serious concerns about academic integrity. This study was conducted to examine undergraduate students’ perspectives and their awareness, attitudes, usage behaviors, perceived educational impact, policy awareness, and intentions to misuse AI tools in academic contexts in Oman. Using a cross-sectional survey design, data were collected from 200 undergraduate students across multiple academic levels. The survey measured six constructs using Likert-scale items, and data were analyzed using descriptive statistics, correlation analysis, group comparisons, and hierarchical multiple regression. Results indicated that students demonstrated moderate to high awareness of AI tools and generally positive attitudes toward their use for learning-related tasks such as grammar checking, summarization, and brainstorming. Correlation analysis showed that AI awareness, perceived educational impact, and policy awareness were significantly and negatively associated with intentions to misuse AI. Hierarchical multiple regression revealed that ethics-related variables, specifically perceived impact and policy awareness, explained substantial additional variance in misuse intentions beyond baseline predictors of awareness, attitudes, and usage frequency. Gender differences were observed, with male students reporting higher intentions to misuse AI, while senior students d",
+  "au": "Alla Edein Moustafa Qoussini, Shaima Mohammad Al Tabib, Akel Freij"
+ },
+ {
+  "blocks": [
+   "G_oman"
+  ],
+  "title": "Student perspectives on designing generative AI-based learning companions for higher education in Oman",
+  "year": 2026,
+  "doi": "https://doi.org/10.11591/ijere.v15i3.38991",
+  "venue": "International Journal of Evaluation and Research in Education (IJERE)",
+  "cites": 0,
+  "lang": "en",
+  "scopus": "Active 2019-2026",
+  "abs": "Artificial intelligence (AI) has rapidly permeated nearly every sector, from healthcare and finance to manufacturing, transportation, and communication. The emergence of generative AI (GenAI) applications, including intelligent assistants, recommendation engines, and predictive analytics, has further accelerated this transformation. Within education, these advances are reshaping teaching and learning, moving away from traditional instructor-centered models toward learner-centered ecosystems that emphasize adaptability, inclusivity, and self-directed growth. Despite the growing interest in AI-supported learning, existing literature reveals several important gaps that limit the effective integration of AI in educational contexts especially, students’ learning behaviors, and preferred learning resources, have received limited attention. This study explores student’s perceptions of AI-based educational tools to inform the design of an effective AI assistive learning companion for higher education. A structured survey was administered to 135 students across IT and business programs, examining demographics, language skills, learning habits, AI tool exposure, perceptions, concerns, and self-assessed learning confidence. The result of study highlights the need for AI learning companions that are adaptive, language-aware, discipline-specific, and ethically responsible, providing personalized scaffolding, practical skill reinforcement, and support for self-directed learning. These insi",
+  "au": "Saleem Raja Abdul Samad, Pradeepa Ganesan, Shanmuga Pria"
+ },
+ {
+  "blocks": [
+   "E_gulf_arab"
+  ],
+  "title": "Digital Media Literacy in the Age of AI: Exploring the Comfort–Competence Gap Among University Students in the United Arab Emirates",
+  "year": 2026,
+  "doi": "https://doi.org/10.3390/soc16100331",
+  "venue": "Societies",
+  "cites": 0,
+  "lang": "en",
+  "scopus": "Active 2011-2026",
+  "abs": "Artificial intelligence increasingly mediates how citizens access information, making digital media literacy a condition for informed participation. This exploratory study conceptualizes a comfort–competence gap, whereby students report confidence and ease in using AI tools but a weaker capacity to evaluate what those tools produce, and examines it among 300 university students in the United Arab Emirates. The gap is advanced provisionally, and all measures are self-reported perceptions rather than demonstrated performance. Cross-sectional questionnaire data (twelve four-point ordinal items) were analyzed with ordinal-appropriate methods. Students generally reported greater confidence and comfort in using AI than capacity to evaluate it critically. Every operational item mean (2.51–2.55) exceeded every critical item mean (2.39–2.44), and the within-person contrast between the composite indices was small but statistically significant (difference = 0.12, p = 0.027, dz = 0.13), a pattern shown by 44.7% of individuals. No item-level contrast reached significance and 36.0% showed the reverse pattern, so the difference is read as an exploratory tendency rather than evidence of a general gap. The contrast is also sensitive to the composition of the operational index: with comfort removed, it retains its direction, but not conventional significance (p = 0.056). Digital confidence was the only correlate of comfort in AI-mediated communication (ρ = 0.131; OR = 1.29), a weak association",
+  "au": "Farah Saboune, Layal Halawani, Barakat S. Alzyoud"
+ },
+ {
+  "blocks": [
+   "E_gulf_arab"
+  ],
+  "title": "Artificial Intelligence Literacy and Trust in AI Systems among University Students in Egypt",
+  "year": 2026,
+  "doi": "https://doi.org/10.62583/0wrxxz08",
+  "venue": "Intercontinental Journal of Social Sciences",
+  "cites": 1,
+  "lang": "en",
+  "scopus": "-",
+  "abs": "This research aimed to explore the correlation between AI literacy and trust in AI systems among university students in Egypt. The study focused on the increasing sociological significance of AI literacy as a competence influencing students' understanding, assessment and dependence on intelligent technologies in higher education. The quantitative cross sectional survey design was used and the respondents were 384 undergraduate students from public and private universities in Egypt. The questionnaire assessed the level of AI literacy and trust in AI systems on a 5-point Likert scale. Data were analysed by descriptive statistics, Cronbach's alpha, exploratory factor analysis, Pearson correlation and linear regression in SPSS. The results indicated that students' AI literacy was high and their trust in AI systems was moderate. The Pearson correlation showed that there was a statistically significant positive correlation between AI literacy and trust in AI systems. The regression analysis also revealed that AI literacy significantly explained the variance in trust in AI systems, accounting for 29.4% of the variance. By demonstrating the social significance of AI literacy beyond its technical aspects, the study adds to the sociology of AI, highlighting how this competency influences students' confidence in AI-enhanced learning spaces. The results underscore the importance of creating structured AI literacy initiatives within universities to foster trust in AI systems that is infor",
+  "au": "Halim Abbas"
+ },
+ {
+  "blocks": [
+   "G_oman"
+  ],
+  "title": "Investigating the Drivers of Artificial Intelligence Acceptance among Oman University Students",
+  "year": 2025,
+  "doi": "https://doi.org/10.69983/sujhss/2290",
+  "venue": "Sohar University Journal of Humanities and Social Sciences",
+  "cites": 0,
+  "lang": "en",
+  "scopus": "-",
+  "abs": "This study investigates the key factors influencing the acceptance of artificial intelligence (AI) technologies among university students in Oman. Despite global advancements in AI integration within education, limited research has explored how students in the Middle East, particularly in Oman, perceive and adopt AI applications in higher education. Grounded in the Technology Acceptance Model (TAM), the study examines the effects of perceived usefulness, perceived ease of use, perceived trust, perceived attitude, and perceived social influence on actual AI usage. A quantitative research design was employed, utilising a structured questionnaire distributed to 310 students from Sohar University, from which 200 valid responses were collected. Data were analysed using Partial Least Squares Structural Equation Modelling (PLS-SEM). The results demonstrate that the model explains 81% of the variance in actual AI use (R² = 0.810), confirming the strong predictive power of the TAM constructs. Perceived trust emerged as the most significant predictor, positively influencing both perceived usefulness (β = 0.450) and perceived ease of use (β = 0.613). Perceived ease of use also positively impacted usefulness (β = 0.343) and showed a medium effect size (f² = 0.293). The findings underscore the importance of fostering trust, designing intuitive AI tools, and leveraging peer influence to support AI adoption in Omani universities. The study offers practical implications for educators, develo",
+  "au": "Tinashe Ngorima, David Mutambara"
+ },
+ {
+  "blocks": [
+   "G_oman"
+  ],
+  "title": "Pharmacy Students’ Perceptions and Use of Artificial Intelligence Tools in Oman: A Cross-Sectional Survey",
+  "year": 2025,
+  "doi": "https://doi.org/10.7759/cureus.91757",
+  "venue": "Cureus",
+  "cites": 10,
+  "lang": "en",
+  "scopus": "-",
+  "abs": "BACKGROUND: Artificial intelligence (AI) is quickly changing pharmacy education by offering new tools for accessing information, improving research, and supporting academics. In Oman, the use of AI in pharmacy programs is still in the early stages, and there is little data on how students view and interact with these technologies. SETTING AND DESIGN: This cross-sectional study surveyed pharmacy students from three institutions: the National University of Science and Technology (NU), the University of Nizwa, and Oman College of Health Sciences (OCHS). A custom-designed questionnaire was disseminated via official email platforms and social media. Responses were collected using Microsoft Excel and analyzed with SPSS. RESULTS: A total of 156 students participated in the survey. The majority were female (n = 108, 69.2%), aged 20-22 years (n = 89, 57.1%), and enrolled in public universities (n = 92, 59.0%). Nearly half (n = 76, 48.7%) reported a moderate understanding of AI, while 34 students (21.8%) reported an advanced understanding. ChatGPT was the most widely used tool (n = 142, 91.0%), followed by Google (n = 104, 66.7%) and Grammarly (n = 59, 37.8%). Despite this high usage, only 15 students (9.6%) had received formal training in AI. Most students, n = 117 (75.0%), believed that AI had a positive effect on classroom learning. While pharmacy students in Oman are actively using AI tools like ChatGPT, 95 students (60.9%) felt comfortable using them to gain knowledge. Common conc",
+  "au": "Rodaina Ba Makhalef, Noor Al Maashani, Eman I. El‐Kimary"
+ },
+ {
+  "blocks": [
+   "G_oman"
+  ],
+  "title": "Digital Security Awareness and Practices in Omani Higher Education: A Qualitative SWOT Analysis",
+  "year": 2026,
+  "doi": "https://doi.org/10.33152/jmphss-10.2.9",
+  "venue": "Journal of Management Practices Humanities and Social Sciences",
+  "cites": 1,
+  "lang": "en",
+  "scopus": "Active 2021-2026",
+  "abs": "The rapid pace of digital transformation has reshaped educational environments worldwide, generating new opportunities while posing complex challenges related to digital security. For higher education students, secure engagement with technology has become a vital competency, particularly in contexts where digital learning, research, and communication are central to academic and professional success. The present paper investigates the digital security practices of higher education students in Oman to uncover the strengths, weaknesses, opportunities and threats. A phenomenological qualitative approach is utilized to study digital awareness and practices and sixteen students from different high education institutions were interviewed. The data collected were analyzed using SWOT framework. The students’ answers to the questions related to their knowledge, understanding and practices of digital security revealed their understanding of digital security as protection and socio-technical practice, awareness of digital risks, knowledge about sources of security awareness and secure practices of password and account protection practices. However, the weaknesses that students explained underscores their awareness-practices gaps and barriers which are results of limited security knowledge and risk awareness and low interest, seriousness, and perceived importance and convenience, time pressure, and security fatigue. The opportunities provided by the institutions include institutional awar",
+  "au": "Sheikha Ali Al-Buraiki, Fatma Hassan Abd Elbasset Mourgan, Anas Hanandeh"
+ },
+ {
+  "blocks": [
+   "H_awareness"
+  ],
+  "title": "Digital Information Literacy in Arab Universities: Combating Misinformation in the Age of AI",
+  "year": 2026,
+  "doi": "https://doi.org/10.59675/s415",
+  "venue": "Academic International Journal of Social Sciences and Humanities",
+  "cites": 1,
+  "lang": "ar",
+  "scopus": "-",
+  "abs": "لقد أصبح انتشار المعلومات المضللة الرقمية تحديًا غير متماثل في الدول ذات الأغلبية العربية، وقد تفاقم هذا التحدي بصورة كبيرة نتيجة التطورات الحديثة في مجال الذكاء الاصطناعي التوليدي. وعلى الرغم من الجهود التي بذلتها دول المنطقة العربية في الاستثمار في البنية التحتية للتعليم العالي، فإن تطوير مناهج الثقافة المعلوماتية الرقمية (Digital Information Literacy - DIL) ما يزال غير متوازن بين الدول والمؤسسات، ولم يجرِ ترسيخه مؤسسيًا بالشكل الكافي، كما أنه لا يزال ضعيف الاندماج مع المهارات المرتبطة بالذكاء الاصطناعي. تناقش هذه الدراسة واقع الثقافة المعلوماتية الرقمية في الجامعات العربية، وتستعرض الخصائص المميزة لهذه الجامعات، بالإضافة إلى العوامل الاجتماعية اللغوية والبنيوية التي تجعل الطلبة أكثر عرضة للتأثر بالمعلومات المضللة. كما تقترح الدراسة استراتيجية تراعي الخصوصية الثقافية وتستوعب متطلبات الذكاء الاصطناعي بهدف دمج الثقافة المعلوماتية الرقمية في برامج الدراسات الجامعية والدراسات العليا. اعتمدت الدراسة على مراجعة الأدبيات العلمية التي شملت الدراسات التجريبية الإقليمية المتاحة، ونماذج منظمة الأمم المتحدة للتربية والعلم والثقافة (اليونسكو)، إضافة إلى الدراسات الحديثة المتعلقة بثقافة الذكاء الاصطناعي. وتخلص الدراسة إلى أن الجامعات العربية بحاجة إلى الانتقال من نماذج التدريب المكتبي التقليدية أو المؤقتة إلى نموذج مؤسسي متكامل ومندمج داخل المناهج الدراسية. وتتمثل أهم التوصيات في: · تطوير أدوات عربية للتحقق من الحقائق تعتمد على الذكاء الاصطناعي. · إعداد وحدات تعليمية للثقافة المعلوماتية الرقمية تتناسب مع مختلف التخصصات الأكاديمية. · تدريب أعضاء هيئة التدريس على المهارات ذات الصلة. · تعزي",
+  "au": "Rami Ameen Jaber"
+ },
+ {
+  "blocks": [
+   "E_gulf_arab"
+  ],
+  "title": "Artificial intelligence literacy among university students—a comparative transnational survey",
+  "year": 2024,
+  "doi": "https://doi.org/10.3389/fcomm.2024.1478476",
+  "venue": "Frontiers in Communication",
+  "cites": 188,
+  "lang": "en",
+  "scopus": "Active 2016-2026",
+  "abs": "Artificial intelligence (AI) literacy is a crucial aspect of media and information literacy (MIL), regarded not only as a human right but also as a fundamental requirement for societal advancement and stability. This study aimed to provide a comprehensive, cross-border perspective on AI literacy levels by surveying 1,800 university students from four Asian and African nations. The findings revealed significant disparities in AI literacy levels based on nationality, scientific specialization, and academic degrees, while age and gender did not show notable impacts. Malaysian participants scored significantly higher on the AI literacy scale than individuals from other countries. The results indicated that various demographic and academic factors influenced respondents’ perceptions of AI and their inclination to utilize it. Nationality and academic degree were identified as the most influential factors, followed by scientific specialization, with age and gender exerting a lesser influence. The study highlights the necessity of focusing research efforts on the detailed dimensions of the AI literacy scale and examining the effects of previously untested intervening variables. Additionally, it advocates for assessing AI literacy levels across different societal segments and developing the appropriate measurements.",
+  "au": "Hasan M. H. Mansoor, Ala Bawazir, Mustafa Abdulraheem Alsabri"
+ },
+ {
+  "blocks": [
+   "G_oman"
+  ],
+  "title": "Me and my AI bot: An SEM-MEREC-VIKOR analysis of the “aiholic” phenomenon and university students’ dependence on generative AI chatbots",
+  "year": 2026,
+  "doi": "https://doi.org/10.2298/yjor260315012s",
+  "venue": "Yugoslav journal of operations research",
+  "cites": 0,
+  "lang": "en",
+  "scopus": "Active 1999-2026; 1994-1997",
+  "abs": "“AIholic” refers to the excessive reliance on artificial intelligence (AI) systems, where users depend on these systems not only for practical support, such as information searching, problem-solving, and task completion, but also for reassurance, validation, and emotional comfort. In higher education, Generative AI chatbots have become widely used in universities because they provide students with instant, personalized, and continuous academic support, not only practical support such as information searching, problem-solving, and task completion but also emotional support such as reassurance and validation. However, this rapid use has also raised concerns about students’ growing dependence on these tools. Based on self-determination theory and compulsive behavior theory, this study examines how situational triggers and psychological needs, namely, competence, relatedness, and autonomy, are associated with students’ actual dependency level on generative AI chatbots and their inability to reduce use. The study also examines the moderating role of risk perception in these relationships. Data collected from 787 university students in Iraq and Oman were analyzed using structural equation modeling. In addition, the MEREC method was used to determine the objective weights of the main criteria, while the VIKOR method was applied to compare the weighted determinants across the two national contexts. The findings indicate that psychological needs, especially competence and autonomy, an",
+  "au": "Mohammed Salah, Alhamzah Alnoor, Fadi Abdelfattah"
+ },
+ {
+  "blocks": [
+   "F_arabic"
+  ],
+  "title": "\"استخدام أدوات الذكاء الاصطناعي التوليدي وعلاقته بالكفاءة الأكاديمية لدى طلبة الجامعة\"",
+  "year": 2026,
+  "doi": "https://doi.org/10.21608/jsrep.2026.539526",
+  "venue": "التربية (الأزهر) مجلة علمية محکمة للبحوث التربوية والنفسية والاجتماعية)",
+  "cites": 0,
+  "lang": "ar",
+  "scopus": "-",
+  "abs": "هدفت الدراسة إلى التعرف على مستوى استخدام أدوات الذكاء الاصطناعي التوليدي ومستوى الكفاءة الأكاديمية لدى طلبة الجامعة، والكشف عن طبيعة العلاقة الارتباطية بينهما. واعتمدت الدراسة المنهج الوصفي الارتباطي، وتكونت عينة الدراسة من (250) طالبًا وطالبة من طلبة جامعة فهد بن سلطان، تم اختيارهم بالطريقة العشوائية. ولتحقيق أهداف الدراسة، استخدمت أداتان لجمع البيانات؛ مقياس استخدام أدوات الذكاء الاصطناعي التوليدي المكون من (12) فقرة، ومقياس الكفاءة الأكاديمية المكون من (9) فقرات. وأظهرت النتائج أن مستوى استخدام أدوات الذكاء الاصطناعي التوليدي لدى طلبة الجامعة جاء مرتفعًا بمتوسط حسابي بلغ (3.84) وانحراف معياري (0.67)، كما جاء مستوى الكفاءة الأكاديمية مرتفعًا بمتوسط حسابي بلغ (3.92) وانحراف معياري (0.61) ، كما أظهرت النتائج وجود علاقة ارتباطية موجبة ذات دلالة إحصائية بين استخدام أدوات الذكاء الاصطناعي التوليدي والكفاءة الأكاديمية، حيث بلغ معامل ارتباط بيرسون (r = 0.43) عند مستوى دلالة أقل من (0.001)، مع التأكيد على أن هذه العلاقة الارتباطية لا تعني وجود علاقة سببية بين المتغيرين. وفي ضوء النتائج، أوصت الدراسة بتعزيز الاستخدام الواعي والفاعل لأدوات الذكاء الاصطناعي التوليدي في البيئة الجامعية، وتدريب الطلبة على استخدامها أكاديميًا بصورة سليمة، والتحقق من دقة مخرجاتها، وتوجيههم إلى استخدامها بوصفها أدوات مساندة للتعلم مع تجنب الاعتماد المفرط عليها.",
+  "au": "سعيد مشبب القحطاني"
+ },
+ {
+  "blocks": [
+   "F_arabic"
+  ],
+  "title": "دور الكفاءة الذاتية الأكاديمية وتوقعات الأداء الأكاديمي في سلوكيات استخدام الذكاء الاصطناعي لدى طلاب الدراسات العليا بجامعة الملك سعود.",
+  "year": 2025,
+  "doi": "https://doi.org/10.21608/ssj.2025.427993",
+  "venue": "العلوم التربوية",
+  "cites": 0,
+  "lang": "ar",
+  "scopus": "-",
+  "abs": "المستخلص: هدفت الدراسة إلى الوقوف على دور الكفاءة الذاتية الأكاديمية في سلوكيات استخدام الذكاء الاصطناعي لدى طلاب الدراسات العليا بجامعة الملك سعود، كما هدفت إلى الوقوف على دور توقعات الأداء الأكاديمي في سلوكيات استخدام الذكاء الاصطناعي لدى طلاب الدراسات العليا بجامعة الملك سعود، بالإضافة إلى الكشف عن الفروق بين متوسطات استجابات أفراد عينة الدراسة حول دور الكفاءة الذاتية الأكاديمية وتوقعات الأداء الأكاديمي في سلوكيات استخدام الذكاء الاصطناعي تُعزي لمتغيرات (النوع، والدراسات العليا، وعدد الدورات في مجال الذكاء الاصطناعي، ومعدل استخدام الذكاء الاصطناعي، والغرض من استخدام الذكاء الاصطناعي)، واستخدمت الدراسة المنهج الوصفي من خلال الاعتماد على مقياس الكفاءة الذاتية الأكاديمية ومقياس توقعات الأداء الأكاديمي كأداة للدراسة، والتي طبقت على عينة من طلاب الدراسات العليا بجامعة الملك سعود بلغت (357) طالبًا، وقد توصلت الدراسة إلى مجموعة من النتائج منها: أن دور الكفاءة الذاتية الأكاديمية في سلوكيات استخدام الذكاء الاصطناعي لدى طلاب الدراسات العليا بجامعة الملك سعود قد جاء بدرجة (موافق) من وجهة نظر أفراد عينة الدراسة، وذلك بمتوسط حسابي بلغ (4.16)، وبإنحراف معياري قدره (0.681)، كما أن دور توقعات الأداء الأكاديمي في سلوكيات استخدام الذكاء الاصطناعي لدى طلاب الدراسات العليا بجامعة الملك سعود قد جاء بدرجة \"موافق بشدة\" من وجهة نظر أفراد عينة الدراسة، وذلك بمتوسط حسابي بلغ (4.22)، وبإنحراف معياري قدره (0.669)، وعدم وجود فروق ذات دلالة إحصائية عند مستوى (a≤0.05) في اتجاهات أفراد عينة الدراسة حول دور الكفاءة الذاتية الأكاديمية وتوقعات الأداء الأكاديمي في سلوكيات استخدام الذكاء الاصطناعي وذلك طبقًا ",
+  "au": "د أنس محمد الشعلان مشترک"
+ },
+ {
+  "blocks": [
+   "F_arabic"
+  ],
+  "title": "الكفاءة الرقمية لدى الطلبة المعلمين وعلاقتها باتجاهاتهم نحو الذكاء الاصطناعي: الدور الوسيط للمثابرة الأكاديمية Student Teachers' Digital Competence and its Relationship to their Attitudes toward Artificial Intelligence: The Mediating Role of Academic Perseverance",
+  "year": 2025,
+  "doi": "https://doi.org/10.21608/jsu.2025.492522",
+  "venue": "مجلة دراسات تربوية واجتماعية",
+  "cites": 0,
+  "lang": "ar",
+  "scopus": "-",
+  "abs": "",
+  "au": "عمرو محمد عبد الرازق"
+ },
+ {
+  "blocks": [
+   "F_arabic"
+  ],
+  "title": "معتقدات طلبة التأهيل التربوي بجامعة نزوى في توظيف أدوات الذكاء الاصطناعي في العملية التعليمية بسلطنة عُمان",
+  "year": 2024,
+  "doi": "https://doi.org/10.31559/eps2024.13.6.4",
+  "venue": "International Journal of Educational & Psychological Studies",
+  "cites": 0,
+  "lang": "ar",
+  "scopus": "-",
+  "abs": "الأهداف: هدفت الدراسة إلى التعرف على معتقدات طلبة التأهيل التربوي بجامعة نزوى في توظيف أدوات الذكاء الاصطناعي في العملية التعليمية. المنهجية: اتبعت الدراسة المنهج المسحي القائم على استبانة لقياس معتقدات الطلبة، وتمثلت عينة الدراسة بمجموع (187) طالب وطالبة من مختلف التخصصات الإنسانية والتطبيقية تم اختيارها بطريقة عشوائية. النتائج: توصلت الدراسة إلى وجود معتقدات مرتفعة لدى طلبة التأهيل التربوي في استخدام أدوات الذكاء الاصطناعي في العملية التعليمية، كما أظهرت النتائج عدم وجود فروق دالو إحصائيًا معتقدات توظيف أدوات الذكاء الاصطناعي في العملية التعليمية لدى طلبة دبلوم التأهيل التربوي بجامعة نزوى تبعًا لمتغير نوع التخصص (إنساني/ علمي). الخلاصة: قدمت الدراسة عددًا من التوصيات بناء على نتائجها منها: دعم طلبة التأهيل التربوي وتعزيز ممارساتهم التدريسية في توظيف أدوات الذكاء الاصطناعي، وتوفير البيئة التعليمية الرقمية اللازمة لتطبيق تقنيات الذكاء الاصطناعي في التدريس.",
+  "au": "عزيز بن سيف بن محمد الندابي, منصور بن ياسر بن عبيد الرواحي"
+ },
+ {
+  "blocks": [
+   "F_arabic"
+  ],
+  "title": "الدور المُعدِل للثقة في الذكاء الاصطناعي في العلاقة بين المثابرة والصمود الأكاديمي لدى طلبة الجامعة",
+  "year": 2026,
+  "doi": "https://doi.org/10.63679/ja.v13i2.986",
+  "venue": "مجلة ابحاث (abhath Journal)",
+  "cites": 0,
+  "lang": "ar",
+  "scopus": "-",
+  "abs": "This study aims to determine the level of trust in artificial intelligence (AI), grit, and academic resilience, and examines differences in trust in AI, grit, and academic resilience according to academic level and academic major. It also aims to identify the moderating role of trust in AI in the relationship between grit and academic resilience. The study was conducted on 205 students at King Saud University. The results showed that the level of trust in AI and academic resilience was at the medium level, while the two dimensions of grit (consistency of interest and perseverance of effort) were at the high level. The results also revealed differences between undergraduate and graduate students in trust in AI, and consistency of interest, as undergraduate students exhibit greater trust in AI outcomes, and higher levels of consistency of interest. Moreover, there were significant differences in trust in AI between scientific and humanities students, favoring scientific disciplines. Furthermore, the results indicated a positive correlation between trust in AI and consistency of interest and academic resilience, demonstrating that trust in AI acts as a moderating factor in the relationship between consistency of interest and academic resilience. The greater the confidence in artificial intelligence, the stronger the relationship between grit (consistency of interest) and academic resilience. However, trust in AI did not appear to moderate the relationship between perseverance of",
+  "au": "عفاف سالم المحمدي"
+ },
+ {
+  "blocks": [
+   "F_arabic"
+  ],
+  "title": "عوامل الشخصية السبعة (الكبرى) المنبئة بالتعقل الرقمي لدي طلبة الجامعة",
+  "year": 2023,
+  "doi": "https://doi.org/10.21608/muja.2023.318424",
+  "venue": "Maǧallaẗ Kulliyyaẗ Al-Tarbiyyaẗ Ǧāmiʻaẗ Al-Minufiyyaẗ",
+  "cites": 0,
+  "lang": "ar",
+  "scopus": "-",
+  "abs": "أُجري البحث على (640) طالبًا وطالبة بالفرقة الرابعة بكلية التربية جامعة المنوفية، بمتوسط أعمار (21,7) وبانحراف معياري (0,73)، وذلك عام (2021/2022)؛ للكشف عن مستوياتهم بالتعقل الرقمي وعوامل الشخصية السبعة الكبرى، وعن الفروق بينهم الراجعة للجنس والتخصص في أي منهما، وعن العلاقة بينهما، وعن إمكانية التنبؤ بالتعقل الرقمي من خلال العوامل السبعة الكبرى للشخصية، واعتمدت الباحثة على مقياسين أعدت منهم مقياس التعقل الرقمي، واستخدمت مقياس العوامل السبعة الكبرى للشخصية من إعداد تيلجن وزملاؤه 1991 وترجمه وأعاد تقنينه علي البيئة العربية محمد شلبي، عبدالمحسن ديغم، وتم استخدام برنامج SPSS)) لتحليل البيانات، فأشارت النتائج إلي تشتت درجاتهم على المقياسين بانحرافات معيارية علي أبعاد المقياس الأول ودرجته الكلية (التعقل الرقمي)، وعلي أبعاد المقياس الثاني(عوامل الشخصية)، وأظهرت النتائج وجود مستوي منخفض للتعقل الرقمي علي الدرجة الكلية، ومتوسط ومنخفض مع باقي الأبعاد الأخرى، كما توصلت إلي وجود فروق بين الذكور والإناث في بعض أبعاد التعقل الرقمي بعضها لصالح الإناث مثل (الانفتاح الرقمي الانتباه اليقظ رقميًا، والمراقبة الذاتية)، والبعض الآخر ليس به فروق مثل (الوعي الرقمي، التوجه الرقمي، التكيف الرقمي)، وكذلك وجود فروق بين التخصص العلمي والأدبي عند مستوي(0,05)، وبعض الأبعاد لصالح العلمي مثل(الانفتاح الرقمي، الانتباه اليقظ رقميا، والوعي الرقمي)، وعدم وجود فروق في باقي الأبعاد بين العلمي والأدبي، ووجود فروق بين الذكور والاناث في العوامل السبعة الكبرى للشخصية وذلك في عوامل(التوجه الايجابي، التوجه السلبي، الانفعال الايجابي) لصالح الذكور، وعوامل(الانفعال السلبي، الالتزام، الود، والمحافظة) لصالح الإناث، وكذلك وج",
+  "au": "نجلاء عبد المحسن عبد العزيز"
+ },
+ {
+  "blocks": [
+   "F_arabic"
+  ],
+  "title": "نمذجة العلاقات السببية بين الاتجاه نحو استخدام الذكاء الاصطناعي والتفكير المستقبلي والوعي بما وراء المعرفة لدى طلاب الجامعة",
+  "year": 2025,
+  "doi": "https://doi.org/10.21608/ajme.2025.444939",
+  "venue": "Al-Mağallah Al-ʿArabiyyaẗ Lil-Qiyās wa Al-Taqwīm",
+  "cites": 0,
+  "lang": "ar",
+  "scopus": "-",
+  "abs": "هدف البحث الحالي إلى اختبار صدق نموذج بنائي مفترض يصف العلاقات السببية بين الاتجاه نحو استخدام الذكاء الاصطناعي، والتفكير المستقبلي، وأبعاد الوعي بما وراء المعرفة لدى طلاب الجامعة. وتكوّنت عينة البحث من (300) طالب وطالبة من طلاب الجامعة، وتم استخدام مقياس الاتجاهات نحو استخدام تطبيقات الذكاء الاصطناعي، ومقياس التفكير المستقبلي، بالإضافة إلى مقياس الوعي بما وراء المعرفة (من إعداد الباحثة). وقد أسفرت نتائج تحليل المسار عن وجود تأثير مباشر موجب ودال إحصائيًا عند مستوى (0.001) للاتجاه نحو استخدام الذكاء الاصطناعي في الوعي بما وراء المعرفة، بقيمة بلغت (0.832)، كما تبين وجود تأثير مباشر موجب ودال إحصائيًا للتفكير المستقبلي في الوعي بما وراء المعرفة، بقيمة (0.183). كما أظهرت النتائج وجود علاقة ارتباطية دالة إحصائيًا بين الاتجاه نحو استخدام الذكاء الاصطناعي والتفكير المستقبلي لدى طلاب الجامعة، بلغت (0.626). كما كشفت النتائج عن وجود تأثيرات غير مباشرة ذات دلالة إحصائية للوعي بالمعرفة الذاتية على كل من الاتجاه نحو استخدام الذكاء الاصطناعي والتفكير المستقبلي، من خلال وسيطين معرفيين هما تنظيم المعرفة وضبطها وتقييم المعرفة وتحسينها، حيث بلغ التأثير غير المباشر للوعي بالمعرفة",
+  "au": "نيفين صبًاح بيومي أحمد"
+ }
+]
