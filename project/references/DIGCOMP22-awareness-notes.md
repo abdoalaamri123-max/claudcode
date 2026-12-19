@@ -13,10 +13,10 @@
 
 ## 1. الخلاصة
 
-- [نص التقرير] لا يعرّف DigComp 2.2 بنيةً مستقلة اسمها «الوعي الرقمي». ويعرّف الكفاءة الرقمية بأنها مزيج من معارف ومهارات واتجاهات (ص 3–4).
+- [نص التقرير] لا يعرّف DigComp 2.2 بنيةً مستقلة اسمها «الوعي الرقمي». ويعرّف الكفاءة الرقمية بأنها مزيج من معارف ومهارات واتجاهات (ص 3، الإطار 1).
 - [نص التقرير] يرد الوعي في موضعين:
-  - **في المعرفة:** أمثلة المعرفة تُصاغ بعبارات «Aware of… / Knows about… / Understands that…» (ص 4، الإطار 1).
-  - **في الاتجاهات:** أمثلة الاتجاهات تُصاغ بعبارات «Open to… / Curious about… / Weighs the benefits and risks…» (ص 4).
+  - **في المعرفة:** أمثلة المعرفة تُصاغ بعبارات «Aware of… / Knows about… / Understands that…» (ص 3، الإطار 1).
+  - **في الاتجاهات:** أمثلة الاتجاهات تُصاغ بعبارات «Open to… / Curious about… / Weighs the benefits and risks…» (ص 3، الإطار 1).
 - [قراءة] تعريف الدراسة للوعي الرقمي العام بأنه «ما يدركه الفرد **ويقيّمه**» يجمع بين جزأين:
   - المعرفة الإدراكية في DigComp، أي عبارات «Aware that…».
   - شقّ من الاتجاهات، أي «يوازن بين المنافع والمخاطر» و«ميّال إلى طرح أسئلة ناقدة».
@@ -28,9 +28,9 @@
 |---|---|---|
 | الكفاءة الرقمية | «Digital competence involves the confident, critical and responsible use of, and engagement with, digital technologies for learning, at work, and for participation in society…» (توصية مجلس الاتحاد الأوروبي 2018) | ص 3 |
 | تركيبها | «a combination of knowledge, skills and attitudes»: مفاهيم وحقائق (معرفة)، وقدرة على تنفيذ العمليات (مهارات)، و«a disposition, a mindset to act» (اتجاهات) | ص 3 |
-| المعرفة | «the outcome of the assimilation of information through learning». أمثلتها تُصاغ بعبارات «Aware of…, Knows about…, Understands that…» | ص 4 |
-| المهارات | «the ability to apply knowledge and use know-how to complete tasks and solve problems» | ص 4 |
-| الاتجاهات | «the motivators of performance, the basis for continued competent performance. They include values, aspirations and priorities». أمثلتها: «Open to…, Curious about…, Weighs the benefits and risks…» | ص 4 |
+| المعرفة | «the outcome of the assimilation of information through learning». أمثلتها تُصاغ بعبارات «Aware of…, Knows about…, Understands that…» | ص 3 (الإطار 1) |
+| المهارات | «the ability to apply knowledge and use know-how to complete tasks and solve problems» | ص 3 (الإطار 1) |
+| الاتجاهات | «the motivators of performance, the basis for continued competent performance. They include values, aspirations and priorities». أمثلتها: «Open to…, Curious about…, Weighs the benefits and risks…» | ص 3 (الإطار 1) |
 | البنية | 5 مجالات و21 كفاءة. المجالات: المعلومات والبيانات؛ التواصل والتعاون؛ إنشاء المحتوى الرقمي؛ السلامة؛ حل المشكلات | ص 3 |
 | ما الجديد في 2.2 | أكثر من 250 مثالاً جديداً، منها: المعلومات المضللة، وتحويل الخدمات إلى بيانات (datafication)، والتفاعل مع أنظمة الذكاء الاصطناعي، والاستدامة | ص 5 |
 
